@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Post zu Sozialleistungen verstehen · BLUE BENEFITS / SOCIAL</title>
+  <link rel="stylesheet" href="../claims/style.css">
+  <script defer src="../core/review.js"></script>
+  <script defer src="../core/sources/benefits-de.js"></script>
+  <script defer src="de.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="../">BLUE<span>.</span></a><span>BENEFITS / SOCIAL</span><a href="../#benefits">Zur Übersicht</a></header>
+  <main>
+    <p class="kicker">Deutschland · Sozialleistungen · Version 1.1</p>
+    <h1>Post zu Sozialleistungen verstehen</h1>
+    <p class="intro">Hat das Amt schon entschieden oder fehlt nur ein Nachweis? Lesen Sie Ihren Brief in sechs Schritten. Am Ende können Sie eine Antwort vorbereiten oder offene Fragen in eine Beratung mitnehmen.</p>
+    <aside class="urgent"><strong>Läuft eine Frist oder fehlt Geld zum Leben?</strong> Schauen Sie jetzt nach dem Antwortdatum oder der Rechtsbehelfsbelehrung im Original. Halten Sie auch den Umschlag oder die Zustellnachricht bereit. <a href="https://www.caritas.de/hilfeundberatung/onlineberatung/allgemeine-soziale-beratung/start" target="_blank" rel="noopener noreferrer">Sozialberatung finden ↗</a></aside>
+    <noscript><p>Für die sechs Schritte aktivieren Sie bitte JavaScript. Die Sozialberatung oben erreichen Sie auch ohne die Übung.</p></noscript>
+    <section class="sample" aria-labelledby="sampleTitle">
+      <div>
+        <h2 id="sampleTitle">Welchen Brief möchten Sie prüfen?</h2>
+        <label for="sample">Beispiel oder eigener Auszug</label><select id="sample"></select>
+        <div id="importBox" hidden>
+          <label for="custom">Briefauszug ohne persönliche Daten</label>
+          <textarea id="custom" maxlength="65536" rows="7" autocomplete="off" spellcheck="false"></textarea>
+          <label for="file">Oder Textdatei öffnen (.txt, bis 64 KiB)</label>
+          <input type="file" id="file" accept=".txt,text/plain">
+          <p id="fileStatus" role="status"></p>
+        </div>
+        <p class="muted">Lassen Sie Namen, Adressen, Aktenzeichen und Kontodaten weg. Ihre Eingaben bleiben in diesem Tab. BLUE speichert sie nicht und nutzt sie nicht zum Training.</p>
+      </div>
+      <article class="letter"><h3>Wortlaut zum Nachlesen</h3><p id="letter"></p><p id="context" class="context"></p></article>
+    </section>
+    <section class="review" aria-labelledby="stepTitle">
+      <p class="kicker" id="progress"></p><h2 id="stepTitle" tabindex="-1"></h2>
+      <div id="body"></div><div id="sources"></div>
+      <p class="disclaimer">Dies ist keine Rechtsberatung. Prüfen Sie die Angaben selbst oder mit einer Beratungsstelle.</p>
+      <div class="controls"><button type="button" id="back" class="secondary">Zurück</button><button type="button" id="next"></button></div>
+    </section>
+    <footer><button class="link" id="clear" type="button">Neu beginnen und Eingaben löschen</button><a href="https://www.caritas.de/hilfeundberatung/onlineberatung/allgemeine-soziale-beratung/start" target="_blank" rel="noopener noreferrer">Zur Sozialberatung ↗</a></footer>
+  </main>
+</body>
+</html>
