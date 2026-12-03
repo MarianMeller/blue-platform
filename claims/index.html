@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Inkassopost verstehen · BLUE CLAIMS / DEBT</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sources.js"></script>
+  <script defer src="de.js"></script>
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="../">BLUE<span>.</span></a><span>CLAIMS / DEBT</span><a href="../#justice" lang="en">Pilot overview</a></header>
+  <main>
+    <p class="kicker">Deutschland · Prototyp 1.1</p>
+    <h1>Inkassopost verstehen</h1>
+    <p class="intro">Wer verlangt Geld? Wofür? Und an wen geht eine Antwort? Üben Sie an einem erfundenen Brief und prüfen Sie jeden Schritt selbst.</p>
+    <aside class="urgent"><strong>Sie haben schon Post vom Gericht?</strong> Prüfen Sie sofort das Zustelldatum und die Hinweise im Bescheid. <a href="https://www.service.justiz.de/mahnbescheid-erhalten" target="_blank" rel="noopener noreferrer">Direkt zur Hilfe der Justiz ↗</a></aside>
+    <noscript><p>Für die interaktive Übung aktivieren Sie JavaScript. Die Hilfe der Justiz und der <a href="https://www.verbraucherzentrale.de/inkasso-check-start">Inkasso-Check der Verbraucherzentrale</a> sind direkt erreichbar.</p></noscript>
+    <section aria-labelledby="sampleTitle" class="sample">
+      <div>
+        <h2 id="sampleTitle">Brief auswählen</h2>
+        <label for="sample">Übungsfall</label>
+        <select id="sample"></select>
+        <div id="importBox" hidden>
+          <label for="file">Fiktive Textdatei öffnen (.txt, bis 64 KB)</label>
+          <input type="file" id="file" accept=".txt,text/plain">
+          <label for="custom">Oder einen erfundenen Brief einfügen</label>
+          <textarea id="custom" maxlength="65536" rows="6" autocomplete="off" spellcheck="false"></textarea>
+          <p id="fileStatus" role="status"></p>
+        </div>
+        <p class="muted">Bitte nur erfundene Angaben verwenden. Der Text bleibt in diesem Tab. BLUE speichert ihn nicht und nutzt ihn nicht zum Training.</p>
+      </div>
+      <article class="letter"><h3>Auszug aus dem Übungsbrief</h3><p id="letter"></p><p id="context" class="context"></p></article>
+    </section>
+    <section class="review" aria-labelledby="stepTitle">
+      <p class="kicker" id="progress"></p>
+      <h2 id="stepTitle" tabindex="-1"></h2>
+      <div id="body"></div>
+      <div id="sources"></div>
+      <p class="disclaimer">Dies ist keine Rechtsberatung. Prüfen Sie die Angaben selbst oder mit einer Beratungsstelle.</p>
+      <div class="controls"><button id="back" class="secondary" type="button">Zurück</button><button id="next" type="button"></button></div>
+    </section>
+    <footer><button class="link" type="button" id="clear">Übung zurücksetzen und Eingaben löschen</button><a href="https://www.verbraucherzentrale.de/beratung" target="_blank" rel="noopener noreferrer">Beratungsstelle finden ↗</a></footer>
+  </main>
+</body>
+</html>
