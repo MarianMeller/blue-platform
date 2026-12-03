@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Eine Frage zur Arbeit klären · BLUE WORK</title>
+  <link rel="stylesheet" href="../claims/style.css">
+  <script defer src="../core/review.js"></script>
+  <script defer src="../core/sources/work-de.js"></script>
+  <script defer src="de.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="../">BLUE<span>.</span></a><span>WORK</span><a href="../#work">Zur Übersicht</a></header>
+  <main>
+    <p class="kicker">Deutschland · Prototyp 1.1</p>
+    <h1>Eine Frage zur Arbeit klären</h1>
+    <p class="intro">Sie haben eine Kündigung bekommen, Stunden fehlen auf der Abrechnung oder eine Stelle verlangt Unterlagen? Ordnen Sie Ihren Fall. Am Ende haben Sie eine Checkliste und können auf Wunsch ein Schreiben vorbereiten.</p>
+    <aside class="urgent"><strong>Schriftliche Kündigung in Deutschland erhalten?</strong> Wer sie vor dem Arbeitsgericht angreifen will, hat in der Regel drei Wochen ab Zugang. Prüfen Sie diesen Weg sofort, auch wenn Sie noch mit dem Betrieb sprechen. <a href="https://www.gesetze-im-internet.de/kschg/BJNR004990951.html" target="_blank" rel="noopener noreferrer">§ 4 KSchG ↗</a> · <a href="https://www.faire-mobilitaet.de/beratung/" target="_blank" rel="noopener noreferrer">Mehrsprachige Beratung ↗</a></aside>
+    <noscript><p>Die einzelnen Prüfschritte benötigen JavaScript. Die Beratung oben erreichen Sie auch direkt.</p></noscript>
+    <section class="sample" aria-labelledby="sampleTitle">
+      <div>
+        <h2 id="sampleTitle">Worum geht es?</h2>
+        <label for="sample">Beispiel oder eigener Text</label><select id="sample"></select>
+        <div id="importBox" hidden>
+          <label for="custom">Anonymisierter Briefauszug oder eigene Schilderung</label>
+          <textarea id="custom" maxlength="65536" rows="7" autocomplete="off" spellcheck="false"></textarea>
+          <label for="file">Oder Textdatei öffnen (.txt, bis 64 KiB)</label>
+          <input type="file" id="file" accept=".txt,text/plain"><p id="fileStatus" role="status"></p>
+        </div>
+        <p class="muted">Lassen Sie Namen, Anschriften und Aktenzeichen weg. Ihr Text bleibt in diesem Tab. BLUE speichert ihn nicht und verwendet ihn nicht zum Training.</p>
+      </div>
+      <article class="letter"><h3>Ihr Ausgangstext</h3><p id="letter"></p><p id="context" class="context"></p></article>
+    </section>
+    <section class="review" aria-labelledby="stepTitle">
+      <p class="kicker" id="progress"></p><h2 id="stepTitle" tabindex="-1"></h2>
+      <div id="body"></div><div id="sources"></div>
+      <p class="disclaimer">Dies ist keine Rechtsberatung. Prüfen Sie die Angaben selbst oder mit einer Beratungsstelle oder Gewerkschaft.</p>
+      <div class="controls"><button type="button" class="secondary" id="back">Zurück</button><button type="button" id="next"></button></div>
+    </section>
+    <footer><button type="button" class="link" id="clear">Neu beginnen und Eingaben löschen</button><a href="https://www.faire-mobilitaet.de/beratung/" target="_blank" rel="noopener noreferrer">Beratungsstelle finden ↗</a></footer>
+  </main>
+</body>
+</html>
