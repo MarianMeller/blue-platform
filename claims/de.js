@@ -161,9 +161,10 @@ function renderClaimsDE(ui) {
     const tip = el('p');
     const registryBox = el('div');
     function routeChange() {
-      const mismatch = sample.value !== 'custom' && a.route === 'private' && ['order','enforce'].includes(pack.examples[sample.value].route);
+      const expected = pack.examples[sample.value].route;
+      const mismatch = Boolean(expected && a.route && a.route !== 'unknown' && a.route !== expected);
       next.disabled = !text() || !a.route || mismatch;
-      tip.textContent = mismatch ? 'Der Übungsbrief nennt ausdrücklich ein Amtsgericht als Absender. Prüfen Sie die Auswahl oder wählen Sie „noch unklar“.' : (pack.court[a.route] || '');
+      tip.textContent = mismatch ? 'Die Auswahl passt nicht zur Überschrift und zum Absender des Übungsbriefs. Prüfen Sie beides erneut oder wählen Sie „noch unklar“.' : (pack.court[a.route] || '');
       registryBox.hidden = Boolean(a.route && a.route !== 'private');
       if (a.route !== 'private') delete a.draft;
     }
@@ -186,7 +187,7 @@ function renderClaimsDE(ui) {
   const judicial = a.route !== 'private' || (state.step >= 4 && a.pressure === 'court');
   if (judicial) {
     byId('progress').textContent = 'Gerichtspost und unklare Schreiben';
-    const route = a.pressure === 'court' ? 'unknown' : a.route;
+    const route = a.route === 'private' ? 'unknown' : a.route;
     caution(pack.court[route] || pack.court.unknown);
     info('Offen bleiben insbesondere die Echtheit, das genaue Zustelldatum und der Inhalt des vollständigen Bescheids. Nehmen Sie Schreiben und Umschlag zur Beratung mit. Ein Entwurf an ein Inkassobüro wahrt keine gerichtliche Frist.');
     const link = el('a','Gerichtliche Hinweise und Widerspruchsformular verstehen ↗');
