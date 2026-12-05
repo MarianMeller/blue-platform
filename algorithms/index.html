@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore fictional automated-decision examples and prepare questions with BLUE ALGORITHMS / DECISIONS.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>BLUE ALGORITHMS / DECISIONS · Practice exercise</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-copy="skip">Skip to the exercise</a>
+  <header>
+    <a class="brand" href="../" aria-label="BLUE home">BLUE<span>.</span></a>
+    <a href="../#start" data-copy="back">All BLUE sectors</a>
+    <div class="language-control">
+      <label for="language" data-copy="languageLabel">Language</label>
+      <select id="language">
+        <option value="en" lang="en">English</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="pl" lang="pl">Polski</option>
+      </select>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <p class="eyebrow">BLUE ALGORITHMS / DECISIONS</p>
+    <h1 data-copy="title">Turn an unclear decision into clear questions.</h1>
+    <p class="lead" data-copy="intro">Practise with an invented notice, separate what it says from what is unknown, and prepare questions for the organisation that issued it.</p>
+    <p class="badge" data-copy="badge">Fictional practice exercise</p>
+    <p class="muted" data-copy="scope">This exercise organises your selected questions. It does not analyse a real case or determine your rights. You choose the next steps; nothing is sent.</p>
+    <p class="muted" data-copy="jurisdiction">Choosing a language does not choose a country or legal system.</p>
+    <noscript><p class="notice">This practice exercise needs JavaScript. Diese Übung benötigt JavaScript. To ćwiczenie wymaga JavaScript. <a href="../#start">BLUE</a></p></noscript>
+
+    <section class="card" aria-labelledby="scenario-heading">
+      <h2 id="scenario-heading" data-copy="scenarioHeading">1. Read a fictional notice</h2>
+      <label for="scenario" data-copy="scenarioLabel">Example situation</label>
+      <select id="scenario">
+        <option value="platform">Platform account restriction</option>
+        <option value="credit">Credit application response</option>
+        <option value="benefits">Public benefit notice</option>
+      </select>
+      <div class="sample-grid">
+        <article class="sample">
+          <h3 data-copy="noticeHeading">Invented notice</h3>
+          <blockquote id="notice"></blockquote>
+        </article>
+        <div class="reading-note">
+          <h3 data-copy="readingHeading">What can you tell from this wording?</h3>
+          <p id="automation-label" class="status-label"></p>
+          <p id="reading"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="questions-heading">
+      <h2 id="questions-heading" data-copy="questionsHeading">2. Choose what you want to clarify</h2>
+      <p data-copy="questionsIntro">Select the questions that would help you understand this example. Asking a question does not establish a right to a particular response or outcome.</p>
+      <fieldset id="question-options">
+        <legend data-copy="questionLegend">Questions for the issuing organisation</legend>
+        <div id="question-list"></div>
+      </fieldset>
+      <p id="selection-status" class="muted" role="status" aria-live="polite"></p>
+      <div class="controls">
+        <button id="prepare" type="button" disabled data-copy="prepare">Prepare my questions</button>
+        <button id="reset" class="secondary" type="button" data-copy="reset">Start again</button>
+      </div>
+    </section>
+
+    <section id="result" class="card" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading" tabindex="-1" data-copy="resultHeading">3. Review your preparation notes</h2>
+      <p data-copy="reviewNote">This text refers to an invented example. Check the recipient, facts and local procedure before using any questions in a real case.</p>
+      <label for="prepared-text" data-copy="outputLabel">Your selected questions — nothing has been sent</label>
+      <textarea id="prepared-text" rows="15" readonly spellcheck="false"></textarea>
+      <div class="controls">
+        <button id="copy" type="button" data-copy="copy">Copy questions</button>
+        <button id="download" class="secondary" type="button" data-copy="download">Download text</button>
+      </div>
+      <p id="copy-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="notice">
+      <h2 data-copy="realHeading">Have a real notice?</h2>
+      <p data-copy="realNote">Read the original notice and seek suitable local advice about dates and next steps. This exercise does not calculate deadlines, submit requests or guarantee a review.</p>
+    </aside>
+    <footer>
+      <p data-copy="privacy">No personal details or documents are requested. Your selections stay in this tab; only your language preference may be saved on this device. Copying or downloading creates a copy for you to manage.</p>
+      <a href="../#start" data-copy="back">All BLUE sectors</a>
+    </footer>
+  </main>
+</body>
+</html>
