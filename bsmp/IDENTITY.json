@@ -1,0 +1,17 @@
+{
+  "project_id": "blue-for-humanity",
+  "name": "BLUE for Humanity",
+  "founder": "Marian Meller",
+  "country": "Germany",
+  "urls": [
+    "https://marianmeller.github.io/blue-platform/",
+    "https://github.com/MarianMeller/blue-platform",
+    "https://blueforhumanity.org"
+  ],
+  "protocol_version": "1.1-draft",
+  "date": "2026-12-13",
+  "base_commit": "f57a204a948cc33197801e167b9fdfe5a938b93e",
+  "distinct_from": [
+    "core.blue"
+  ]
+}
