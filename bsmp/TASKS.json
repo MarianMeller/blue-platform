@@ -1,0 +1,22 @@
+[
+  {
+    "id": "TC-001-persistence",
+    "status": "open",
+    "owner": "unassigned"
+  },
+  {
+    "id": "BSMP-schema-validation",
+    "status": "open",
+    "owner": "unassigned"
+  },
+  {
+    "id": "BSMP-transport",
+    "status": "open",
+    "owner": "unassigned"
+  },
+  {
+    "id": "BSMP-license-review",
+    "status": "open",
+    "owner": "human-maintainer"
+  }
+]
