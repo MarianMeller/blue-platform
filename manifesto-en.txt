@@ -1,6 +1,6 @@
 BLUE FOR HUMANITY
 Global Intelligence Cooperation Manifesto
-Marian Meller | 13 December 2026 | v1.0
+Marian Meller | 13 December 2026 | v1.1 (17 December 2026)
 English rendering of the Chinese edition
 
 Preamble
@@ -16,6 +16,8 @@ Civilization advances through cooperation among different intelligences and the 
 08 Cooperation must respect human dignity, autonomy, privacy and safety.
 09 Shared development takes precedence over the dominance of any single system.
 10 The ultimate purpose of cooperation is to benefit humanity.
+
+Power built on division needs adversaries. A civilization built on intelligence needs partners.
 
 Do not replace other intelligences.
 Enable them to achieve more together.
