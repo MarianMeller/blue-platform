@@ -28,6 +28,25 @@
   "footerStatus": "© 2026 BLUE for Humanity · 创始人：Marian Meller · 德国。独立倡议，处于早期原型阶段。不代表任何机构关联或已确认的合作关系。",
   "privacyNote": "本页面在浏览器中记住您的语言选择。没有分析跟踪脚本或提交表单。托管服务商可能处理连接数据。"
 },
+  "ru": {
+    "startNav":"Начать здесь","startKicker":"Ознакомьтесь с действующими прототипами",
+    "startHeading":"Что вы хотите понять?","startIntro":"Выберите область. Это ранние учебные примеры и общедоступная информация. Они не анализируют ваше дело и ничего не отправляют от вашего имени.",
+    "countryNote":"Язык и страна — разные вещи. Примеры основаны на немецких правилах; смена языка интерфейса не меняет применимое законодательство.",
+    "germanStatus":"Интерактивное упражнение · пока на немецком","careStatus":"Общая информация · Германия","algorithmStatus":"Учебный пример · EN / DE / PL",
+    "claimsDesc":"Требование об оплате или письмо о взыскании: выясните, кто отправитель, что именно требуют и что следует проверить.",
+    "benefitsDesc":"Письмо о социальных выплатах: разберитесь в решении, запрошенных документах и адресате ответа.",
+    "adminDesc":"Письмо государственного ведомства: выделите требования и сведения, которые нужно проверить.",
+    "workDesc":"Трудовая переписка: разберите типичные вопросы и подтверждающие документы.",
+    "healthDesc":"Письмо медицинской страховой кассы: разберите пример решения и его обоснование.",
+    "careDesc":"Долгосрочный уход и поддержка ухаживающих: первые шаги и официальные источники Германии.",
+    "algorithmDesc":"Неясное автоматизированное решение: подготовьте вопросы о причинах, данных и проверке человеком.",
+    "germanAction":"Открыть русское руководство →","careAction":"Открыть русское руководство →","algorithmAction":"Открыть упражнение →",
+    "allAreas":"Все семь направлений →","languageLabel":"🌐 Язык","moreLanguages":"О языках",
+    "languageHelp":"Обзор BLUE доступен на русском. Подробные интерактивные упражнения пока представлены не на всех языках; немецкие правила и оригиналы документов остаются определяющими.",
+    "algorithmNote":"Выберите вымышленный пример и подготовьте вопросы. Личные данные не нужны, информация никуда не отправляется.",
+    "footerStatus":"© 2026 BLUE for Humanity · Основатель: Marian Meller · Германия. Независимая инициатива на ранней стадии разработки. Институциональная принадлежность или подтверждённое партнёрство не подразумеваются.",
+    "privacyNote":"Страница запоминает выбранный язык в этом браузере. Аналитические скрипты и формы отправки отсутствуют. Хостинг-провайдер может обрабатывать технические данные соединения."
+  },
   "en": {
     "startNav": "Start here",
     "startKicker": "Explore the current prototypes",
@@ -172,6 +191,21 @@
       node.lang = lang;
     });
     document.getElementById('start').lang = lang;
+    const routes = {claims:'claims',benefits:'benefits',admin:'admin',work:'work',health:'health',care:'care',algorithm:'algorithms'};
+    document.querySelectorAll('[data-blue-entry]').forEach(node => {
+      if (node.dataset.blueEntry === 'germanAction') {
+        const card = node.closest('.entry-card');
+        const heading = card && card.querySelector('h3');
+        const key = heading && heading.textContent.includes('CLAIMS') ? 'claims' :
+          heading && heading.textContent.includes('BENEFITS') ? 'benefits' :
+          heading && heading.textContent.includes('ADMIN') ? 'admin' :
+          heading && heading.textContent.includes('WORK') ? 'work' : 'health';
+        if (lang === 'ru') node.href = 'ru/index.html#' + key;
+        else node.href = routes[key] + '/';
+      }
+      if (node.dataset.blueEntry === 'careAction' && lang === 'ru') node.href = 'ru/index.html#care';
+      if (node.dataset.blueEntry === 'algorithmAction' && lang === 'ru') node.href = 'ru/index.html#algorithms';
+    });
     // Keep the available care introduction aligned without changing its country.
     if (['en', 'de', 'pl'].includes(lang)) {
       document.querySelectorAll('#care > details[lang]').forEach(details => {
