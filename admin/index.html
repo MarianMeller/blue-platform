@@ -17,20 +17,21 @@
     <p class="kicker">Deutschland · Beispiele aus Niedersachsen · Prototyp 1.1</p>
     <h1>Post vom Amt verstehen</h1>
     <p class="intro">Hat das Amt schon entschieden oder fehlt noch ein Dokument? Lesen Sie Ihr Schreiben in sechs Schritten. Sie halten fest, was zu tun ist, wer die Antwort bekommen soll und welche Fragen offen sind.</p>
+    <aside class="privacy-notice" aria-labelledby="privacyTitle"><h2 id="privacyTitle">Datenschutz</h2><p>Die BLUE-Übungen laufen lokal in Ihrem Browser. Ihre Eingaben werden nicht an BLUE übermittelt und nicht auf unseren Servern gespeichert.</p><p>Verwenden Sie ausschließlich erfundene Beispiele. Fügen Sie keine echten Schreiben oder personenbezogenen Daten ein. BLUE bittet nicht um personenbezogene Daten und analysiert keine realen Einzelfälle.</p></aside>
     <aside class="urgent"><strong>Läuft eine Frist oder droht eine sofortige Maßnahme?</strong> Lesen Sie jetzt die Fristangabe und die Rechtsbehelfsbelehrung im Original. Holen Sie bei Zeitdruck direkt Hilfe. <a href="https://justizportal.niedersachsen.de/startseite/gerichte_und_staatsanwaltschaften/verwaltungsgerichtsbarkeit/verwaltungsgerichtsprozess/verwaltungsgerichtsprozess-156679.html">Informationen zu Klage und Eilverfahren</a></aside>
     <noscript><p>Für die Übung brauchen Sie JavaScript. <a href="https://service.justiz.de/beratungshilfe">Beratungsmöglichkeiten finden</a></p></noscript>
     <section class="sample" aria-labelledby="sampleTitle">
       <div>
         <h2 id="sampleTitle">Welches Schreiben liegt vor?</h2>
-        <label for="sample">Beispiel oder eigener Text</label><select id="sample"></select>
+        <label for="sample">Ausschließlich erfundenen Übungstext verwenden</label><select id="sample"></select>
         <div id="importBox" hidden>
-          <label for="custom">Anonymisierten Briefauszug einfügen</label>
+          <label for="custom">Erfundenen Briefauszug einfügen</label>
           <textarea id="custom" maxlength="65536" rows="6" autocomplete="off" spellcheck="false"></textarea>
           <label for="file">Oder Textdatei öffnen (.txt, bis 64 KiB)</label>
           <input type="file" id="file" accept=".txt,text/plain">
           <p id="fileStatus" role="status"></p>
         </div>
-        <p class="muted">Lassen Sie Namen, Anschriften und echte Aktenzeichen weg. Ihre Eingaben bleiben in diesem Tab. BLUE speichert sie nicht und nutzt sie nicht zum Training.</p>
+        <p class="muted">Verwenden Sie ausschließlich erfundene Angaben. Fügen Sie keine echten Schreiben oder personenbezogenen Daten ein. Ihre Eingaben bleiben in diesem Tab und werden nicht an BLUE übermittelt.</p>
       </div>
       <article class="letter"><h3>Wortlaut zum Nachlesen</h3><p id="letter"></p><p id="context" class="context"></p></article>
     </section>
