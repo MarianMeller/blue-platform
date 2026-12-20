@@ -39,3 +39,7 @@ input[type=checkbox]{width:auto;margin-right:.45rem;vertical-align:middle}
 
 .step-feedback{background:#e8f4f9;border-inline-start:4px solid var(--blue);padding:.7rem .9rem;font-weight:650}
 .letter p.zoomed{font-size:1.28rem;line-height:1.8;max-height:none;overflow:visible}
+
+.link-button{display:inline-flex;align-items:center;border:1px solid #94aab6;border-radius:.4rem;padding:.65rem 1rem;background:white;color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:650}
+.link-button:hover{text-decoration:underline}
+.final-card ul,.final-card ol{padding-left:1.35rem}
