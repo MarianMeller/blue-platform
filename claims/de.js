@@ -9,20 +9,20 @@ const claimsDE = {
     },
     incomplete: {
       title: 'Mit Lücken · Forderungsgrund und Kosten fehlen',
-      text: 'Muster-Inkasso · Zahlungsaufforderung\nWir fordern 126,40 €. Bitte zahlen Sie innerhalb von sieben Tagen. Auftraggeber und Vertragsgrund werden nicht genannt. Eine Aufstellung der Kosten liegt nicht bei.',
-      context: 'Fiktiver Brief mit fehlenden oder unklaren Angaben. Prüfen Sie, was Sie vor einer Reaktion erfragen sollten.',
+      text: 'Muster-Inkasso GmbH · Zahlungsaufforderung\nAktenzeichen: MI-2048. Wir fordern 126,40 €. Bitte zahlen Sie innerhalb von drei Tagen. Auftraggeber, ursprüngliche Rechnung und Vertragsgrund werden nicht genannt. Die Summe enthält Hauptforderung und Gebühren, eine Aufstellung liegt nicht bei. Bei Nichtzahlung leiten wir umgehend weitere Schritte ein.',
+      context: 'Fiktiver Brief mit mehreren Lücken: fehlender ursprünglicher Gläubiger, keine nachvollziehbare Aufschlüsselung und eine sehr kurze private Zahlungsfrist. Das sind Prüfanlässe, aber für sich allein kein Beweis für eine unberechtigte Forderung.',
       route: 'private'
     },
     suspicious: {
       title: 'Verdächtig · Absender und Zahlungsweg prüfen',
-      text: 'ZENTRAL INKASSO SERVICE · LETZTE WARNUNG\nSofort 389,90 € zahlen. Bei Nichtzahlung heute wird automatisch gepfändet. Keine Vertragsnummer, kein ursprünglicher Gläubiger. Zahlung nur über einen unbekannten Kurzlink.',
-      context: 'Fiktiver Warnfall. Drohender Ton und ungewöhnlicher Zahlungsweg sind Warnsignale, aber allein kein Beweis für Betrug. Öffnen Sie den Kurzlink nicht; prüfen Sie den Absender über unabhängig ermittelte Kontaktdaten.',
+      text: 'ZENTRAL INKASSO SERVICE · LETZTE WARNUNG\nSofort 389,90 € auf das Privatkonto DE00 0000 0000 0000 0000 00 zahlen. Bei Nichtzahlung heute wird automatisch gepfändet. Kein ursprünglicher Gläubiger, keine Vertrags- oder Rechnungsnummer, keine Aufschlüsselung. Im Brief steht eine Anschrift, die von den Angaben eines gleichnamigen Registereintrags abweicht. Zahlung nur über einen unbekannten Kurzlink.',
+      context: 'Fiktiver Warnfall: unvollständige Absenderangaben, abweichende Anschrift, fehlender ursprünglicher Gläubiger, unbelegte Pfändungsdrohung und ungewöhnlicher Zahlungsweg. Die Abweichung muss anhand des amtlichen Registers und unabhängig ermittelter Kontaktdaten geprüft werden; der Musterbrief beweist keinen Betrug.',
       route: 'private'
     },
     identity: {
       title: 'Gleicher Name, andere Anschrift',
-      text: 'Muster-Inkasso · Zahlungsaufforderung\nIm Auftrag des Beispielversands fordern wir 84,00 € aus einer Bestellung. Bitte überweisen Sie binnen fünf Tagen.',
-      context: 'Sie kennen den Shop nicht. Der Name stimmt, die auf dem Brief genannte frühere Anschrift gehört Ihnen nicht.',
+      text: 'Muster-Inkasso · Zahlungsaufforderung\nIm Auftrag des Beispielversands fordern wir 84,00 € aus einer Bestellung. Bitte überweisen Sie binnen fünf Tagen. Eine Rechnungsnummer oder Bestellbeschreibung fehlt.',
+      context: 'Sie kennen den Shop nicht. Der Name stimmt, aber die auf dem Brief genannte frühere Anschrift gehört Ihnen nicht. Prüfen Sie eine mögliche Personenverwechslung, bevor Sie reagieren.',
       route: 'private'
     },
     fees: {
@@ -57,6 +57,17 @@ const claimsDE = {
     unknown: 'Vergleichen Sie Überschrift, Absender und Zustellvermerk. Bei Gerichtspost, einer Klageschrift oder unklarer Frist prüfen Sie heute die Hinweise im Original mit dem Gericht oder einer qualifizierten Beratungsstelle.'
   },
   steps: ['Wer schreibt Ihnen?', 'Gehört die Forderung zu Ihnen?', 'Wie setzt sich der Betrag zusammen?', 'Was kündigt der Brief an?', 'Welche Reaktion möchten Sie vorbereiten?', 'Was ist geklärt, was bleibt offen?'],
+  redFlags: [
+    'Ich erkenne die Firma oder das angebliche Geschäft nicht wieder',
+    'Vollständiger Firmenname oder Geschäftsanschrift fehlen',
+    'Angaben im Brief stimmen nicht mit dem amtlichen Register überein',
+    'Ursprünglicher Gläubiger oder Vertragsgrund fehlen',
+    'Hauptforderung, Zinsen und Kosten sind nicht getrennt aufgeschlüsselt',
+    'Ungewöhnlich kurze Zahlungsfrist oder unklare Folgen bei Nichtzahlung',
+    'Drohung mit sofortiger Pfändung ohne erkennbaren gerichtlichen Titel',
+    'Zahlung auf ein Privatkonto oder über einen unbekannten Kurzlink',
+    'Kontaktangaben oder Internetadresse wirken nicht verlässlich'
+  ],
   disclosures: [
     'Auftraggeber und Anschrift oder begründete Ausnahme',
     'Forderungsgrund, bei Vertrag Gegenstand und Abschlussdatum, bei unerlaubter Handlung Art und Datum',
@@ -235,6 +246,23 @@ function renderClaimsDE(ui) {
     select(box,'pressure','Was liegt vor?',pack.choices.pressure,updateWarning);append(urgent);updateWarning();
     const checklist = el('details');
     checklist.append(el('summary','Erstes Inkassoschreiben an eine Privatperson · § 13a Abs. 1 RDG'));
+    const flags = el('details');
+    flags.open = true;
+    flags.append(el('summary','Welche Warnsignale erkennen Sie in diesem Übungsbrief? (Mehrfachauswahl)'));
+    for (const [i,label] of pack.redFlags.entries()) {
+      const row = el('label',label,'flag-choice');
+      const input = el('input');
+      input.type = 'checkbox';
+      input.checked = Boolean(a.redFlags && a.redFlags.includes(i));
+      input.onchange = () => {
+        const selected = new Set(a.redFlags || []);
+        if (input.checked) selected.add(i); else selected.delete(i);
+        a.redFlags = [...selected].sort((x,y)=>x-y);
+      };
+      row.prepend(input);
+      flags.append(row);
+    }
+    append(flags);
     for (const [i,name] of pack.disclosures.entries()) {
       select(checklist,'rdg'+i,name,[['seen','Gefunden'],['missing','Fehlt oder unklar'],['na','Für diesen Brief nicht einschlägig']]);
     }
