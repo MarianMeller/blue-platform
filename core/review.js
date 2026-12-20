@@ -99,6 +99,7 @@ function mountReview(pack, sourceRegistry) {
     if(a.cost) checked.push('Betrag und Kosten eingeordnet');
     if(a.pressure) checked.push('Frist und angekündigte Schritte betrachtet');
     const flagged=pack.disclosures.map((label,i)=>({label,value:a['rdg'+i]})).filter(x=>x.value==='missing');
+    const selectedFlags=(a.redFlags||[]).map(i=>pack.redFlags[i]).filter(Boolean);
     const checkedTitle=el('h3','Was Sie geprüft haben');
     box.append(checkedTitle);
     const checkedList=el('ul');
@@ -108,8 +109,9 @@ function mountReview(pack, sourceRegistry) {
 
     box.append(el('h3','Von Ihnen markierte Warnsignale oder fehlende Angaben'));
     const flagList=el('ul');
-    if(flagged.length) flagged.forEach(x=>flagList.append(el('li',x.label)));
-    else flagList.append(el('li','Sie haben keine fehlenden Angaben markiert. Das bedeutet nicht automatisch, dass alle Angaben geprüft oder bestätigt sind.'));
+    if(selectedFlags.length) selectedFlags.forEach(label=>flagList.append(el('li',label)));
+    if(flagged.length) flagged.forEach(x=>flagList.append(el('li','Checkliste: '+x.label)));
+    if(!selectedFlags.length && !flagged.length) flagList.append(el('li','Sie haben keine Warnsignale markiert. Das bedeutet nicht automatisch, dass alle Angaben geprüft oder bestätigt sind.'));
     box.append(flagList);
 
     const questions=[];
