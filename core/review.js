@@ -86,11 +86,13 @@ function mountReview(pack, sourceRegistry) {
   function renderTakeaway() {
     const box=el('section',undefined,'final-card');
     box.setAttribute('aria-labelledby','takeawayTitle');
-    box.append(el('h3','Ihre persönliche Checkliste'));
+    const title=el('h3','Ihre persönliche Checkliste');
+    title.id='takeawayTitle';
+    box.append(title);
     box.append(el('p','Sie haben die folgenden Punkte in dieser Übung bearbeitet. Nicht ausgewählte oder nicht geprüfte Angaben bleiben offen.'));
     const items=[
       ['Absender und Briefart',state.answers.route ? 'eingeordnet: '+(pack.routes.find(x=>x[0]===state.answers.route)?.[1]||state.answers.route) : 'offen'],
-      ['Registervergleich',state.answers.register ? ({match:'Name und Anschrift stimmen laut Ihrem Vergleich überein',different:'Abweichung festgestellt',unknown:'nicht abschließend geprüft'}[state.answers.register]) : 'offen'],
+      ['Registervergleich',state.answers.route && state.answers.route!=='private' ? 'nicht einschlägig bei diesem Gerichtsdokument' : (state.answers.register ? ({match:'Name und Anschrift stimmen laut Ihrem Vergleich überein',different:'Abweichung festgestellt',unknown:'nicht abschließend geprüft'}[state.answers.register]) : 'offen')],
       ['Zuordnung der Forderung',state.answers.claim ? (pack.choices.claim.find(x=>x[0]===state.answers.claim)?.[1]||'eingeordnet') : 'offen'],
       ['Betrag und Kosten',state.answers.cost ? (pack.choices.cost.find(x=>x[0]===state.answers.cost)?.[1]||'eingeordnet') : 'offen'],
       ['Frist / Reaktion',state.answers.pressure ? (pack.choices.pressure.find(x=>x[0]===state.answers.pressure)?.[1]||'eingeordnet') : 'offen']
@@ -103,12 +105,14 @@ function mountReview(pack, sourceRegistry) {
     box.append(flagged.length ? el('p',flagged.map(x=>x.label).join('; ')) : el('p','Keine Angabe als fehlend markiert. Nicht markiert bedeutet nicht automatisch geprüft.'));
     const questions=[];
     const a=state.answers;
-    if(!a.register || a.register==='different' || a.register==='unknown') questions.push('Bitte bestätigen Sie den vollständigen Firmennamen und die Geschäftsanschrift und erläutern Sie Ihre Beauftragung.');
-    if(!a.claim || ['unknown','wrong'].includes(a.claim)) questions.push('Bitte nennen Sie den ursprünglichen Gläubiger, den konkreten Forderungsgrund und die Grundlage der Zuordnung zu meiner Person.');
-    if(a.claim==='paid') questions.push('Bitte gleichen Sie den beigefügten Zahlungsnachweis mit Ihrer Forderungsaufstellung ab und bestätigen Sie den verbleibenden Saldo.');
-    if(!a.cost || ['unknown','fee','interest','extra'].includes(a.cost)) questions.push('Bitte schlüsseln Sie Hauptforderung, Gebühren, Auslagen, Umsatzsteuer und Zinsen mit Berechnungsgrundlage und Zeitraum einzeln auf.');
+    const courtDocument=['order','enforce'].includes(a.route);
+    if(!courtDocument && (!a.register || a.register==='different' || a.register==='unknown')) questions.push('Bitte bestätigen Sie den vollständigen Firmennamen und die Geschäftsanschrift und erläutern Sie Ihre Beauftragung.');
+    if(!courtDocument && (!a.claim || ['unknown','wrong'].includes(a.claim))) questions.push('Bitte nennen Sie den ursprünglichen Gläubiger, den konkreten Forderungsgrund und die Grundlage der Zuordnung zu meiner Person.');
+    if(!courtDocument && a.claim==='paid') questions.push('Bitte gleichen Sie den beigefügten Zahlungsnachweis mit Ihrer Forderungsaufstellung ab und bestätigen Sie den verbleibenden Saldo.');
+    if(!courtDocument && (!a.cost || ['unknown','fee','interest','extra'].includes(a.cost))) questions.push('Bitte schlüsseln Sie Hauptforderung, Gebühren, Auslagen, Umsatzsteuer und Zinsen mit Berechnungsgrundlage und Zeitraum einzeln auf.');
     if(flagged.length) questions.push('Bitte erläutern Sie die im Schreiben fehlenden oder unklaren Pflichtangaben: '+flagged.map(x=>x.label).join('; ')+'.');
     if(a.pressure==='court' || ['order','enforce'].includes(a.route)) questions.push('Bitte beachten Sie: Gerichtliche Fristen sind unabhängig von dieser Übung direkt anhand des Originaldokuments zu prüfen.');
+    if(courtDocument) questions.push('Welche Rechtsbehelfsfrist, welches zuständige Gericht und welche Form sind im Originalbescheid genannt? Lassen Sie das Dokument umgehend fachkundig prüfen.');
     if(!questions.length) questions.push('Welche Unterlagen belegen die Forderung und wie setzen sich die einzelnen Positionen zusammen?');
     const qTitle=el('h3','Fragen, die Sie bei Bedarf stellen können');
     const qList=el('ol');questions.forEach(q=>qList.append(el('li',q)));
