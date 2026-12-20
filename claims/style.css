@@ -48,3 +48,6 @@ input[type=checkbox]{width:auto;margin-right:.45rem;vertical-align:middle}
 #startScreen{max-width:760px}
 #startScreen p{max-width:68ch}
 #startScreen button{margin-top:.35rem}
+
+
+.privacy-notice{background:#eef5f8;border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:.6rem;padding:.85rem 1rem;margin:1rem 0;color:var(--ink)}.privacy-notice h2{font-size:1.05rem;margin:.1rem 0 .45rem}.privacy-notice p{margin:.35rem 0}
