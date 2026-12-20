@@ -43,3 +43,8 @@ input[type=checkbox]{width:auto;margin-right:.45rem;vertical-align:middle}
 .link-button{display:inline-flex;align-items:center;border:1px solid #94aab6;border-radius:.4rem;padding:.65rem 1rem;background:white;color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:650}
 .link-button:hover{text-decoration:underline}
 .final-card ul,.final-card ol{padding-left:1.35rem}
+
+
+#startScreen{max-width:760px}
+#startScreen p{max-width:68ch}
+#startScreen button{margin-top:.35rem}
