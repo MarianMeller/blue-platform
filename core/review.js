@@ -71,6 +71,15 @@ function mountReview(pack, sourceRegistry) {
       state.feedback='';
     }
     byId('stepTitle').textContent = caption;
+    const nav=byId('stepNav');
+    nav.replaceChildren();
+    stepNames.forEach((name,index)=>{
+      const item=el('span',(index+1)+'. '+name);
+      if(state.step===index) item.setAttribute('aria-current','step');
+      if(state.step>index) item.classList.add('done');
+      nav.append(item);
+    });
+    byId('progress').textContent=state.step>5 ? 'Übung abgeschlossen · 6 von 6 Schritten' : 'Schritt '+Math.min(state.step+1,6)+' von 6';
     if (state.step>5) renderTakeaway();
     if (focus) byId('stepTitle').focus();
   }
@@ -127,6 +136,7 @@ function mountReview(pack, sourceRegistry) {
     state.step = 0;
     state.answers = {};
     state.sourceIds = [];
+    state.feedback = '';
     show();
   }
   function clear() {
