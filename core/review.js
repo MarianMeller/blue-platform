@@ -8,7 +8,7 @@ function mountReview(pack, sourceRegistry) {
     return node;
   };
   const append = (...nodes) => byId('body').append(...nodes);
-  const state = {step: 0, answers: {}, sourceIds: [], fileRevision: 0};
+  const state = {step: 0, answers: {}, sourceIds: [], fileRevision: 0, feedback: ''};
   const stepNames = ['Wer schreibt?', 'Gehört die Forderung zu Ihnen?', 'Wie setzt sich der Betrag zusammen?', 'Termine und Hinweise', 'Was möchten Sie vorbereiten?', 'Was ist geklärt?'];
   const sample = byId('sample');
   const next = byId('next');
@@ -64,6 +64,12 @@ function mountReview(pack, sourceRegistry) {
     next.disabled = false;
     next.textContent = pack.continueLabel;
     const caption = pack.render(session);
+    if (state.feedback) {
+      const feedback=el('p',state.feedback,'step-feedback');
+      feedback.setAttribute('role','status');
+      byId('body').prepend(feedback);
+      state.feedback='';
+    }
     byId('stepTitle').textContent = caption;
     if (state.step>5) renderTakeaway();
     if (focus) byId('stepTitle').focus();
@@ -173,6 +179,12 @@ function mountReview(pack, sourceRegistry) {
     show(true);
   };
   byId('clear').onclick = () => { clear(); sample.focus(); };
+  byId('zoomLetter').onclick = () => {
+    const letter=byId('letter');
+    const expanded=letter.classList.toggle('zoomed');
+    byId('zoomLetter').setAttribute('aria-pressed',String(expanded));
+    byId('zoomLetter').textContent=expanded ? 'Brieftext normal anzeigen' : 'Brieftext vergrößern';
+  };
   window.addEventListener('pagehide',clear);
   window.addEventListener('pageshow', event => { if (event.persisted) clear(); });
   clear();
