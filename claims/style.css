@@ -36,3 +36,6 @@ input[type=checkbox]{width:auto;margin-right:.45rem;vertical-align:middle}
 .final-card h3{margin-top:.2rem}.question-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
 .question-actions button{font-size:.9rem}.rating button[aria-pressed=true]{background:#092339}
 @media(max-width:640px){.step-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.step-nav span{font-size:.72rem}}
+
+.step-feedback{background:#e8f4f9;border-inline-start:4px solid var(--blue);padding:.7rem .9rem;font-weight:650}
+.letter p.zoomed{font-size:1.28rem;line-height:1.8;max-height:none;overflow:visible}
