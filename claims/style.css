@@ -26,3 +26,13 @@ footer{justify-content:space-between;font-size:.9rem}.sources{border-top:1px sol
 [hidden]{display:none!important}
 @media(max-width:640px){.sample{grid-template-columns:minmax(0,1fr)}main{padding-top:1.6rem}.controls button{min-height:44px}header{gap:.65rem}}
 input[type=checkbox]{width:auto;margin-right:.45rem;vertical-align:middle}
+
+.learning{background:#e8f2f6;border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.25rem;margin:1.2rem 0 1.5rem}
+.learning h2{font-size:1.2rem}.learning ul{margin:.5rem 0;padding-left:1.25rem}
+.step-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem;margin-bottom:1.2rem}
+.step-nav span{font-size:.76rem;line-height:1.25;padding:.5rem .35rem;border-bottom:3px solid var(--line);color:var(--muted);overflow-wrap:anywhere}
+.step-nav span[aria-current="step"]{border-color:var(--blue);color:var(--ink);font-weight:750}
+.final-card{border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin:1rem 0;background:#f8fbfc}
+.final-card h3{margin-top:.2rem}.question-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.question-actions button{font-size:.9rem}.rating button[aria-pressed=true]{background:#092339}
+@media(max-width:640px){.step-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.step-nav span{font-size:.72rem}}
