@@ -9,7 +9,7 @@ function mountReview(pack, sourceRegistry) {
   };
   const append = (...nodes) => byId('body').append(...nodes);
   const state = {step: 0, answers: {}, sourceIds: [], fileRevision: 0, feedback: ''};
-  const stepNames = ['Wer schreibt?', 'Gehört die Forderung zu Ihnen?', 'Wie setzt sich der Betrag zusammen?', 'Termine und Hinweise', 'Was möchten Sie vorbereiten?', 'Was ist geklärt?'];
+  const stepNames = ['Wer schreibt?', 'Worum geht es?', 'Betrag & Kosten', 'Fristen & Warnsignale', 'Was tun?', 'Zusammenfassung'];
   const sample = byId('sample');
   const next = byId('next');
   const back = byId('back');
@@ -284,8 +284,9 @@ function mountReview(pack, sourceRegistry) {
   };
   next.onclick = () => {
     if (next.disabled || next.hidden) return;
-    if (state.step === 0) state.feedback = 'Gut. Sie haben den Absender geprüft. Jetzt sehen wir uns an, um welche Forderung es geht.';
-    else if (state.step === 2) state.feedback = 'Fristen sind wichtig. Jetzt prüfen wir, ob das Unternehmen in einem offiziellen Register zu finden ist.';
+    if (state.step === 0) state.feedback = 'Gut. Sie haben den Absender und – soweit möglich – den Registereintrag geprüft. Jetzt sehen wir uns an, worum es bei der Forderung geht.';
+    else if (state.step === 2) state.feedback = 'Betrag und Kosten sind eingeordnet. Jetzt prüfen wir Fristen und mögliche Warnsignale.';
+    else if (state.step === 4) state.feedback = 'Zum Schluss erhalten Sie eine Zusammenfassung und eine Liste mit Fragen, die Sie mit einem Klick kopieren können.';
     else if (state.step === 4) state.feedback = 'Zum Schluss erhalten Sie eine Zusammenfassung und eine Liste mit Fragen zum Kopieren.';
     state.step++;
     show(true);
