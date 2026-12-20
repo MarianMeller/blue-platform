@@ -58,15 +58,18 @@ const claimsDE = {
   },
   steps: ['Wer schreibt Ihnen?', 'Gehört die Forderung zu Ihnen?', 'Wie setzt sich der Betrag zusammen?', 'Was kündigt der Brief an?', 'Welche Reaktion möchten Sie vorbereiten?', 'Was ist geklärt, was bleibt offen?'],
   redFlags: [
-    'Ich erkenne die Firma oder das angebliche Geschäft nicht wieder',
-    'Vollständiger Firmenname oder Geschäftsanschrift fehlen',
-    'Angaben im Brief stimmen nicht mit dem amtlichen Register überein',
-    'Ursprünglicher Gläubiger oder Vertragsgrund fehlen',
-    'Hauptforderung, Zinsen und Kosten sind nicht getrennt aufgeschlüsselt',
-    'Ungewöhnlich kurze Zahlungsfrist oder unklare Folgen bei Nichtzahlung',
-    'Drohung mit sofortiger Pfändung ohne erkennbaren gerichtlichen Titel',
-    'Zahlung auf ein Privatkonto oder über einen unbekannten Kurzlink',
-    'Kontaktangaben oder Internetadresse wirken nicht verlässlich'
+    'Ich erkenne weder das Unternehmen noch die Bestellung oder den Vorgang wieder',
+    'Vollständige Absenderdaten fehlen (Name, Anschrift oder Rechtsform)',
+    'Die Firmendaten stimmen nicht mit dem amtlichen Register überein',
+    'Der ursprüngliche Gläubiger wird nicht genannt',
+    'Der Betrag ist nicht in Hauptforderung, Zinsen und Kosten aufgeschlüsselt',
+    'Rechnungsnummer, Vertrag oder ein anderer Beleg für die Forderung fehlen',
+    'Die Zahlungs- oder Antwortfrist ist ungewöhnlich kurz',
+    'Es wird mit sofortiger Pfändung ohne erkennbaren Vollstreckungstitel oder irreführend mit einem Schuldnerregistereintrag gedroht',
+    'Es fehlen Hinweise, wie ich den Vorgang klären oder Einwände mitteilen kann',
+    'Die Zahlung soll auf ein ungewöhnliches oder privates Konto erfolgen',
+    'Das Schreiben enthält auffällige Sprachfehler oder wirkt unprofessionell',
+    'Es fehlen Kontaktdaten, über die ich die Angelegenheit unabhängig klären kann'
   ],
   disclosures: [
     'Auftraggeber und Anschrift oder begründete Ausnahme',
