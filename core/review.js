@@ -107,7 +107,7 @@ function mountReview(pack, sourceRegistry) {
     const actions=el('div',undefined,'question-actions');
     const copy=el('button','Fragen und Checkliste kopieren');copy.type='button';
     copy.onclick=async()=>{const content='BLUE CLAIMS / DEBT — persönliche Checkliste\n'+items.map(x=>x.join(': ')).join('\n')+'\n\nFragen:\n'+questions.map((q,i)=>(i+1)+'. '+q).join('\n');try{await navigator.clipboard.writeText(content);copy.textContent='Kopiert';}catch{copy.textContent='Kopieren nicht verfügbar – bitte markieren';}};
-    const restartButton=el('button','Mit einem anderen Beispiel neu starten','secondary');restartButton.type='button';restartButton.onclick=()=>{sample.selectedIndex=0;restart();byId('sample').focus();};
+    const restartButton=el('button','Mit einem anderen Beispiel neu starten','secondary');restartButton.type='button';restartButton.onclick=()=>{sample.selectedIndex=(sample.selectedIndex+1)%sample.options.length;restart();byId('sample').focus();};
     actions.append(copy,restartButton);box.append(actions);
     const rating=el('div',undefined,'rating');
     rating.append(el('h3','Hat Ihnen diese Übung geholfen?'));
