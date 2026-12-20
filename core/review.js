@@ -9,6 +9,7 @@ function mountReview(pack, sourceRegistry) {
   };
   const append = (...nodes) => byId('body').append(...nodes);
   const state = {step: 0, answers: {}, sourceIds: [], fileRevision: 0};
+  const stepNames = ['Wer schreibt?', 'Gehört die Forderung zu Ihnen?', 'Wie setzt sich der Betrag zusammen?', 'Termine und Hinweise', 'Was möchten Sie vorbereiten?', 'Was ist geklärt?'];
   const sample = byId('sample');
   const next = byId('next');
   const back = byId('back');
@@ -64,7 +65,56 @@ function mountReview(pack, sourceRegistry) {
     next.textContent = pack.continueLabel;
     const caption = pack.render(session);
     byId('stepTitle').textContent = caption;
+    if (state.step>5) renderTakeaway();
     if (focus) byId('stepTitle').focus();
+  }
+  function renderTakeaway() {
+    const box=el('section',undefined,'final-card');
+    box.setAttribute('aria-labelledby','takeawayTitle');
+    box.append(el('h3','Ihre persönliche Checkliste'));
+    box.append(el('p','Sie haben die folgenden Punkte in dieser Übung bearbeitet. Nicht ausgewählte oder nicht geprüfte Angaben bleiben offen.'));
+    const items=[
+      ['Absender und Briefart',state.answers.route ? 'eingeordnet: '+(pack.routes.find(x=>x[0]===state.answers.route)?.[1]||state.answers.route) : 'offen'],
+      ['Registervergleich',state.answers.register ? ({match:'Name und Anschrift stimmen laut Ihrem Vergleich überein',different:'Abweichung festgestellt',unknown:'nicht abschließend geprüft'}[state.answers.register]) : 'offen'],
+      ['Zuordnung der Forderung',state.answers.claim ? (pack.choices.claim.find(x=>x[0]===state.answers.claim)?.[1]||'eingeordnet') : 'offen'],
+      ['Betrag und Kosten',state.answers.cost ? (pack.choices.cost.find(x=>x[0]===state.answers.cost)?.[1]||'eingeordnet') : 'offen'],
+      ['Frist / Reaktion',state.answers.pressure ? (pack.choices.pressure.find(x=>x[0]===state.answers.pressure)?.[1]||'eingeordnet') : 'offen']
+    ];
+    const list=el('ul');
+    items.forEach(([label,value])=>list.append(el('li',label+': '+value)));
+    box.append(list);
+    const flagged=pack.disclosures.map((label,i)=>({label,value:state.answers['rdg'+i]})).filter(x=>x.value==='missing');
+    box.append(el('h3','Von Ihnen markierte fehlende oder unklare Angaben'));
+    box.append(flagged.length ? el('p',flagged.map(x=>x.label).join('; ')) : el('p','Keine Angabe als fehlend markiert. Nicht markiert bedeutet nicht automatisch geprüft.'));
+    const questions=[];
+    const a=state.answers;
+    if(!a.register || a.register==='different' || a.register==='unknown') questions.push('Bitte bestätigen Sie den vollständigen Firmennamen und die Geschäftsanschrift und erläutern Sie Ihre Beauftragung.');
+    if(!a.claim || ['unknown','wrong'].includes(a.claim)) questions.push('Bitte nennen Sie den ursprünglichen Gläubiger, den konkreten Forderungsgrund und die Grundlage der Zuordnung zu meiner Person.');
+    if(a.claim==='paid') questions.push('Bitte gleichen Sie den beigefügten Zahlungsnachweis mit Ihrer Forderungsaufstellung ab und bestätigen Sie den verbleibenden Saldo.');
+    if(!a.cost || ['unknown','fee','interest','extra'].includes(a.cost)) questions.push('Bitte schlüsseln Sie Hauptforderung, Gebühren, Auslagen, Umsatzsteuer und Zinsen mit Berechnungsgrundlage und Zeitraum einzeln auf.');
+    if(flagged.length) questions.push('Bitte erläutern Sie die im Schreiben fehlenden oder unklaren Pflichtangaben: '+flagged.map(x=>x.label).join('; ')+'.');
+    if(a.pressure==='court' || ['order','enforce'].includes(a.route)) questions.push('Bitte beachten Sie: Gerichtliche Fristen sind unabhängig von dieser Übung direkt anhand des Originaldokuments zu prüfen.');
+    if(!questions.length) questions.push('Welche Unterlagen belegen die Forderung und wie setzen sich die einzelnen Positionen zusammen?');
+    const qTitle=el('h3','Fragen, die Sie bei Bedarf stellen können');
+    const qList=el('ol');questions.forEach(q=>qList.append(el('li',q)));
+    box.append(qTitle,qList);
+    const actions=el('div',undefined,'question-actions');
+    const copy=el('button','Fragen und Checkliste kopieren');copy.type='button';
+    copy.onclick=async()=>{const content='BLUE CLAIMS / DEBT — persönliche Checkliste\n'+items.map(x=>x.join(': ')).join('\n')+'\n\nFragen:\n'+questions.map((q,i)=>(i+1)+'. '+q).join('\n');try{await navigator.clipboard.writeText(content);copy.textContent='Kopiert';}catch{copy.textContent='Kopieren nicht verfügbar – bitte markieren';}};
+    const restartButton=el('button','Mit einem anderen Beispiel neu starten','secondary');restartButton.type='button';restartButton.onclick=()=>{sample.selectedIndex=0;restart();byId('sample').focus();};
+    actions.append(copy,restartButton);box.append(actions);
+    const rating=el('div',undefined,'rating');
+    rating.append(el('h3','Hat Ihnen diese Übung geholfen?'));
+    rating.append(el('p','Wissen Sie jetzt besser, was Sie bei einem Inkassoschreiben prüfen können? Ihre Auswahl bleibt nur in diesem Tab; es werden keine Antworten übertragen.'));
+    const choices=el('div',undefined,'question-actions');
+    [['yes','Ja, deutlich'],['some','Ein wenig'],['no','Nein']].forEach(([value,label])=>{const b=el('button',label,'secondary');b.type='button';b.setAttribute('aria-pressed',state.answers.rating===value?'true':'false');b.onclick=()=>{state.answers.rating=value;[...choices.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');ratingStatus.textContent='Danke für Ihre Rückmeldung. Sie bleibt lokal und wird nicht übermittelt.';};choices.append(b);});
+    const ratingStatus=el('p','Noch keine Rückmeldung ausgewählt.');ratingStatus.setAttribute('role','status');
+    rating.append(choices,ratingStatus);
+    const links=el('ul');
+    const refs=[['BfJ-Register','https://www.bundesjustizamt.de/DE/Themen/ZentraleRegister/Rechtsdienstleistungsregister/Rechtsdienstleistungsregister_node.html'],['Verbraucherzentrale Inkasso-Check','https://www.verbraucherzentrale.de/inkasso-check-start'],['Beratung vor Ort','https://www.verbraucherzentrale.de/beratung']];
+    refs.forEach(([label,url])=>{const li=el('li');const a=el('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);links.append(li);});
+    box.append(el('h3','Offizielle Hilfe und nächste Schritte'),links,rating);
+    byId('body').append(box);
   }
   function restart() {
     state.fileRevision++;
