@@ -225,8 +225,17 @@ function mountReview(pack, sourceRegistry) {
       if (revision === state.fileRevision) byId('fileStatus').textContent = pack.invalidFile;
     }
   };
+  byId('startExercise').onclick = () => {
+    byId('startScreen').hidden = true;
+    byId('sampleSection').hidden = false;
+    byId('reviewSection').hidden = false;
+    show(true);
+  };
   next.onclick = () => {
     if (next.disabled || next.hidden) return;
+    if (state.step === 0) state.feedback = 'Gut. Sie haben den Absender geprüft. Jetzt sehen wir uns an, um welche Forderung es geht.';
+    else if (state.step === 2) state.feedback = 'Fristen sind wichtig. Jetzt prüfen wir, ob das Unternehmen in einem offiziellen Register zu finden ist.';
+    else if (state.step === 4) state.feedback = 'Zum Schluss erhalten Sie eine Zusammenfassung und eine Liste mit Fragen zum Kopieren.';
     state.step++;
     show(true);
   };
