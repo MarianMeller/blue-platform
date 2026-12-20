@@ -70,6 +70,22 @@ Potential contributions include independent review of fictional cases, usability
 
 For project information and contact, visit https://blueforhumanity.org/.
 
+## TNI — Technology Network Intelligence
+
+TNI is the part of BLUE for Humanity focused on connecting technological solutions and teams around human-first AI.
+
+The founder acts as a technology broker and intermediary, bringing together tools, research and open-source projects so they can work together toward meaningful collaboration between humans and artificial intelligence — always with human judgment and dignity in control.
+
+Instead of building everything alone, TNI creates space for cooperation. The goal is simple: technology should serve people, not the other way around.
+
+TNI is seeking:
+- Tools that help people understand administrative documents and complex procedures.
+- Open-source language models and responsible AI components.
+- Civic-tech projects from Germany and Europe.
+- Researchers, developers and organisations interested in joint prototypes.
+
+TNI is an early-stage collaboration initiative. No existing partnership, funding commitment or production deployment is implied. Collaboration enquiries: [founder@blueforhumanity.org](mailto:founder@blueforhumanity.org?subject=TNI%20collaboration%20enquiry).
+
 ## Licensing
 
 The repository is publicly viewable. **No open-source licence is currently declared.** Public visibility does not itself grant permission to reuse, modify or redistribute the code. Please contact the project founder before reusing repository materials.
