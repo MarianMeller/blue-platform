@@ -21,7 +21,7 @@ The court shortcut is available before the first checkpoint. A Mahnbescheid and 
 
 ## What readers can try
 
-Four fictional letters cover a possible identity mix-up, a recognized purchase with a disputed fee, and two court documents. A reader can also paste a fictional letter or open a local UTF-8 text file. The reader checks the original wording. A local keyword hint draws attention to possible court language, including where a collector merely mentions court proceedings. This prototype uses rules and templates.
+Seven fictional examples cover a straightforward-looking letter, missing information, suspicious payment demands, a possible identity mix-up, a recognized purchase with a disputed fee, and two court documents. The exercise begins with learning goals, shows six named checkpoints and step feedback, and ends with a local checklist, tailored questions, official help links and an optional in-tab usefulness rating. The sample letter can be enlarged. A reader can also paste a fictional letter or open a local UTF-8 text file. The reader checks the original wording. A local keyword hint draws attention to possible court language, including where a collector merely mentions court proceedings. This prototype uses rules and templates.
 
 The browser keeps input in tab memory. It sends no letter text, form data or model requests. Resetting the exercise clears the input. Hosting and external advice sites may process ordinary connection data. Partners can serve the static files in `claims/` and `core/` together, preserving their relative paths. The source code uses no paid services, trackers, model training or external assets.
 
