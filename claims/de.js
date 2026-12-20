@@ -1,6 +1,24 @@
 // Reviewed country content. The review controller owns navigation and session state.
 const claimsDE = {
   examples: {
+    simple: {
+      title: 'Einfach · vollständige Angaben im Musterbrief',
+      text: 'Beispiel-Inkasso GmbH · Zahlungsaufforderung\nAuftraggeber: Beispielhandel. Rechnung Nr. DEMO-104 vom 02.11.2026. Hauptforderung: 48,00 €. Inkassokosten: 0,00 €. Bitte prüfen Sie die beigefügte Forderungsaufstellung und antworten Sie bei Rückfragen unter Angabe des Aktenzeichens DEMO-104.',
+      context: 'Fiktiver, übersichtlich aufgebauter Brief. Die Angaben wirken vollständig. Das beweist weder die Echtheit des Absenders noch, dass die Forderung besteht.',
+      route: 'private'
+    },
+    incomplete: {
+      title: 'Mit Lücken · Forderungsgrund und Kosten fehlen',
+      text: 'Muster-Inkasso · Zahlungsaufforderung\nWir fordern 126,40 €. Bitte zahlen Sie innerhalb von sieben Tagen. Auftraggeber und Vertragsgrund werden nicht genannt. Eine Aufstellung der Kosten liegt nicht bei.',
+      context: 'Fiktiver Brief mit fehlenden oder unklaren Angaben. Prüfen Sie, was Sie vor einer Reaktion erfragen sollten.',
+      route: 'private'
+    },
+    suspicious: {
+      title: 'Verdächtig · Absender und Zahlungsweg prüfen',
+      text: 'ZENTRAL INKASSO SERVICE · LETZTE WARNUNG\nSofort 389,90 € zahlen. Bei Nichtzahlung heute wird automatisch gepfändet. Keine Vertragsnummer, kein ursprünglicher Gläubiger. Zahlung nur über einen unbekannten Kurzlink.',
+      context: 'Fiktiver Warnfall. Drohender Ton und ungewöhnlicher Zahlungsweg sind Warnsignale, aber allein kein Beweis für Betrug. Öffnen Sie den Kurzlink nicht; prüfen Sie den Absender über unabhängig ermittelte Kontaktdaten.',
+      route: 'private'
+    },
     identity: {
       title: 'Gleicher Name, andere Anschrift',
       text: 'Muster-Inkasso · Zahlungsaufforderung\nIm Auftrag des Beispielversands fordern wir 84,00 € aus einer Bestellung. Bitte überweisen Sie binnen fünf Tagen.',
