@@ -163,16 +163,67 @@ function mountReview(pack, sourceRegistry) {
 
     const rating=el('div',undefined,'rating');
     rating.append(el('h3','Übung bewerten'));
-    rating.append(el('p','Wissen Sie nach dieser Übung besser, worauf Sie bei einem Inkassoschreiben achten sollten? Ihre Auswahl bleibt nur in diesem Tab und wird nicht übermittelt.'));
+    rating.append(el('p','Wie bewerten Sie diese Übung? Wissen Sie nach dem Durcharbeiten besser, worauf Sie bei einem Inkassoschreiben achten sollten?'));
     const choices=el('div',undefined,'question-actions');
-    [['yes','Ja, deutlich'],['some','Ein wenig'],['no','Eher nicht']].forEach(([value,label])=>{
+    const storageKey='blue.claims.feedback.v1';
+    let saved=false;
+    const savedStatus=el('p','Ihre Antwort wird nur auf diesem Gerät gespeichert. Sie wird nicht an BLUE gesendet.','muted');
+    const primaryChoices=[
+      ['yes','Ja, deutlich besser'],
+      ['some','Etwas besser'],
+      ['no','Eher nicht'],
+      ['unsure','Weiß nicht / schwer zu sagen']
+    ];
+    primaryChoices.forEach(([value,label])=>{
       const b=el('button',label,'secondary');b.type='button';
-      b.setAttribute('aria-pressed',a.rating===value?'true':'false');
-      b.onclick=()=>{a.rating=value;[...choices.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');ratingStatus.textContent='Danke für Ihre Rückmeldung. Sie bleibt lokal und wird nicht übermittelt.';};
+      b.setAttribute('aria-pressed','false');
+      b.onclick=()=>{
+        if(saved)return;
+        a.rating=value;
+        [...choices.children].forEach(x=>x.setAttribute('aria-pressed','false'));
+        b.setAttribute('aria-pressed','true');
+      };
       choices.append(b);
     });
-    const ratingStatus=el('p','Noch keine Bewertung ausgewählt.');ratingStatus.setAttribute('role','status');
-    rating.append(choices,ratingStatus);
+    rating.append(choices);
+    rating.append(el('h3','Würden Sie diese Übung jemandem empfehlen, der ein ähnliches Schreiben erhalten hat?'));
+    const recommend=el('div',undefined,'question-actions');
+    [['yes','Ja'],['no','Nein'],['maybe','Vielleicht']].forEach(([value,label])=>{
+      const b=el('button',label,'secondary');b.type='button';
+      b.setAttribute('aria-pressed','false');
+      b.onclick=()=>{
+        if(saved)return;
+        a.recommend=value;
+        [...recommend.children].forEach(x=>x.setAttribute('aria-pressed','false'));
+        b.setAttribute('aria-pressed','true');
+      };
+      recommend.append(b);
+    });
+    rating.append(recommend);
+    const save=el('button','Antworten lokal speichern');
+    save.type='button';
+    save.onclick=()=>{
+      if(saved)return;
+      if(!a.rating){savedStatus.textContent='Bitte wählen Sie zuerst eine Antwort auf die erste Frage.';return;}
+      try{
+        const previous=JSON.parse(localStorage.getItem(storageKey)||'{}');
+        const totals=previous && typeof previous==='object' ? previous : {};
+        totals.total=Number(totals.total||0)+1;
+        totals.understanding=totals.understanding||{};
+        totals.understanding[a.rating]=Number(totals.understanding[a.rating]||0)+1;
+        if(a.recommend){
+          totals.recommend=totals.recommend||{};
+          totals.recommend[a.recommend]=Number(totals.recommend[a.recommend]||0)+1;
+        }
+        localStorage.setItem(storageKey,JSON.stringify(totals));
+        saved=true;
+        save.disabled=true;
+        savedStatus.textContent='Danke. Ihre Rückmeldung wurde lokal auf diesem Gerät gespeichert. Sie wurde nicht übermittelt.';
+      }catch{
+        savedStatus.textContent='Lokales Speichern ist in diesem Browser nicht verfügbar. Ihre Antwort wurde nicht übermittelt.';
+      }
+    };
+    rating.append(save,savedStatus);
     box.append(rating);
     byId('body').append(box);
   }
