@@ -72,19 +72,33 @@ For project information and contact, visit https://blueforhumanity.org/.
 
 ## TNI — Technology Network Intelligence
 
-TNI is the part of BLUE for Humanity focused on connecting technological solutions and teams around human-first AI.
+TNI explores practical ways for people and AI systems to communicate and cooperate through a connected, human-controlled interface. It is a technology and research layer within BLUE for Humanity, connecting existing devices, open technologies, researchers and developers rather than attempting to build every component from scratch.
 
-The founder acts as a technology broker and intermediary, bringing together tools, research and open-source projects so they can work together toward meaningful collaboration between humans and artificial intelligence — always with human judgment and dignity in control.
+### First demonstrator: TNI Bridge
 
-Instead of building everything alone, TNI creates space for cooperation. The goal is simple: technology should serve people, not the other way around.
+The initial concept uses an existing smartphone as the coordination hub and compatible Bluetooth audio hardware as an optional input/output device. The first software demonstrator is scoped around deliberate touch controls, voice input/output, optional haptic feedback, user-controlled AI assistance and clear interruption/correction controls. It is intended to test useful interaction with existing hardware before any custom device is considered.
 
-TNI is seeking:
-- Tools that help people understand administrative documents and complex procedures.
-- Open-source language models and responsible AI components.
-- Civic-tech projects from Germany and Europe.
-- Researchers, developers and organisations interested in joint prototypes.
+### Research pathway
 
-TNI is an early-stage collaboration initiative. No existing partnership, funding commitment or production deployment is implied. Collaboration enquiries: [founder@blueforhumanity.org](mailto:founder@blueforhumanity.org?subject=TNI%20collaboration%20enquiry).
+Later research may investigate silent-speech interfaces based on surface electromyography (sEMG) and around-ear EEG, with qualified research partners. These are experimental paths, not features claimed by the current app. The first demonstrator is not a mind-reading system: ordinary earbuds and consumer EEG products cannot be assumed to decode arbitrary thoughts.
+
+Relevant research:
+- [Nature Sensors (2026), Sensing technologies for silent speech interfaces](https://www.nature.com/articles/s44460-025-00010-2).
+- [Journal of Neural Engineering (2026), Large-scale training data enhances silent speech decoding with around-ear EEG](https://iopscience.iop.org/article/10.1088/1741-2552/ae54d0).
+- [Biocybernetics and Biomedical Engineering (2026), Silent speech recognition and interaction via surface electromyography](https://www.sciencedirect.com/science/article/pii/S0208521626000355).
+
+### Development sequence
+
+1. Feasibility: map phone capabilities, the existing app and compatible Bluetooth audio devices; define privacy and user-control requirements.
+2. Software demonstrator: implement a phone-based interface for touch, voice, audio output and interruption.
+3. Device integration: test selected headsets, accessibility and haptic options against published criteria.
+4. Research collaboration: evaluate sEMG or around-ear EEG under an appropriate research protocol, with informed consent and independent validation.
+
+The long-term direction is a modular, interoperable human–AI interface. 2035 is a research horizon, not a promised delivery date. TNI seeks open-source speech, translation and on-device AI components; Bluetooth and wearable-device expertise; researchers in sEMG, EEG, silent speech and human–computer interaction; and partners willing to co-design a small, measurable prototype.
+
+Cooperation may combine TNI's concept and integration work with partner devices, technical expertise, research facilities or mentoring. Scope, contributions, intellectual property, data handling and publication rights must be agreed in writing before joint development.
+
+TNI is an early-stage research and prototyping initiative. No partnership, funding, clinical validation or production deployment is implied.
 
 ## Licensing
 
