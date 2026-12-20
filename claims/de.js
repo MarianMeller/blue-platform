@@ -2,21 +2,24 @@
 const claimsDE = {
   examples: {
     simple: {
-      title: 'Einfach · vollständige Angaben im Musterbrief',
-      text: 'Beispiel-Inkasso GmbH · Zahlungsaufforderung\nAuftraggeber: Beispielhandel. Rechnung Nr. DEMO-104 vom 02.11.2026. Hauptforderung: 48,00 €. Inkassokosten: 0,00 €. Bitte prüfen Sie die beigefügte Forderungsaufstellung und antworten Sie bei Rückfragen unter Angabe des Aktenzeichens DEMO-104.',
-      context: 'Fiktiver, übersichtlich aufgebauter Brief. Die Angaben wirken vollständig. Das beweist weder die Echtheit des Absenders noch, dass die Forderung besteht.',
+      title: 'Übersichtlich · Angaben wirken vollständig',
+      text: 'FIKTIVES MUSTER — Inkasso Partner GmbH\\nMusterstraße 12, 10115 Berlin · Tel.: 030 0000000\\nIm Auftrag der Beispiel Versand GmbH fordern wir 84,00 € aus Bestellung Nr. DEMO-45821 vom 12.03.2026.\\nHauptforderung: 79,00 €\\nZinsen: 2,50 €\\nInkassokosten: 2,50 €\\nBitte überweisen Sie innerhalb von 14 Tagen nach Erhalt dieses Schreibens. Eine Kopie der Rechnung ist beigefügt. Bei Rückfragen erreichen Sie uns unter den oben genannten Kontaktdaten.\\nIBAN: DE00 0000 0000 0000 0000 00 (ungültige Demo-Angabe)',
+      context: 'Fiktives Übungsbeispiel mit übersichtlichen Angaben, nachvollziehbarer Aufschlüsselung und angemessener privater Frist. Die Demo-IBAN ist absichtlich ungültig. Vollständige Angaben und eine Rechnung beweisen weder die Echtheit des Absenders noch, dass die Forderung besteht. Prüfen Sie beides unabhängig.',
+      expectedFlags: [],
       route: 'private'
     },
     incomplete: {
-      title: 'Mit Lücken · Forderungsgrund und Kosten fehlen',
-      text: 'Muster-Inkasso GmbH · Zahlungsaufforderung\nAktenzeichen: MI-2048. Wir fordern 126,40 €. Bitte zahlen Sie innerhalb von drei Tagen. Auftraggeber, ursprüngliche Rechnung und Vertragsgrund werden nicht genannt. Die Summe enthält Hauptforderung und Gebühren, eine Aufstellung liegt nicht bei. Bei Nichtzahlung leiten wir umgehend weitere Schritte ein.',
-      context: 'Fiktiver Brief mit mehreren Lücken: fehlender ursprünglicher Gläubiger, keine nachvollziehbare Aufschlüsselung und eine sehr kurze private Zahlungsfrist. Das sind Prüfanlässe, aber für sich allein kein Beweis für eine unberechtigte Forderung.',
+      title: 'Lückenhaft · wichtige Angaben fehlen',
+      text: 'FIKTIVES MUSTER — Schnell Inkasso\\nBerlin\\nWir fordern Sie auf, sofort 156,40 € zu zahlen. Eine Bestellung in unserem Shop wurde nicht bezahlt. Bitte überweisen Sie innerhalb von fünf Tagen, andernfalls wird die Angelegenheit weitergegeben.\\nEs fehlen: Bestellnummer, Aufschlüsselung des Betrags, Name des ursprünglichen Gläubigers und Angaben zur Rechnung oder zum Vertrag.',
+      context: 'Fiktiver Brief mit fehlenden Absenderdaten, ohne benannten ursprünglichen Gläubiger, ohne Bestell- oder Rechnungsbezug und ohne Aufschlüsselung. Die kurze Frist und die pauschale Druckformulierung sind weitere Prüfanlässe. Das beweist für sich allein weder Betrug noch, dass keine Forderung besteht.',
+      expectedFlags: [1,3,4,5,6,8,11],
       route: 'private'
     },
     suspicious: {
-      title: 'Verdächtig · Absender und Zahlungsweg prüfen',
-      text: 'ZENTRAL INKASSO SERVICE · LETZTE WARNUNG\nSofort 389,90 € auf das Privatkonto DE00 0000 0000 0000 0000 00 zahlen. Bei Nichtzahlung heute wird automatisch gepfändet. Kein ursprünglicher Gläubiger, keine Vertrags- oder Rechnungsnummer, keine Aufschlüsselung. Im Brief steht eine Anschrift, die von den Angaben eines gleichnamigen Registereintrags abweicht. Zahlung nur über einen unbekannten Kurzlink.',
-      context: 'Fiktiver Warnfall: unvollständige Absenderangaben, abweichende Anschrift, fehlender ursprünglicher Gläubiger, unbelegte Pfändungsdrohung und ungewöhnlicher Zahlungsweg. Die Abweichung muss anhand des amtlichen Registers und unabhängig ermittelter Kontaktdaten geprüft werden; der Musterbrief beweist keinen Betrug.',
+      title: 'Auffällig · Zahlungsweg und Drohungen prüfen',
+      text: 'FIKTIVES MUSTER — Euro Collect Service\\nAnschrift: unvollständig\\nLETZTE ZAHLUNGSAUFFORDERUNG: 247,90 €. Zahlen Sie innerhalb von drei Tagen. Andernfalls werden die Zwangsvollstreckung durch den Gerichtsvollzieher und ein Eintrag im Schuldnerverzeichnis veranlasst.\\nEine Rechnung, Vertragsgrundlage oder der ursprüngliche Gläubiger werden nicht genannt. Eine Aufschlüsselung fehlt.\\nZahlung an: PL00 0000 0000 0000 0000 0000 0000 (ungültige Demo-Angabe)',
+      context: 'Fiktiver Warnfall: unvollständige Absenderangaben, fehlende Forderungsgrundlage und Betragsaufstellung, sehr kurze Frist, erheblicher Druck sowie eine unbelegte Vollstreckungsdrohung. Die ausländische Demo-IBAN ist absichtlich ungültig und dient nur als Übungsmerkmal. Eine Zwangsvollstreckung setzt grundsätzlich einen Vollstreckungstitel voraus. Prüfen Sie Absender und Zahlungsdaten unabhängig; der Musterbrief beweist keinen Betrug.',
+      expectedFlags: [1,3,4,5,6,7,8,9,11],
       route: 'private'
     },
     identity: {
