@@ -99,7 +99,12 @@ function mountReview(pack, sourceRegistry) {
     if(a.cost) checked.push('Betrag und Kosten eingeordnet');
     if(a.pressure) checked.push('Frist und angekündigte Schritte betrachtet');
     const flagged=pack.disclosures.map((label,i)=>({label,value:a['rdg'+i]})).filter(x=>x.value==='missing');
-    const selectedFlags=(a.redFlags||[]).map(i=>pack.redFlags[i]).filter(Boolean);
+    const selectedIndices=[...new Set(a.redFlags||[])].filter(i=>Number.isInteger(i)&&pack.redFlags[i]);
+    const selectedFlags=selectedIndices.map(i=>pack.redFlags[i]);
+    const expectedIndices=pack.examples[sample.value]?.expectedFlags || [];
+    const correctlyFound=expectedIndices.filter(i=>selectedIndices.includes(i));
+    const missedFlags=expectedIndices.filter(i=>!selectedIndices.includes(i));
+    const additionalFlags=selectedIndices.filter(i=>!expectedIndices.includes(i));
     const checkedTitle=el('h3','Was Sie geprüft haben');
     box.append(checkedTitle);
     const checkedList=el('ul');
@@ -113,6 +118,19 @@ function mountReview(pack, sourceRegistry) {
     if(flagged.length) flagged.forEach(x=>flagList.append(el('li','Checkliste: '+x.label)));
     if(!selectedFlags.length && !flagged.length) flagList.append(el('li','Sie haben keine Warnsignale markiert. Das bedeutet nicht automatisch, dass alle Angaben geprüft oder bestätigt sind.'));
     box.append(flagList);
+
+    box.append(el('h3','Abgleich mit den Warnsignalen im Übungsbeispiel'));
+    const comparison=el('ul');
+    if(expectedIndices.length){
+      comparison.append(el('li','Richtig erkannt: '+(correctlyFound.length ? correctlyFound.map(i=>pack.redFlags[i]).join(' · ') : 'Noch kein erwartetes Warnsignal markiert.')));
+      comparison.append(el('li','Noch übersehen: '+(missedFlags.length ? missedFlags.map(i=>pack.redFlags[i]).join(' · ') : 'Keines der im Beispiel angelegten Warnsignale.')));
+    } else {
+      comparison.append(el('li','Dieses Beispiel ist als übersichtlich gestaltet. Es enthält keine ausdrücklich eingebauten roten Flaggen. Das ist keine Bestätigung der Echtheit oder der Forderung.'));
+    }
+    if(additionalFlags.length)
+      comparison.append(el('li','Zusätzlich markiert – im Beispiel nicht als gezieltes Warnsignal hinterlegt: '+additionalFlags.map(i=>pack.redFlags[i]).join(' · ')));
+    comparison.append(el('li','Lernhinweis: Die Musterlösung dient dem Vergleich. Im echten Fall müssen Auffälligkeiten anhand unabhängiger Unterlagen geprüft werden.'));
+    box.append(comparison);
 
     const questions=[];
     if(!courtDocument && (!a.register || ['different','unknown'].includes(a.register)))
