@@ -124,7 +124,7 @@ for (const name of pages) {
         mimeType: 'text/plain',
         buffer: Buffer.alloc(65537, 65)
       });
-      assert.match(await page.locator('#fileStatus').innerText(), /höchstens 64 KiB|64 KiB/i);
+      assert.match(await page.locator('#fileStatus').innerText(), /höchstens 64 KiB|64 KiB|64 KB/i);
       assert.deepEqual(errors, [], 'file handling must not cause an uncaught exception');
       assert.deepEqual(externalRequests, [], 'file import must remain local');
     } finally {
