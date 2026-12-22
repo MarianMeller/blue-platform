@@ -33,6 +33,12 @@ test('domain-specific completion rendering is owned by each module', () => {
   assert.match(adminRenderer, /return steps\[step\] \|\| 'Ihre geprüfte Zusammenfassung'/);
 });
 
+
+test('CLAIMS users can delete the optional feedback aggregate stored on this device', () => {
+  assert.ok(claimsReview.includes('localStorage.removeItem(storageKey)'));
+  assert.ok(claimsReview.includes('Gespeicherte Rückmeldung auf diesem Gerät löschen'));
+});
+
 for (const module of modules) {
   test(module.name + ' page satisfies the shared DOM contract and loads its controller first', () => {
     const html = read(module.html);
