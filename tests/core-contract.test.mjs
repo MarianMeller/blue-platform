@@ -39,6 +39,13 @@ test('CLAIMS users can delete the optional feedback aggregate stored on this dev
   assert.ok(claimsReview.includes('Gespeicherte Rückmeldung auf diesem Gerät löschen'));
 });
 
+
+const workRenderer = read('../work/de.js');
+test('WORK presents AGG deadlines as conditional, not as rules for every workplace conflict', () => {
+  assert.ok(workRenderer.includes('Diese AGG-Frist gilt nicht für jeden allgemeinen Teamkonflikt'));
+  assert.ok(workRenderer.includes('keine allgemeine Klagefrist für alle Konflikte am Arbeitsplatz'));
+});
+
 for (const module of modules) {
   test(module.name + ' page satisfies the shared DOM contract and loads its controller first', () => {
     const html = read(module.html);
