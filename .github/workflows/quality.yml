@@ -1,0 +1,46 @@
+name: BLUE quality checks
+
+on:
+  push:
+    branches: [main, "blue/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blue-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit, msedge]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned test dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
+      - name: Install browser for end-to-end tests
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          while IFS= read -r file; do
+            node --check "$file"
+          done < <(find . -type f -name '*.js' -not -path './.git/*' -not -path './node_modules/*')
+      - name: Run module, runtime and browser tests
+        env:
+          BLUE_BROWSER: ${{ matrix.browser }}
+        run: node --test tests/*.test.mjs

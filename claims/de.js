@@ -2,51 +2,51 @@
 const claimsDE = {
   examples: {
     simple: {
-      title: 'Übersichtlich · Angaben wirken vollständig',
+      title: 'Übersichtlich · vollständig',
       text: 'FIKTIVES MUSTER — Inkasso Partner GmbH\\nMusterstraße 12, 10115 Berlin · Tel.: 030 0000000\\nIm Auftrag der Beispiel Versand GmbH fordern wir 84,00 € aus Bestellung Nr. DEMO-45821 vom 12.03.2026.\\nHauptforderung: 79,00 €\\nZinsen: 2,50 €\\nInkassokosten: 2,50 €\\nBitte überweisen Sie innerhalb von 14 Tagen nach Erhalt dieses Schreibens. Eine Kopie der Rechnung ist beigefügt. Bei Rückfragen erreichen Sie uns unter den oben genannten Kontaktdaten.\\nIBAN: DE00 0000 0000 0000 0000 00 (ungültige Demo-Angabe)',
       context: 'Fiktives Übungsbeispiel mit übersichtlichen Angaben, nachvollziehbarer Aufschlüsselung und angemessener privater Frist. Die Demo-IBAN ist absichtlich ungültig. Vollständige Angaben und eine Rechnung beweisen weder die Echtheit des Absenders noch, dass die Forderung besteht. Prüfen Sie beides unabhängig.',
       expectedFlags: [],
       route: 'private'
     },
     incomplete: {
-      title: 'Lückenhaft · wichtige Angaben fehlen',
+      title: 'Lückenhaft · Angaben fehlen',
       text: 'FIKTIVES MUSTER — Schnell Inkasso\\nBerlin\\nWir fordern Sie auf, sofort 156,40 € zu zahlen. Eine Bestellung in unserem Shop wurde nicht bezahlt. Bitte überweisen Sie innerhalb von fünf Tagen, andernfalls wird die Angelegenheit weitergegeben.\\nEs fehlen: Bestellnummer, Aufschlüsselung des Betrags, Name des ursprünglichen Gläubigers und Angaben zur Rechnung oder zum Vertrag.',
       context: 'Fiktiver Brief mit fehlenden Absenderdaten, ohne benannten ursprünglichen Gläubiger, ohne Bestell- oder Rechnungsbezug und ohne Aufschlüsselung. Die kurze Frist und die pauschale Druckformulierung sind weitere Prüfanlässe. Das beweist für sich allein weder Betrug noch, dass keine Forderung besteht.',
       expectedFlags: [1,3,4,5,6,8,11],
       route: 'private'
     },
     suspicious: {
-      title: 'Auffällig · Zahlungsweg und Drohungen prüfen',
+      title: 'Auffällig · Drohungen prüfen',
       text: 'FIKTIVES MUSTER — Euro Collect Service\\nAnschrift: unvollständig\\nLETZTE ZAHLUNGSAUFFORDERUNG: 247,90 €. Zahlen Sie innerhalb von drei Tagen. Andernfalls werden die Zwangsvollstreckung durch den Gerichtsvollzieher und ein Eintrag im Schuldnerverzeichnis veranlasst.\\nEine Rechnung, Vertragsgrundlage oder der ursprüngliche Gläubiger werden nicht genannt. Eine Aufschlüsselung fehlt.\\nZahlung an: PL00 0000 0000 0000 0000 0000 0000 (ungültige Demo-Angabe)',
       context: 'Fiktiver Warnfall: unvollständige Absenderangaben, fehlende Forderungsgrundlage und Betragsaufstellung, sehr kurze Frist, erheblicher Druck sowie eine unbelegte Vollstreckungsdrohung. Die ausländische Demo-IBAN ist absichtlich ungültig und dient nur als Übungsmerkmal. Eine Zwangsvollstreckung setzt grundsätzlich einen Vollstreckungstitel voraus. Prüfen Sie Absender und Zahlungsdaten unabhängig; der Musterbrief beweist keinen Betrug.',
       expectedFlags: [1,3,4,5,6,7,8,9,11],
       route: 'private'
     },
     identity: {
-      title: 'Gleicher Name, andere Anschrift',
+      title: 'Andere Anschrift',
       text: 'Muster-Inkasso · Zahlungsaufforderung\nIm Auftrag des Beispielversands fordern wir 84,00 € aus einer Bestellung. Bitte überweisen Sie binnen fünf Tagen. Eine Rechnungsnummer oder Bestellbeschreibung fehlt.',
       context: 'Sie kennen den Shop nicht. Der Name stimmt, aber die auf dem Brief genannte frühere Anschrift gehört Ihnen nicht. Prüfen Sie eine mögliche Personenverwechslung, bevor Sie reagieren.',
       route: 'private'
     },
     fees: {
-      title: 'Kauf bekannt, Gebühr unklar',
+      title: 'Gebühr unklar',
       text: 'Muster-Inkasso · Erste Zahlungsaufforderung\nAuftraggeber: Beispielmarkt. Kauf eines Regals vom 04.11.2026. Hauptforderung 84,00 €. Geschäftsgebühr: 66,95 € (Satz 1,3).',
       context: 'Übungsannahmen: Auftrag im November 2026. Die unbestrittene Hauptforderung wurde binnen zwei Wochen nach der ersten Zahlungsaufforderung beglichen. Die Tätigkeit war einfach. Betrachtet wird allein die Geschäftsgebühr.',
       route: 'private'
     },
     order: {
-      title: 'Mahnbescheid vom Gericht',
+      title: 'Gerichtlicher Mahnbescheid',
       text: 'Amtsgericht Musterstadt · Mahnbescheid\nAntragsteller: Beispielmarkt. Aktenzeichen: ÜBUNG-M. Dem Schreiben liegt ein Widerspruchsformular bei.',
       context: 'Der Umschlag trägt ein Zustelldatum. Sie können die behauptete Bestellung nicht zuordnen.',
       route: 'order'
     },
     enforce: {
-      title: 'Vollstreckungsbescheid vom Gericht',
+      title: 'Vollstreckungsbescheid',
       text: 'Amtsgericht Musterstadt · Vollstreckungsbescheid\nAktenzeichen: ÜBUNG-V. Beachten Sie die Rechtsbehelfsbelehrung.',
       context: 'Die Forderung ist Ihnen unbekannt. Das Zustelldatum steht auf dem Umschlag.',
       route: 'enforce'
     },
-    custom: {title: 'Eigenen fiktiven Text verwenden',text: '',context: '',route: ''}
+    custom: {title: 'Eigenen fiktiven Text',text: '',context: '',route: ''}
   },
   routes: [
     ['private','Außergerichtlicher Brief eines Inkassounternehmens'],

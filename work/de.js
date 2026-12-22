@@ -52,8 +52,8 @@ const workTopics = {
     timing: [
       ['complaint', '§ 84 BetrVG beschreibt die betriebliche Beschwerde in seinem Anwendungsbereich.'],
       ['agg', 'Bei einem Bezug zu einem geschützten Merkmal kommt zusätzlich die Beschwerde nach § 13 AGG in Betracht.'],
-      ['aggTime', 'Für Ansprüche nach § 15 Abs. 1 oder 2 AGG gilt grundsätzlich eine schriftliche Geltendmachung binnen zwei Monaten. Beginn und tarifliche Abweichungen prüfen. Eine interne Beschwerde sichert diesen Anspruch nicht automatisch.'],
-      ['aggCourt', 'Für eine Entschädigungsklage gilt anschließend grundsätzlich eine eigene Frist von drei Monaten ab schriftlicher Geltendmachung.']
+      ['aggTime', 'Nur wenn der Sachverhalt einen Anspruch nach § 15 Abs. 1 oder 2 AGG begründen kann, muss dieser grundsätzlich binnen zwei Monaten schriftlich geltend gemacht werden. Die Frist beginnt je nach Fall mit Zugang der Ablehnung oder Kenntnis der Benachteiligung; tarifliche Abweichungen sind möglich. Eine interne Beschwerde wahrt diese Frist nicht automatisch. Diese AGG-Frist gilt nicht für jeden allgemeinen Teamkonflikt oder jedes als Mobbing bezeichnete Verhalten.'],
+      ['aggCourt', 'Für eine Klage auf Entschädigung nach § 15 AGG gilt grundsätzlich eine weitere Frist von drei Monaten ab schriftlicher Geltendmachung. Das ist keine allgemeine Klagefrist für alle Konflikte am Arbeitsplatz.']
     ],
     prompts: ['Vorfall und Kenntnis', 'Etwaige schriftliche Geltendmachung'], request: 'Ich möchte die folgenden Vorfälle vertraulich besprechen. Welche Möglichkeiten stehen mir offen und welche Fristen sind zu prüfen?'
   },
