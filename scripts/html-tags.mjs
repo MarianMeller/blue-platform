@@ -1,5 +1,4 @@
-// Small, dependency-free HTML tag reader for the fixed static landing-page audit.
-// It deliberately avoids regular expressions for parsing HTML.
+// Dependency-free reader for the fixed static HTML audit. No regex is used to parse markup.
 function readAttributes(source, start, end) {
   const attributes = new Map();
   let i = start;
@@ -31,6 +30,23 @@ function readAttributes(source, start, end) {
   return attributes;
 }
 
+function readTagEnd(html, start) {
+  let quote = null;
+  let i = start;
+  while (i < html.length) {
+    const ch = html[i];
+    if (quote) {
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === '>') {
+      return i;
+    }
+    i++;
+  }
+  return -1;
+}
+
 export function findHtmlElements(html, tagName) {
   const tag = tagName.toLowerCase();
   const needle = '<' + tag;
@@ -46,20 +62,8 @@ export function findHtmlElements(html, tagName) {
       cursor = afterName;
       continue;
     }
-    let end = afterName;
-    let quote = null;
-    while (end < html.length) {
-      const ch = html[end];
-      if (quote) {
-        if (ch === quote) quote = null;
-      } else if (ch === '"' || ch === "'") {
-        quote = ch;
-      } else if (ch === '>') {
-        break;
-      }
-      end++;
-    }
-    if (end >= html.length) break;
+    const end = readTagEnd(html, afterName);
+    if (end < 0) break;
     const attributes = readAttributes(html, afterName, end);
     let content = '';
     let elementEnd = end + 1;
@@ -72,12 +76,34 @@ export function findHtmlElements(html, tagName) {
         continue;
       }
       content = html.slice(elementEnd, close);
-      let closeEnd = close + 8;
-      while (closeEnd < html.length && html[closeEnd] !== '>') closeEnd++;
-      elementEnd = Math.min(closeEnd + 1, html.length);
+      const closeEnd = readTagEnd(html, close + 8);
+      if (closeEnd < 0) break;
+      elementEnd = closeEnd + 1;
     }
     elements.push({ attributes, content });
     cursor = elementEnd;
   }
   return elements;
+}
+
+export function hasInlineEventHandlers(html) {
+  const lower = html.toLowerCase();
+  let cursor = 0;
+  while (cursor < html.length) {
+    const open = lower.indexOf('<', cursor);
+    if (open < 0) return false;
+    const next = lower[open + 1];
+    if (!next || next === '/' || next === '!' || next === '?') {
+      cursor = open + 1;
+      continue;
+    }
+    let nameEnd = open + 1;
+    while (nameEnd < html.length && !/[\\t\\n\\f\\r />]/.test(html[nameEnd])) nameEnd++;
+    const end = readTagEnd(html, nameEnd);
+    if (end < 0) return false;
+    const attrs = readAttributes(html, nameEnd, end);
+    for (const name of attrs.keys()) if (name.startsWith('on')) return true;
+    cursor = end + 1;
+  }
+  return false;
 }
