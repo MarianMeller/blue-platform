@@ -41,8 +41,8 @@
 | Malformed or oversized file | Browser resource exhaustion or unexpected parsing | .txt extension check, 65,536-byte size limit, local File API read; automated boundary test | MIME type and content are user-controlled; future parsers need their own validation |
 | Unintended network exfiltration | Disclosure of entered text | connect-src none, no application API calls found in reviewed modules, automated tests observe no outbound requests in tested flows | Meta CSP and test coverage do not establish hosting headers or all browser/platform behaviour |
 | Accidental persistence | Sensitive case text remains after leaving the page | Shared controller clears on pagehide; refresh tests confirm working text is not in localStorage; CLAIMS feedback can be deleted in-app | CLAIMS feedback remains until the user deletes it or clears browser site data |
-| Dependency or build pipeline compromise | Malicious code enters a public release | Playwright pinned for tests; CI syntax and runtime tests | CodeQL analysis and TruffleHog secret scanning are configured in CI; npm audit runs in quality CI. No package-lock.json is present, so npm install does not provide a fully locked dependency graph. GitHub's dependency-review action is currently unsupported because the repository dependency graph is disabled. No independent supply-chain audit has been performed |
-| Compromised repository credentials or accidental secret commit | Repository takeover or disclosure | Public code review and restricted CI permissions | Branch protection is not yet confirmed; secret scanning and least-privilege review remain open |
+| Dependency or build pipeline compromise | Malicious code enters a public release | Playwright pinned; reviewed package-lock.json committed; CI uses npm ci; npm audit reports zero vulnerabilities; CodeQL analysis completed successfully; TruffleHog branch-diff scan reported zero verified and unverified findings | Full-history secret scan remains scheduled; GitHub dependency graph is disabled; CodeQL alerts still need manual review; no independent supply-chain audit has been performed |
+| Compromised repository credentials or accidental secret commit | Repository takeover or disclosure | CI permissions are restricted; TruffleHog scans the PR branch diff; no verified or unverified findings were reported in the latest scan | The default `main` branch is currently unprotected (`protected: false`) and the repository has no rulesets; required checks and review protection must be configured before merging. Full-history scan and manual CodeQL alert review remain open |
 | Malicious or misleading external source | User follows a harmful or incorrect destination | Links are explicit and visible; source labels are part of modules | External sites are outside BLUE's control; verify destinations and avoid implying endorsement |
 | Incomplete operator / third-party transparency | Users cannot identify the operator or understand external processing | Page has a brief local-data notice, a visible contact email and explicit SumUp/mailto/social hand-offs | No dedicated imprint or full privacy notice was found in the reviewed landing page; hosting logs and SumUp processing need clearer operator, purpose, recipient and retention information |
 | Stale or misapplied legal/health information | Harmful user decision | Sources and limitations are displayed; drafts require user review | No independent domain validation for every rule, jurisdiction and date |
@@ -56,25 +56,28 @@
 - The shared controller accepts only .txt files up to 65,536 bytes.
 - Working state is cleared on pagehide and on back-forward cache restoration.
 - The current modules contain no application fetch, XMLHttpRequest, WebSocket or sendBeacon calls in the reviewed source.
-- Browser tests cover all five modules in Chromium, Firefox, Microsoft Edge and WebKit baseline runs; the expanded mobile/Edge matrix is tracked in the draft PR.
+- The current 58-test suite passes in Chromium, Firefox, Microsoft Edge and WebKit (58/58 in each engine), including the expanded mobile, CLAIMS feedback deletion and seven-scenario WORK coverage.
 - User text is tested as inert text, not executable markup.
 - Optional CLAIMS feedback is stored locally only after an explicit user action and can be deleted from the CLAIMS completion screen.
+- CI installs the exact dependency tree with `npm ci`; `npm audit --audit-level=high` reported zero vulnerabilities in the latest run.
+- Latest TruffleHog branch-diff scan completed with zero verified and zero unverified findings. This was not a full repository-history scan.
+- Latest CodeQL JavaScript analysis completed and uploaded results; this does not establish that the Security alerts page is empty.
 
 ## 6. Required security work before a real-user pilot
 
 1. Review CodeQL alerts in GitHub Security; a successful upload is not the same as an alert-free result.
-2. Complete a full-branch TruffleHog scan and review any findings; rotate any exposed credential rather than merely deleting it.
-3. Keep npm audit and Dependabot updates active. Enable GitHub dependency graph before relying on dependency-review-action.
+2. Complete the scheduled full-history TruffleHog scan and review any findings; rotate any exposed credential rather than merely deleting it.
+3. Enable GitHub dependency graph before relying on dependency-review-action; keep npm audit and Dependabot updates active.
 4. Verify deployed HTTP response headers, TLS configuration and hosting-provider behaviour.
 5. Review the entire repository history and deployment secrets.
-6. Confirm main-branch protection, required reviews and CI status checks.
-7. Verify the in-app deletion control for CLAIMS feedback in the cross-browser suite.
+6. Enable protection for `main`, require the four browser CI checks and at least one review where practical; current audit found `main` unprotected and no repository rulesets.
+7. In-app deletion of optional CLAIMS feedback is covered by the current cross-browser suite.
 8. Conduct a manual threat-led code review and an independent security assessment.
 9. Test keyboard, screen-reader and mobile behaviour with real assistive technology and devices.
 10. Define incident response, vulnerability intake, release rollback and ownership.
 11. Re-run the threat model whenever persistence, external APIs, AI, analytics, authentication or server-side processing is introduced.
 12. Complete the operator imprint and privacy information after legal review, covering hosting connection data, local storage, SumUp checkout and user-initiated email/social hand-offs; assess DDG § 5 and GDPR transparency duties.
-13. Generate and commit a reviewed npm lockfile, then use npm ci so CI installs a reproducible dependency tree.
+13. Keep `package-lock.json` reviewed and committed; CI now uses `npm ci` to install the locked dependency tree.
 
 ## 7. Non-negotiable design rules
 
