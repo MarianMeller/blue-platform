@@ -22,7 +22,7 @@ before(async () => {
   server = createServer(async (request, response) => {
     try {
       const pathname = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);
-      const relative = pathname === '/' ? '/index.html' : pathname;
+      const relative = pathname === '/' ? '/index.html' : pathname.endsWith('/') ? pathname + 'index.html' : pathname;
       const file = resolve(root, '.' + relative);
       if (file !== root && !file.startsWith(root + sep)) {
         response.writeHead(403).end('Forbidden');
