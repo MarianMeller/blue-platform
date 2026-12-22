@@ -71,16 +71,24 @@ function mountReview(pack, sourceRegistry) {
       state.feedback='';
     }
     byId('stepTitle').textContent = caption;
-    const nav=byId('stepNav');
-    nav.replaceChildren();
-    stepNames.forEach((name,index)=>{
-      const item=el('span',(index+1)+'. '+name);
-      if(state.step===index) item.setAttribute('aria-current','step');
-      if(state.step>index) item.classList.add('done');
-      nav.append(item);
-    });
+    const nav = byId('stepNav');
+    // Navigation progress is optional: specialised modules may use their own
+    // presentation. The shared controller must not assume this element exists.
+    if (nav) {
+      nav.replaceChildren();
+      stepNames.forEach((name,index) => {
+        const item = el('span',(index+1)+'. '+name);
+        if (state.step === index) item.setAttribute('aria-current','step');
+        if (state.step > index) item.classList.add('done');
+        nav.append(item);
+      });
+    }
     byId('progress').textContent=state.step>5 ? 'Übung abgeschlossen · 6 von 6 Schritten' : 'Schritt '+Math.min(state.step+1,6)+' von 6';
-    if (state.step>5) renderTakeaway();
+    // CLAIMS owns the detailed debt-collection takeaway. Other modules render
+    // their own domain-specific final step inside pack.render(session).
+    if (state.step > 5 && Array.isArray(pack.disclosures) && Array.isArray(pack.redFlags)) {
+      renderTakeaway();
+    }
     if (focus) byId('stepTitle').focus();
   }
   function renderTakeaway() {
@@ -296,12 +304,18 @@ function mountReview(pack, sourceRegistry) {
       if (revision === state.fileRevision) byId('fileStatus').textContent = pack.invalidFile;
     }
   };
-  byId('startExercise').onclick = () => {
-    byId('startScreen').hidden = true;
-    byId('sampleSection').hidden = false;
-    byId('reviewSection').hidden = false;
-    show(true);
-  };
+  const startExercise = byId('startExercise');
+  if (startExercise) {
+    startExercise.onclick = () => {
+      const startScreen = byId('startScreen');
+      const sampleSection = byId('sampleSection');
+      const reviewSection = byId('reviewSection');
+      if (startScreen) startScreen.hidden = true;
+      if (sampleSection) sampleSection.hidden = false;
+      if (reviewSection) reviewSection.hidden = false;
+      show(true);
+    };
+  }
   next.onclick = () => {
     if (next.disabled || next.hidden) return;
     if (state.step === 0) state.feedback = 'Gut. Sie haben den Absender und – soweit möglich – den Registereintrag geprüft. Jetzt sehen wir uns an, worum es bei der Forderung geht.';
@@ -316,12 +330,15 @@ function mountReview(pack, sourceRegistry) {
     show(true);
   };
   byId('clear').onclick = () => { clear(); sample.focus(); };
-  byId('zoomLetter').onclick = () => {
-    const letter=byId('letter');
-    const expanded=letter.classList.toggle('zoomed');
-    byId('zoomLetter').setAttribute('aria-pressed',String(expanded));
-    byId('zoomLetter').textContent=expanded ? 'Brieftext normal anzeigen' : 'Brieftext vergrößern';
-  };
+  const zoomLetter = byId('zoomLetter');
+  if (zoomLetter) {
+    zoomLetter.onclick = () => {
+      const letter = byId('letter');
+      const expanded = letter.classList.toggle('zoomed');
+      zoomLetter.setAttribute('aria-pressed',String(expanded));
+      zoomLetter.textContent = expanded ? 'Brieftext normal anzeigen' : 'Brieftext vergrößern';
+    };
+  }
   window.addEventListener('pagehide',clear);
   window.addEventListener('pageshow', event => { if (event.persisted) clear(); });
   clear();
