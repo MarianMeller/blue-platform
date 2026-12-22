@@ -17,7 +17,7 @@ This roadmap separates completed repository work from future design and verifica
 
 **In progress — first Chromium browser suite passes in CI (28/28 tests).**
 
-- Added pinned Playwright and Chromium end-to-end scenarios for CLAIMS, ADMIN, HEALTH, BENEFITS / SOCIAL and WORK.
+- Added pinned Playwright end-to-end scenarios for CLAIMS, ADMIN, HEALTH, BENEFITS / SOCIAL and WORK, with Chromium, Firefox and WebKit CI matrix coverage.
 - **Verified in Chromium:** first load, first-step navigation, back navigation, reset, custom fictional text rendered without creating executable markup, and .txt import size boundaries for all five modules.
 - **Still required:** every step transition and completion path, page refresh/lifecycle behaviour, Firefox/WebKit/Edge and Android browser coverage, keyboard and assistive-technology testing.
 - Verify that each module renders its own completion state.
