@@ -56,7 +56,7 @@ The meta policy is not a substitute for verifying HTTP response headers. Live ho
 - The shared controller clears its working state on pagehide.
 - It also clears when a page is restored from the back-forward cache.
 - Automated tests verify that custom working text is absent after refresh and is not written to localStorage.
-- The optional CLAIMS feedback aggregate is a separate, explicit action and remains in localStorage until the user clears browser site data. The application currently does not provide an in-app deletion control for that aggregate.
+- The optional CLAIMS feedback aggregate is a separate, explicit action and remains in localStorage until the user deletes it with the in-app control or clears browser site data. The CLAIMS completion screen provides a local deletion control; the aggregate is not transmitted.
 
 ## 5. AI and external processing
 
