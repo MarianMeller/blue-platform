@@ -66,6 +66,32 @@ async function openModule(name) {
   return { page, errors, externalRequests };
 }
 
+test('landing page loads under strict CSP and its local interactions remain functional', async () => {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(7000);
+  const errors = [];
+  const externalRequests = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => {
+    if (!request.url().startsWith(baseUrl)) externalRequests.push(request.url());
+  });
+  try {
+    await page.goto(baseUrl + '/', { waitUntil: 'networkidle' });
+    assert.ok((await page.locator('h1').innerText()).includes('BLUE'));
+    assert.equal(await page.locator('#blue-language').isVisible(), true);
+    assert.equal(await page.locator('#topic').isVisible(), true);
+
+    await page.locator('#blue-language').selectOption('de');
+    await page.locator('#topic').selectOption('appeal');
+    const demoText = await page.locator('#demoOutput').innerText();
+    assert.ok(demoText.trim().length > 30, 'translated demo content should render');
+    assert.deepEqual(errors, [], 'strict CSP must not block required local scripts');
+    assert.deepEqual(externalRequests, [], 'landing-page interactions must not call external services');
+  } finally {
+    await page.close();
+  }
+});
+
 for (const name of pages) {
   test(name + ': first-step navigation, back navigation and reset work in Chromium', async () => {
     const { page, errors, externalRequests } = await openModule(name);
