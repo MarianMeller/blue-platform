@@ -1,0 +1,134 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
+import { chromium } from 'playwright';
+
+const root = resolve(process.cwd());
+const pages = ['claims', 'admin', 'health', 'benefits', 'work'];
+let server;
+let browser;
+let baseUrl;
+
+const mime = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8'
+};
+
+before(async () => {
+  server = createServer(async (request, response) => {
+    try {
+      const pathname = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);
+      const relative = pathname === '/' ? '/index.html' : pathname;
+      const file = resolve(root, '.' + relative);
+      if (file !== root && !file.startsWith(root + sep)) {
+        response.writeHead(403).end('Forbidden');
+        return;
+      }
+      const body = await readFile(file);
+      response.writeHead(200, {
+        'content-type': mime[extname(file)] || 'application/octet-stream',
+        'x-content-type-options': 'nosniff'
+      });
+      response.end(body);
+    } catch {
+      response.writeHead(404).end('Not found');
+    }
+  });
+  await new Promise((resolveListen) => server.listen(0, '127.0.0.1', resolveListen));
+  baseUrl = 'http://127.0.0.1:' + server.address().port;
+  browser = await chromium.launch({ headless: true });
+});
+
+after(async () => {
+  if (browser) await browser.close();
+  if (server) await new Promise((resolveClose) => server.close(resolveClose));
+});
+
+async function openModule(name) {
+  const page = await browser.newPage();
+  const errors = [];
+  const externalRequests = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => {
+    if (!request.url().startsWith(baseUrl)) externalRequests.push(request.url());
+  });
+  await page.goto(baseUrl + '/' + name + '/', { waitUntil: 'networkidle' });
+  return { page, errors, externalRequests };
+}
+
+for (const name of pages) {
+  test(name + ': first-step navigation, back navigation and reset work in Chromium', async () => {
+    const { page, errors, externalRequests } = await openModule(name);
+    try {
+      const initialTitle = (await page.locator('#stepTitle').innerText()).trim();
+      assert.ok(initialTitle.length > 0, 'initial step title is rendered');
+
+      if (name === 'claims') {
+        await page.locator('#choice-route').selectOption('private');
+      }
+
+      const next = page.locator('#next');
+      assert.equal(await next.isDisabled(), false, 'first example should satisfy the first-step gate');
+      await next.click();
+      const secondProgress = await page.locator('#progress').innerText();
+      assert.match(secondProgress, /2\s+von\s+6|2\s*\/\s*6|Schritt\s+2/i);
+      assert.equal(await page.locator('#back').isVisible(), true);
+
+      await page.locator('#back').click();
+      assert.match(await page.locator('#progress').innerText(), /1\s+von\s+6|1\s*\/\s*6|Schritt\s+1/i);
+
+      await page.locator('#clear').click();
+      assert.match(await page.locator('#progress').innerText(), /1\s+von\s+6|1\s*\/\s*6|Schritt\s+1/i);
+      assert.deepEqual(errors, [], 'no uncaught browser exceptions');
+      assert.deepEqual(externalRequests, [], 'the local exercise must not contact external services');
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(name + ': custom fictional text is rendered as text, not executable markup', async () => {
+    const { page, errors, externalRequests } = await openModule(name);
+    try {
+      await page.locator('#sample').selectOption('custom');
+      const payload = '<img src=x onerror=alert(1)> BLUE synthetic test';
+      await page.locator('#custom').fill(payload);
+      assert.ok((await page.locator('#letter').innerText()).includes(payload));
+      assert.equal(await page.locator('#letter img').count(), 0, 'user text must not create an image element');
+      assert.deepEqual(errors, [], 'custom text must not cause an uncaught exception');
+      assert.deepEqual(externalRequests, [], 'custom text must not trigger outbound requests');
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(name + ': .txt import accepts a small fictional file and rejects files over 64 KiB', async () => {
+    const { page, errors, externalRequests } = await openModule(name);
+    try {
+      await page.locator('#sample').selectOption('custom');
+      const fileInput = page.locator('#file');
+      await fileInput.setInputFiles({
+        name: 'blue-fictional-example.txt',
+        mimeType: 'text/plain',
+        buffer: Buffer.from('FIKTIVER BLUE TESTTEXT — keine echten Personendaten.')
+      });
+      await page.waitForFunction(() => document.querySelector('#fileStatus')?.textContent.length > 0);
+      assert.match(await page.locator('#fileStatus').innerText(), /geöffnet|geöffnet|opened/i);
+      assert.ok((await page.locator('#letter').innerText()).includes('FIKTIVER BLUE TESTTEXT'));
+
+      await fileInput.setInputFiles({
+        name: 'too-large.txt',
+        mimeType: 'text/plain',
+        buffer: Buffer.alloc(65537, 65)
+      });
+      assert.match(await page.locator('#fileStatus').innerText(), /höchstens 64 KiB|64 KiB/i);
+      assert.deepEqual(errors, [], 'file handling must not cause an uncaught exception');
+      assert.deepEqual(externalRequests, [], 'file import must remain local');
+    } finally {
+      await page.close();
+    }
+  });
+}
