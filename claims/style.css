@@ -64,3 +64,63 @@ input[type=checkbox]{width:auto;margin-right:.45rem;vertical-align:middle}
 .question-actions button.copy-primary{background:#0878bd;color:#fff;border:2px solid #65c5ff;font-size:1.05rem;font-weight:850;padding:.85rem 1.3rem;min-height:3.2rem;max-width:100%;box-shadow:0 3px 0 rgba(9,35,57,.2)}
 .question-actions button.copy-primary:hover{filter:brightness(1.12)}
 @media(max-width:640px){.review .step-nav{top:0}.step-nav span{padding:.45rem .25rem}}
+
+
+/* BLUE CLAIMS — restrained transitions, with reduced-motion support. */
+#startExercise{
+  background:#0878bd;color:#fff;font-size:1.15rem;font-weight:750;
+  padding:16px 28px;border-radius:12px;border:2px solid #65c5ff;
+  box-shadow:0 4px 12px rgba(8,120,189,.25);cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+#startExercise:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(8,120,189,.35);background:#0668a3}
+#startExercise:focus-visible{outline:3px solid #0b4f7a;outline-offset:4px}
+
+.review .step-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem}
+.review .step-nav span{
+  padding:7px 9px;border-radius:999px;background:#e8f1f8;color:#4a6a85;
+  transition:background-color .25s ease,color .25s ease,transform .25s ease;
+}
+.review .step-nav span::before{height:5px;margin-bottom:6px;background:#cbd9df}
+.review .step-nav span[aria-current="step"]{
+  background:#0878bd;color:#fff;font-weight:750;transform:scale(1.025)
+}
+.review .step-nav span[aria-current="step"]::before{background:#fff}
+.review .step-nav span.done{background:#e5f1e8;color:#234c31}
+.review .step-nav span.done::before{background:#6b9b76}
+
+#progress{position:relative;margin:.4rem 0 1rem;padding-bottom:14px;font-weight:600;color:#5a6b7a}
+#progress::after,#progress::before{
+  content:"";position:absolute;left:0;bottom:0;height:6px;border-radius:999px
+}
+#progress::after{right:0;background:#e5eef5}
+#progress::before{
+  z-index:1;width:var(--progress,16.66%);background:#0878bd;
+  transition:width .35s cubic-bezier(.4,0,.2,1)
+}
+.question-actions button.copy-primary{
+  display:inline-flex;align-items:center;gap:8px;margin:12px 0;
+  background:#0a7c4a;color:#fff;padding:12px 22px;border-radius:10px;
+  font-weight:750;border:0;min-height:44px;
+  transition:background-color .18s ease,transform .18s ease,box-shadow .18s ease
+}
+.question-actions button.copy-primary::before{content:"📋";font-size:1.1em;transition:transform .18s ease}
+.question-actions button.copy-primary:hover{background:#086b3e;transform:translateY(-1px);box-shadow:0 4px 10px rgba(8,107,62,.2)}
+.question-actions button.copy-primary:hover::before{transform:scale(1.1)}
+
+.hero a.button[href="claims/"],#what-you-get a.button[href="claims/"]{
+  padding:15px 23px;min-height:48px;font-size:1.05rem;
+  box-shadow:0 3px 8px rgba(8,120,189,.25);
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease
+}
+.hero a.button[href="claims/"]:hover,#what-you-get a.button[href="claims/"]:hover{
+  transform:translateY(-1px);box-shadow:0 5px 12px rgba(8,120,189,.32)
+}
+#body>*{animation:blueStepIn .28s ease both}
+@keyframes blueStepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  #startExercise,.review .step-nav span,#progress::before,
+  .question-actions button.copy-primary,.question-actions button.copy-primary::before,
+  .hero a.button[href="claims/"],#what-you-get a.button[href="claims/"],
+  #body>*{transition:none!important;animation:none!important;transform:none!important}
+}
