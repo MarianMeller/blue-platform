@@ -24,7 +24,7 @@ test('shared controller treats optional navigation as optional', () => {
   assert.match(core, /if\s*\(zoomLetter\)\s*\{/);
 });
 
-test('domain-specific final summaries are not overwritten by CLAIMS summary', () => {
+test('domain-specific completion rendering is owned by each module', () => {
   assert.match(core, /state\.step\s*>\s*5\s*&&\s*Array\.isArray\(pack\.disclosures\)\s*&&\s*Array\.isArray\(pack\.redFlags\)/);
 });
 
