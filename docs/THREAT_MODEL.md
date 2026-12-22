@@ -44,6 +44,7 @@
 | Dependency or build pipeline compromise | Malicious code enters a public release | Playwright pinned for tests; CI syntax and runtime tests | CodeQL analysis and TruffleHog secret scanning are configured in CI; npm audit runs in quality CI. GitHub's dependency-review action is currently unsupported because the repository dependency graph is disabled. No independent supply-chain audit has been performed |
 | Compromised repository credentials or accidental secret commit | Repository takeover or disclosure | Public code review and restricted CI permissions | Branch protection is not yet confirmed; secret scanning and least-privilege review remain open |
 | Malicious or misleading external source | User follows a harmful or incorrect destination | Links are explicit and visible; source labels are part of modules | External sites are outside BLUE's control; verify destinations and avoid implying endorsement |
+| Incomplete operator / third-party transparency | Users cannot identify the operator or understand external processing | Page has a brief local-data notice, a visible contact email and explicit SumUp/mailto/social hand-offs | No dedicated imprint or full privacy notice was found in the reviewed landing page; hosting logs and SumUp processing need clearer operator, purpose, recipient and retention information |
 | Stale or misapplied legal/health information | Harmful user decision | Sources and limitations are displayed; drafts require user review | No independent domain validation for every rule, jurisdiction and date |
 | User over-reliance on a generated draft | Incorrect or premature real-world action | Human confirmation, no automatic sending, explicit limitations | User may still rely on an inaccurate draft; professional escalation and comprehension tests required |
 | Future prompt injection through documents or AI output | Model manipulation, data disclosure or unsafe recommendation | No AI provider is currently integrated | Must be threat-modelled before any AI feature is enabled |
@@ -72,6 +73,7 @@
 9. Test keyboard, screen-reader and mobile behaviour with real assistive technology and devices.
 10. Define incident response, vulnerability intake, release rollback and ownership.
 11. Re-run the threat model whenever persistence, external APIs, AI, analytics, authentication or server-side processing is introduced.
+12. Complete the operator imprint and privacy information after legal review, covering hosting connection data, local storage, SumUp checkout and user-initiated email/social hand-offs; assess DDG § 5 and GDPR transparency duties.
 
 ## 7. Non-negotiable design rules
 
