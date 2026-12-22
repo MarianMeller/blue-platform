@@ -15,10 +15,11 @@ This roadmap separates completed repository work from future design and verifica
 
 ## Phase 1 — Prove browser behaviour
 
-**In progress — browser suite added; CI result pending.**
+**In progress — first Chromium browser suite passes in CI (28/28 tests).**
 
 - Added pinned Playwright and Chromium end-to-end scenarios for CLAIMS, ADMIN, HEALTH, BENEFITS / SOCIAL and WORK.
-- Test first load, all step transitions, back navigation, restart, custom fictional text, .txt import limits and page refresh.
+- **Verified in Chromium:** first load, first-step navigation, back navigation, reset, custom fictional text rendered without creating executable markup, and .txt import size boundaries for all five modules.
+- **Still required:** every step transition and completion path, page refresh/lifecycle behaviour, Firefox/WebKit/Edge and Android browser coverage, keyboard and assistive-technology testing.
 - Verify that each module renders its own completion state.
 - Test current Chrome, Edge and Firefox on desktop and a representative Android browser.
 - Test keyboard-only use, focus order, zoom, labels and screen-reader landmarks.
