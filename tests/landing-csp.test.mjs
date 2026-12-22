@@ -1,19 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { findHtmlElements, hasInlineEventHandlers } from '../scripts/html-tags.mjs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
-const inlineScripts = scripts.filter(match => !/\bsrc\s*=/i.test(match[1]));
-const scriptSources = scripts.map(match => {
-  const src = match[1].match(/\bsrc=["']([^"']+)["']/i);
-  return src ? src[1] : null;
-}).filter(Boolean);
-const csp = html.match(/<meta[^>]+http-equiv="Content-Security-Policy"[^>]+content="([^"]+)"/i)?.[1] || '';
+const scripts = findHtmlElements(html, 'script');
+const inlineScripts = scripts.filter(({ attributes }) => !attributes.has('src'));
+const scriptSources = scripts.map(({ attributes }) => attributes.get('src')).filter(Boolean);
+const meta = findHtmlElements(html, 'meta').find(({ attributes }) =>
+  (attributes.get('http-equiv') || '').toLowerCase() === 'content-security-policy');
+const csp = meta?.attributes.get('content') || '';
 
 test('landing page has no inline executable scripts or inline event handlers', () => {
   assert.equal(inlineScripts.length, 0, 'all executable scripts must be external files so script-src self can remain strict');
-  assert.doesNotMatch(html, /\son[a-z]+\s*=\s*["']/i, 'inline event handlers are prohibited');
+  assert.equal(hasInlineEventHandlers(html), false, 'inline event handlers are prohibited');
   assert.deepEqual(scriptSources, ['landing-data.js', 'landing.js', 'landing-ui.js']);
 });
 
@@ -29,11 +29,11 @@ test('landing page applies a restrictive browser-side CSP and referrer policy', 
     "frame-src 'none'"
   ]) assert.ok(csp.includes(directive), 'missing CSP directive: ' + directive);
 
-  assert.match(html, /<meta\s+name=["']referrer["']\s+content=["']strict-origin-when-cross-origin["']/i);
+  assert.ok(html.includes('name="referrer"') && html.includes('content="strict-origin-when-cross-origin"'));
 });
 
 test('landing page script and style assets are local-only', () => {
-  assert.ok(scriptSources.every(src => !/^https?:\/\//i.test(src)));
-  assert.match(csp, /style-src\s+'self'\s+'unsafe-inline'/);
-  assert.match(csp, /img-src\s+'self'\s+data:/);
+  assert.ok(scriptSources.every(src => !src.startsWith('http://') && !src.startsWith('https://')));
+  assert.ok(csp.includes("style-src 'self' 'unsafe-inline'"));
+  assert.ok(csp.includes('img-src \'self\' data:'));
 });
