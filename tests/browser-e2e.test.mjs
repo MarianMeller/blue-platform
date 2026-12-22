@@ -6,7 +6,7 @@ import { extname, resolve, sep } from 'node:path';
 import { chromium, firefox, webkit } from 'playwright';
 
 const browserName = process.env.BLUE_BROWSER || 'chromium';
-const browserType = { chromium, firefox, webkit }[browserName];
+const browserType = browserName === 'msedge' ? chromium : { chromium, firefox, webkit }[browserName];
 if (!browserType) throw new Error('Unsupported BLUE_BROWSER: ' + browserName);
 
 const root = resolve(process.cwd());
@@ -44,7 +44,7 @@ before(async () => {
   });
   await new Promise((resolveListen) => server.listen(0, '127.0.0.1', resolveListen));
   baseUrl = 'http://127.0.0.1:' + server.address().port;
-  browser = await browserType.launch({ headless: true });
+  browser = await browserType.launch({ headless: true, ...(browserName === 'msedge' ? { channel: 'msedge' } : {}) });
 });
 
 after(async () => {
@@ -154,6 +154,23 @@ for (const name of pages) {
       assert.ok((await page.locator('#body').innerText()).trim().length > 0,
         'the final review or summary should contain useful content');
       assert.deepEqual(errors, [], 'full review must not cause uncaught browser exceptions');
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(name + ': narrow mobile viewport has no horizontal page overflow', async () => {
+    const { page, errors } = await openModule(name);
+    try {
+      await page.setViewportSize({ width: 390, height: 844 });
+      const dimensions = await page.evaluate(() => ({
+        documentWidth: document.documentElement.scrollWidth,
+        bodyWidth: document.body.scrollWidth,
+        viewportWidth: document.documentElement.clientWidth
+      }));
+      assert.ok(Math.max(dimensions.documentWidth, dimensions.bodyWidth) <= dimensions.viewportWidth + 1,
+        name + ' should not require horizontal scrolling at 390 CSS pixels: ' + JSON.stringify(dimensions));
+      assert.deepEqual(errors, [], 'mobile viewport must not cause uncaught exceptions');
     } finally {
       await page.close();
     }
