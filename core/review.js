@@ -163,7 +163,7 @@ function mountReview(pack, sourceRegistry) {
     box.append(qList);
 
     const actions=el('div',undefined,'question-actions');
-    const copy=el('button','Fragen kopieren');copy.type='button';
+    const copy=el('button','Fragen kopieren','copy-primary');copy.type='button';
     copy.onclick=async()=>{
       const content='BLUE CLAIMS / DEBT — Fragen zur Klärung\\n'+questions.map((q,i)=>(i+1)+'. '+q).join('\\n');
       try{await navigator.clipboard.writeText(content);copy.textContent='Fragen kopiert';}
@@ -307,7 +307,6 @@ function mountReview(pack, sourceRegistry) {
     if (state.step === 0) state.feedback = 'Gut. Sie haben den Absender und – soweit möglich – den Registereintrag geprüft. Jetzt sehen wir uns an, worum es bei der Forderung geht.';
     else if (state.step === 2) state.feedback = 'Betrag und Kosten sind eingeordnet. Jetzt prüfen wir Fristen und mögliche Warnsignale.';
     else if (state.step === 4) state.feedback = 'Zum Schluss erhalten Sie eine Zusammenfassung und eine Liste mit Fragen, die Sie mit einem Klick kopieren können.';
-    else if (state.step === 4) state.feedback = 'Zum Schluss erhalten Sie eine Zusammenfassung und eine Liste mit Fragen zum Kopieren.';
     state.step++;
     show(true);
   };
