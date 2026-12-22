@@ -58,8 +58,9 @@ async function openModule(name) {
   const errors = [];
   const externalRequests = [];
   page.on('pageerror', error => errors.push(error.message));
+  const localHost = new URL(baseUrl).host;
   page.on('request', request => {
-    if (!request.url().startsWith(baseUrl)) externalRequests.push(request.url());
+    if (new URL(request.url()).host !== localHost) externalRequests.push(request.url());
   });
   await page.goto(baseUrl + '/' + name + '/', { waitUntil: 'networkidle' });
   if (name === 'claims') await page.locator('#startExercise').click();
@@ -72,8 +73,9 @@ test('landing page loads under strict CSP and its local interactions remain func
   const errors = [];
   const externalRequests = [];
   page.on('pageerror', error => errors.push(error.message));
+  const localHost = new URL(baseUrl).host;
   page.on('request', request => {
-    if (!request.url().startsWith(baseUrl)) externalRequests.push(request.url());
+    if (new URL(request.url()).host !== localHost) externalRequests.push(request.url());
   });
   try {
     await page.goto(baseUrl + '/', { waitUntil: 'networkidle' });
@@ -190,11 +192,28 @@ for (const name of pages) {
     const { page, errors } = await openModule(name);
     try {
       await page.setViewportSize({ width: 390, height: 844 });
-      const dimensions = await page.evaluate(() => ({
-        documentWidth: document.documentElement.scrollWidth,
-        bodyWidth: document.body.scrollWidth,
-        viewportWidth: document.documentElement.clientWidth
-      }));
+      const dimensions = await page.evaluate(() => {
+        const offenders = [...document.querySelectorAll('body *')].map(element => {
+          const rect = element.getBoundingClientRect();
+          return {
+            tag: element.tagName,
+            id: element.id,
+            className: typeof element.className === 'string' ? element.className : '',
+            left: Math.round(rect.left * 10) / 10,
+            right: Math.round(rect.right * 10) / 10,
+            width: Math.round(rect.width * 10) / 10,
+            scrollWidth: element.scrollWidth,
+            clientWidth: element.clientWidth
+          };
+        }).filter(item => item.right > document.documentElement.clientWidth + 1 || item.left < -1)
+          .sort((a, b) => b.right - a.right).slice(0, 12);
+        return {
+          documentWidth: document.documentElement.scrollWidth,
+          bodyWidth: document.body.scrollWidth,
+          viewportWidth: document.documentElement.clientWidth,
+          offenders
+        };
+      });
       assert.ok(Math.max(dimensions.documentWidth, dimensions.bodyWidth) <= dimensions.viewportWidth + 1,
         name + ' should not require horizontal scrolling at 390 CSS pixels: ' + JSON.stringify(dimensions));
       assert.deepEqual(errors, [], 'mobile viewport must not cause uncaught exceptions');
