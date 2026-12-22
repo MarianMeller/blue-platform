@@ -32,7 +32,7 @@ jobs:
         uses: github/codeql-action/analyze@v3
 
   secrets:
-    name: Scan changed commits for exposed secrets
+    name: Scan branch history for exposed secrets
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
