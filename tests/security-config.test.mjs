@@ -12,3 +12,13 @@ test('TruffleHog uses event-aware commit ranges and has full history available',
   assert.ok(!/^\s*(base|head):/m.test(secretJob), 'do not override the action event-aware base/head selection');
   assert.ok(workflow.includes('    - cron:'), 'scheduled scans must remain enabled for full-history review');
 });
+
+test('quality workflow installs the exact npm lockfile with npm ci', () => {
+  const quality = readFileSync(new URL('../.github/workflows/quality.yml', import.meta.url), 'utf8');
+  const lock = JSON.parse(readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'));
+  assert.match(quality, /npm ci --ignore-scripts --no-audit --no-fund/);
+  assert.equal(lock.lockfileVersion, 3);
+  assert.equal(lock.packages[''].devDependencies.playwright, '1.56.1');
+  assert.equal(lock.packages['node_modules/playwright'].version, '1.56.1');
+  assert.equal(lock.packages['node_modules/playwright-core'].version, '1.56.1');
+});
