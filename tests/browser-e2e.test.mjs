@@ -54,6 +54,7 @@ after(async () => {
 
 async function openModule(name) {
   const page = await browser.newPage();
+  page.setDefaultTimeout(7000);
   const errors = [];
   const externalRequests = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -90,6 +91,69 @@ for (const name of pages) {
       assert.match(await page.locator('#progress').innerText(), /1\s+von\s+6|1\s*\/\s*6|Schritt\s+1/i);
       assert.deepEqual(errors, [], 'no uncaught browser exceptions');
       assert.deepEqual(externalRequests, [], 'the local exercise must not contact external services');
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(name + ': the user can progress through the full review and reach a completion state', async () => {
+    const { page, errors } = await openModule(name);
+    try {
+      if (name === 'claims') await page.locator('#choice-route').selectOption('private');
+
+      async function completeVisibleFields() {
+        for (let pass = 0; pass < 10; pass++) {
+          const pending = await page.locator('#body select:visible').evaluateAll(selects =>
+            selects.map(select => ({
+              id: select.id,
+              value: select.value,
+              firstValid: [...select.options].find(option => option.value !== '')?.value
+            })).find(item => !item.value && item.firstValid)
+          );
+          if (!pending) break;
+          await page.locator('#' + pending.id).selectOption(pending.firstValid);
+        }
+
+        const fields = await page.locator('#body input:visible, #body textarea:visible').evaluateAll(elements =>
+          elements.filter(element => !['file','checkbox','radio','button','submit','hidden'].includes(element.type))
+            .map(element => ({ id: element.id, type: element.type, value: element.value }))
+        );
+        for (const field of fields) {
+          if (!field.id || field.value) continue;
+          await page.locator('#' + field.id).fill(field.type === 'date' ? '2026-01-15' : 'Fiktiver BLUE-Testwert');
+        }
+
+        const unchecked = page.locator('#body input[type="checkbox"]:visible:not(:checked)');
+        if (await unchecked.count()) await unchecked.first().check();
+        const unselected = page.locator('#body input[type="radio"]:visible:not(:checked)');
+        if (await unselected.count()) await unselected.first().check();
+      }
+
+      let transitions = 0;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        await completeVisibleFields();
+        const next = page.locator('#next');
+        if (await next.isVisible()) {
+          assert.equal(await next.isDisabled(), false,
+            name + ' step ' + (transitions + 1) + ' should be completable with explicit fictional selections');
+          await next.click();
+          transitions++;
+          continue;
+        }
+
+        const confirmation = page.locator('#body button').filter({ hasText: /bestätigen|abschließen/i }).first();
+        if (await confirmation.isVisible()) {
+          await confirmation.click();
+        }
+        break;
+      }
+
+      assert.ok(transitions >= 5, name + ' should expose all six review stages');
+      const progress = await page.locator('#progress').innerText();
+      assert.match(progress, /6|abgeschlossen/i, 'the final stage or completion status should be visible');
+      assert.ok((await page.locator('#body').innerText()).trim().length > 0,
+        'the final review or summary should contain useful content');
+      assert.deepEqual(errors, [], 'full review must not cause uncaught browser exceptions');
     } finally {
       await page.close();
     }
