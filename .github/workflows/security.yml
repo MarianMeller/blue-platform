@@ -45,17 +45,21 @@ jobs:
           headers="$(mktemp)"
           status="$(curl --silent --show-error --location --max-time 30 --dump-header "$headers" --output /dev/null --write-out '%{http_code}' https://blueforhumanity.org)"
           echo "Final HTTPS status: $status"
-          cat "$headers"
           if [[ "$status" -lt 200 || "$status" -ge 400 ]]; then
             echo "::error::The public BLUE site did not return a successful HTTPS response."
             exit 1
           fi
           for header in Strict-Transport-Security Content-Security-Policy X-Content-Type-Options Referrer-Policy Permissions-Policy; do
-            if ! grep -Eiq "^$header:" "$headers"; then
+            value="$(grep -i "^$header:" "$headers" | tail -n 1 | sed 's/^[^:]*:[[:space:]]*//' | tr -d '\r' || true)"
+            if [[ -z "$value" ]]; then
               echo "::warning::Missing HTTP response header: $header"
+            else
+              echo "$header: $value"
             fi
           done
-          if ! grep -Eiq "^X-Frame-Options:" "$headers" && ! grep -Eiq "frame-ancestors" "$headers"; then
+          x_frame="$(grep -i '^X-Frame-Options:' "$headers" | tail -n 1 || true)"
+          csp="$(grep -i '^Content-Security-Policy:' "$headers" | tail -n 1 || true)"
+          if [[ -z "$x_frame" ]] && ! grep -qi 'frame-ancestors' <<< "$csp"; then
             echo "::warning::No X-Frame-Options or CSP frame-ancestors directive was observed."
           fi
 
