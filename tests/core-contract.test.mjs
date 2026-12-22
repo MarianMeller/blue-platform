@@ -24,8 +24,13 @@ test('shared controller treats optional navigation as optional', () => {
   assert.match(core, /if\s*\(zoomLetter\)\s*\{/);
 });
 
+const claimsReview = read('../claims/review.js');
+const adminRenderer = read('../admin/de.js');
+
 test('domain-specific completion rendering is owned by each module', () => {
-  assert.match(core, /state\.step\s*>\s*5\s*&&\s*Array\.isArray\(pack\.disclosures\)\s*&&\s*Array\.isArray\(pack\.redFlags\)/);
+  assert.match(core, /state\\.step\\s*>\\s*5\\s*&&\\s*typeof pack\\.renderTakeaway === 'function'/);
+  assert.match(claimsReview, /claimsDE\\.renderTakeaway = renderClaimsTakeaway/);
+  assert.match(adminRenderer, /return steps\\[step\\] \\|\\| 'Ihre geprüfte Zusammenfassung'/);
 });
 
 for (const module of modules) {
