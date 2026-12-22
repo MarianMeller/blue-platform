@@ -80,6 +80,8 @@ function mountReview(pack, sourceRegistry) {
       nav.append(item);
     });
     byId('progress').textContent=state.step>5 ? 'Übung abgeschlossen · 6 von 6 Schritten' : 'Schritt '+Math.min(state.step+1,6)+' von 6';
+    const completedSteps=Math.min(state.step+1,6);
+    byId('progress').style.setProperty('--progress',((state.step>5?6:completedSteps)/6*100)+'%');
     if (state.step>5) renderTakeaway();
     if (focus) byId('stepTitle').focus();
   }
