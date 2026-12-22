@@ -315,3 +315,50 @@ for (const name of pages) {
     }
   });
 }
+
+test('CLAIMS: optional feedback is stored only on explicit action and can be deleted locally', async () => {
+  const { page, errors, externalRequests } = await openModule('claims');
+  try {
+    await page.locator('#choice-route').selectOption('private');
+
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const pending = await page.locator('#body select:visible').evaluateAll(selects =>
+        selects.map(select => ({
+          id: select.id,
+          value: select.value,
+          firstValid: [...select.options].find(option => option.value !== '')?.value
+        })).find(item => !item.value && item.firstValid)
+      );
+      if (pending) await page.locator('#' + pending.id).selectOption(pending.firstValid);
+
+      const fields = await page.locator('#body input:visible, #body textarea:visible').evaluateAll(elements =>
+        elements.filter(element => !['file','checkbox','radio','button','submit','hidden'].includes(element.type))
+          .map(element => ({ id: element.id, type: element.type, value: element.value }))
+      );
+      for (const field of fields) {
+        if (field.id && !field.value) await page.locator('#' + field.id).fill('Fiktiver BLUE-Testwert');
+      }
+
+      const next = page.locator('#next');
+      if (await next.isVisible() && !(await next.isDisabled())) {
+        await next.click();
+        continue;
+      }
+      break;
+    }
+
+    await page.getByRole('button', { name: 'Ja, deutlich besser' }).click();
+    await page.getByRole('button', { name: 'Antworten lokal speichern' }).click();
+    const saved = await page.evaluate(() => localStorage.getItem('blue.claims.feedback.v1'));
+    assert.ok(saved, 'feedback should be stored only after the explicit save action');
+
+    await page.getByRole('button', { name: 'Gespeicherte Rückmeldung auf diesem Gerät löschen' }).click();
+    const afterDelete = await page.evaluate(() => localStorage.getItem('blue.claims.feedback.v1'));
+    assert.equal(afterDelete, null, 'the in-app control should remove the local aggregate');
+    assert.deepEqual(errors, [], 'feedback save/delete should not cause browser exceptions');
+    assert.deepEqual(externalRequests, [], 'feedback must not be transmitted');
+  } finally {
+    await page.close();
+  }
+});
+
