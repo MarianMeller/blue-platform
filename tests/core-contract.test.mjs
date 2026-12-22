@@ -28,9 +28,9 @@ const claimsReview = read('../claims/review.js');
 const adminRenderer = read('../admin/de.js');
 
 test('domain-specific completion rendering is owned by each module', () => {
-  assert.match(core, /state\\.step\\s*>\\s*5\\s*&&\\s*typeof pack\\.renderTakeaway === 'function'/);
-  assert.match(claimsReview, /claimsDE\\.renderTakeaway = renderClaimsTakeaway/);
-  assert.match(adminRenderer, /return steps\\[step\\] \\|\\| 'Ihre geprüfte Zusammenfassung'/);
+  assert.match(core, /state\.step\s*>\s*5\s*&&\s*typeof pack\.renderTakeaway === 'function'/);
+  assert.match(claimsReview, /claimsDE\.renderTakeaway = renderClaimsTakeaway/);
+  assert.match(adminRenderer, /return steps\[step\] \|\| 'Ihre geprüfte Zusammenfassung'/);
 });
 
 for (const module of modules) {
