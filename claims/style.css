@@ -30,8 +30,11 @@ input[type=checkbox]{width:auto;margin-right:.45rem;vertical-align:middle}
 .learning{background:#e8f2f6;border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.25rem;margin:1.2rem 0 1.5rem}
 .learning h2{font-size:1.2rem}.learning ul{margin:.5rem 0;padding-left:1.25rem}
 .step-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem;margin-bottom:1.2rem}
-.step-nav span{font-size:.76rem;line-height:1.25;padding:.5rem .35rem;border-bottom:3px solid var(--line);color:var(--muted);overflow-wrap:anywhere}
-.step-nav span[aria-current="step"]{border-color:var(--blue);color:var(--ink);font-weight:750}
+.step-nav span{font-size:.76rem;line-height:1.25;padding:.5rem .35rem;border:0;color:var(--muted);overflow-wrap:anywhere}
+.step-nav span::before{content:"";display:block;height:7px;margin:0 0 .45rem;border-radius:999px;background:var(--line);transition:background-color .15s ease}
+.step-nav span[aria-current="step"]{color:var(--ink);font-weight:750}
+.step-nav span[aria-current="step"]::before{background:var(--blue)}
+.step-nav span.done::before{background:#6b9b76}
 .final-card{border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin:1rem 0;background:#f8fbfc}
 .final-card h3{margin-top:.2rem}.question-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
 .question-actions button{font-size:.9rem}.rating button[aria-pressed=true]{background:#092339}
@@ -52,7 +55,7 @@ input[type=checkbox]{width:auto;margin-right:.45rem;vertical-align:middle}
 
 .privacy-notice{background:#eef5f8;border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:.6rem;padding:.85rem 1rem;margin:1rem 0;color:var(--ink)}.privacy-notice h2{font-size:1.05rem;margin:.1rem 0 .45rem}.privacy-notice p{margin:.35rem 0}
 
-/* UX improvements: persistent progress and clearer primary actions. */
+/* UX improvements: visual six-step progress and clearer primary actions. */
 .review .step-nav{position:sticky;top:0;z-index:5;background:var(--paper);padding:.45rem 0 .55rem;border-bottom:1px solid var(--line)}
 .step-nav span.done{border-color:#6b9b76;color:var(--ink)}
 #startScreen button{min-height:3.6rem;min-width:min(100%,18rem);padding:1rem 1.65rem;font-size:1.18rem;font-weight:850;letter-spacing:.01em;background:#0878bd;color:#fff;border:2px solid #65c5ff;border-radius:.75rem;box-shadow:0 4px 0 rgba(9,35,57,.22)}
