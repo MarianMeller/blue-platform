@@ -25,6 +25,7 @@ footer{justify-content:space-between;font-size:.9rem}.sources{border-top:1px sol
 .result{font-weight:650;background:#e8f4f9;padding:.65rem .85rem}.item{margin:.5rem 0}.item select{margin-top:.25rem}
 [hidden]{display:none!important}
 @media(max-width:640px){.sample{grid-template-columns:minmax(0,1fr)}main{padding-top:1.6rem}.controls button{min-height:44px}header{gap:.65rem}}
+@media(max-width:640px){#sampleSection{min-width:0;overflow-wrap:anywhere}#sampleSection>*{min-width:0;max-width:100%}#sampleSection .letter{min-width:0;max-width:100%;overflow-wrap:anywhere}#sampleSection .letter p{max-width:100%;overflow-wrap:anywhere}}
 input[type=checkbox]{width:auto;margin-right:.45rem;vertical-align:middle}
 
 .learning{background:#e8f2f6;border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.25rem;margin:1.2rem 0 1.5rem}
