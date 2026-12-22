@@ -51,6 +51,7 @@ No confirmed pilot partner, sponsorship, independent evaluation result or produc
 - [Security Policy](SECURITY.md) — reporting route, current limitations and release hygiene.
 - [Data-Flow Inventory](docs/DATA_FLOW.md) — what current prototypes read, store and do not transmit.
 - [Threat Model](docs/THREAT_MODEL.md) — trust boundaries, threat register and release security gates.
+- [Hosting Security](docs/HOSTING_SECURITY.md) — verified GitHub Pages header gap and safe remediation options.
 - Automated JavaScript syntax, module-contract, module-initialisation and Chromium end-to-end checks run through GitHub Actions. The expanded 48-test suite passes in Chromium, Firefox and Microsoft Edge across five modules, covering complete review flows, back/reset, safe custom text, local .txt import boundaries, refresh clearing, keyboard/accessibility basics and a 390px mobile viewport. WebKit passed the earlier 43-test baseline; the expanded WebKit run is pending. Native Android and manual screen-reader testing remain open. This is not a legal or security certification.
 
 ## Repository structure
