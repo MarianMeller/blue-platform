@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
 const inlineScripts = scripts.filter(match => !/\bsrc\s*=/i.test(match[1]));
 const scriptSources = scripts.map(match => {
   const src = match[1].match(/\bsrc=["']([^"']+)["']/i);
