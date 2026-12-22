@@ -338,6 +338,10 @@ test('CLAIMS: optional feedback is stored only on explicit action and can be del
       for (const field of fields) {
         if (field.id && !field.value) await page.locator('#' + field.id).fill('Fiktiver BLUE-Testwert');
       }
+      const unchecked = page.locator('#body input[type="checkbox"]:visible:not(:checked)');
+      if (await unchecked.count()) await unchecked.first().check();
+      const unselected = page.locator('#body input[type="radio"]:visible:not(:checked)');
+      if (await unselected.count()) await unselected.first().check();
 
       const next = page.locator('#next');
       if (await next.isVisible() && !(await next.isDisabled())) {
