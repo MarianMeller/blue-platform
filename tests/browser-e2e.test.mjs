@@ -95,6 +95,34 @@ for (const name of pages) {
     }
   });
 
+  test(name + ': visible controls have accessible names and keyboard focus moves', async () => {
+    const { page, errors } = await openModule(name);
+    try {
+      const unnamed = await page.locator('button, input, select, textarea').evaluateAll(elements =>
+        elements.filter(element => !element.hidden && !element.closest('[hidden]') && !element.disabled)
+          .filter(element => {
+            const text = (element.innerText || element.value || '').trim();
+            return !element.getAttribute('aria-label') &&
+              !element.getAttribute('aria-labelledby') &&
+              !(element.labels && element.labels.length) &&
+              !text && !element.title;
+          })
+          .map(element => element.outerHTML.slice(0, 180))
+      );
+      assert.deepEqual(unnamed, [], 'each visible interactive control should have a programmatic or textual name');
+
+      const sample = page.locator('#sample');
+      await sample.focus();
+      const before = await page.evaluate(() => document.activeElement?.id);
+      await page.keyboard.press('Tab');
+      const after = await page.evaluate(() => document.activeElement?.id);
+      assert.notEqual(after, before, 'Tab should move focus to the next control');
+      assert.deepEqual(errors, [], 'keyboard interaction must not cause an uncaught exception');
+    } finally {
+      await page.close();
+    }
+  });
+
   test(name + ': custom fictional text is rendered as text, not executable markup', async () => {
     const { page, errors, externalRequests } = await openModule(name);
     try {
