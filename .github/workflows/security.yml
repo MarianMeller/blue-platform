@@ -47,10 +47,12 @@ jobs:
           echo "Final HTTPS status: $status"
           for record in NS A AAAA; do
             echo "DNS $record:"
-            dig +short "$record" blueforhumanity.org || true
+            dig +short blueforhumanity.org "$record" || true
           done
           echo "DNS www CNAME:"
-          dig +short CNAME www.blueforhumanity.org || true
+          dig +short www.blueforhumanity.org CNAME || true
+          echo "DNS www A:"
+          dig +short www.blueforhumanity.org A || true
           if [[ "$status" -lt 200 || "$status" -ge 400 ]]; then
             echo "::error::The public BLUE site did not return a successful HTTPS response."
             exit 1
