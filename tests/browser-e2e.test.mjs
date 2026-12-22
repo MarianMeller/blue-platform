@@ -83,11 +83,13 @@ test('landing page loads under strict CSP and its local interactions remain func
     assert.equal(await page.locator('#blue-language').isVisible(), true);
     assert.equal(await page.locator('#topic').isVisible(), true);
 
-    await page.locator('#blue-language').selectOption('de');
+    const currentLanguage = await page.locator('#blue-language').inputValue();
+    const targetLanguage = currentLanguage === 'de' ? 'en' : 'de';
+    await page.locator('#blue-language').selectOption(targetLanguage);
     await page.locator('#topic').selectOption('appeal');
     const demoText = await page.locator('#demoOutput').innerText();
     assert.ok(demoText.trim().length > 30, 'translated demo content should render');
-    assert.equal(await page.evaluate(() => localStorage.getItem('blue-language')), 'de', 'only the explicit language preference should persist locally');
+    assert.equal(await page.evaluate(() => localStorage.getItem('blue-language')), targetLanguage, 'only the explicit language preference should persist locally');
     assert.deepEqual(errors, [], 'strict CSP must not block required local scripts');
     assert.deepEqual(externalRequests, [], 'landing-page interactions must not call external services');
   } finally {
@@ -205,7 +207,7 @@ for (const name of pages) {
             scrollWidth: element.scrollWidth,
             clientWidth: element.clientWidth
           };
-        }).filter(item => item.right > document.documentElement.clientWidth + 1 || item.left < -1)
+        }).filter(item => item.right > document.documentElement.clientWidth + 1 || item.left < -1 || item.scrollWidth > item.clientWidth + 1)
           .sort((a, b) => b.right - a.right).slice(0, 12);
         return {
           documentWidth: document.documentElement.scrollWidth,
