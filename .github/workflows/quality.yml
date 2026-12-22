@@ -1,0 +1,29 @@
+name: BLUE quality checks
+
+on:
+  push:
+    branches: [main, "blue/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          while IFS= read -r file; do
+            node --check "$file"
+          done < <(find . -type f -name '*.js' -not -path './.git/*')
+      - name: Run module contract tests
+        run: node --test tests/*.test.mjs
