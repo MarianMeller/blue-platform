@@ -44,6 +44,12 @@ BLUE is an early-stage initiative with public demonstrations and a proposed pilo
 
 No confirmed pilot partner, sponsorship, independent evaluation result or production deployment is implied by this repository. Proposed impact measures include comprehension, correct identification of next steps, time to completion and avoidable errors.
 
+## Architecture and security
+
+- [BLUE Universal Architecture v1.0](docs/BLUE_UNIVERSAL_ARCHITECTURE_v1.0.md) — the intended shared core, human-control model, module boundaries and release gates.
+- [Security Policy](SECURITY.md) — reporting route, current limitations and release hygiene.
+- Automated JavaScript syntax and module-contract checks run through GitHub Actions. These checks are a baseline, not a browser, legal or security certification.
+
 ## Repository structure
 
 - `claims/` — CLAIMS / DEBT demonstration and documentation.
