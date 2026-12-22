@@ -9,7 +9,7 @@ const scriptSources = scripts.map(match => {
   const src = match[1].match(/\bsrc=["']([^"']+)["']/i);
   return src ? src[1] : null;
 }).filter(Boolean);
-const csp = html.match(/<meta[^>]+http-equiv=["']Content-Security-Policy["'][^>]+content=["']([^"']+)["']/i)?.[1] || '';
+const csp = html.match(/<meta[^>]+http-equiv="Content-Security-Policy"[^>]+content="([^"]+)"/i)?.[1] || '';
 
 test('landing page has no inline executable scripts or inline event handlers', () => {
   assert.equal(inlineScripts.length, 0, 'all executable scripts must be external files so script-src self can remain strict');
