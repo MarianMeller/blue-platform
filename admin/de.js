@@ -223,8 +223,8 @@ function renderAdmin(ui) {
     'Die Optionen beruhen auf Ihrer bestätigten Einordnung.',
     'Die Zusammenfassung gibt Ihre Angaben wieder. Offene Punkte stehen oben.'
   ];
-  paragraph('Sicherheit der Einordnung: '+certainty[step], 'muted');
+  paragraph('Sicherheit der Einordnung: '+(certainty[step] || certainty[5]), 'muted');
   if (step < 5) check();
-  return steps[step];
+  return steps[step] || 'Ihre geprüfte Zusammenfassung';
 }
 mountReview(adminDE, adminSources);
