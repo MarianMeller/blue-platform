@@ -49,7 +49,7 @@ No confirmed pilot partner, sponsorship, independent evaluation result or produc
 - [BLUE Universal Architecture v1.0](docs/BLUE_UNIVERSAL_ARCHITECTURE_v1.0.md) — the intended shared core, human-control model, module boundaries and release gates.
 - [Engineering Roadmap](docs/ROADMAP.md) — staged implementation and evidence-based release gates.
 - [Security Policy](SECURITY.md) — reporting route, current limitations and release hygiene.
-- Automated JavaScript syntax and module-contract checks run through GitHub Actions. These checks are a baseline, not a browser, legal or security certification.
+- Automated JavaScript syntax, module-contract and module-initialisation smoke checks run through GitHub Actions. These checks are a baseline, not a real-browser, legal or security certification.
 
 ## Repository structure
 
