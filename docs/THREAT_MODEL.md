@@ -41,7 +41,7 @@
 | Malformed or oversized file | Browser resource exhaustion or unexpected parsing | .txt extension check, 65,536-byte size limit, local File API read; automated boundary test | MIME type and content are user-controlled; future parsers need their own validation |
 | Unintended network exfiltration | Disclosure of entered text | connect-src none, no application API calls found in reviewed modules, automated tests observe no outbound requests in tested flows | Meta CSP and test coverage do not establish hosting headers or all browser/platform behaviour |
 | Accidental persistence | Sensitive case text remains after leaving the page | Shared controller clears on pagehide; refresh tests confirm working text is not in localStorage; CLAIMS feedback can be deleted in-app | CLAIMS feedback remains until the user deletes it or clears browser site data |
-| Dependency or build pipeline compromise | Malicious code enters a public release | Playwright pinned for tests; CI syntax and runtime tests | CodeQL analysis and TruffleHog secret scanning are configured in CI; npm audit runs in quality CI. GitHub's dependency-review action is currently unsupported because the repository dependency graph is disabled. No independent supply-chain audit has been performed |
+| Dependency or build pipeline compromise | Malicious code enters a public release | Playwright pinned for tests; CI syntax and runtime tests | CodeQL analysis and TruffleHog secret scanning are configured in CI; npm audit runs in quality CI. No package-lock.json is present, so npm install does not provide a fully locked dependency graph. GitHub's dependency-review action is currently unsupported because the repository dependency graph is disabled. No independent supply-chain audit has been performed |
 | Compromised repository credentials or accidental secret commit | Repository takeover or disclosure | Public code review and restricted CI permissions | Branch protection is not yet confirmed; secret scanning and least-privilege review remain open |
 | Malicious or misleading external source | User follows a harmful or incorrect destination | Links are explicit and visible; source labels are part of modules | External sites are outside BLUE's control; verify destinations and avoid implying endorsement |
 | Incomplete operator / third-party transparency | Users cannot identify the operator or understand external processing | Page has a brief local-data notice, a visible contact email and explicit SumUp/mailto/social hand-offs | No dedicated imprint or full privacy notice was found in the reviewed landing page; hosting logs and SumUp processing need clearer operator, purpose, recipient and retention information |
@@ -74,6 +74,7 @@
 10. Define incident response, vulnerability intake, release rollback and ownership.
 11. Re-run the threat model whenever persistence, external APIs, AI, analytics, authentication or server-side processing is introduced.
 12. Complete the operator imprint and privacy information after legal review, covering hosting connection data, local storage, SumUp checkout and user-initiated email/social hand-offs; assess DDG § 5 and GDPR transparency duties.
+13. Generate and commit a reviewed npm lockfile, then use npm ci so CI installs a reproducible dependency tree.
 
 ## 7. Non-negotiable design rules
 
