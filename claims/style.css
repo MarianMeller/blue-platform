@@ -51,3 +51,13 @@ input[type=checkbox]{width:auto;margin-right:.45rem;vertical-align:middle}
 
 
 .privacy-notice{background:#eef5f8;border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:.6rem;padding:.85rem 1rem;margin:1rem 0;color:var(--ink)}.privacy-notice h2{font-size:1.05rem;margin:.1rem 0 .45rem}.privacy-notice p{margin:.35rem 0}
+
+/* UX improvements: persistent progress and clearer primary actions. */
+.review .step-nav{position:sticky;top:0;z-index:5;background:var(--paper);padding:.45rem 0 .55rem;border-bottom:1px solid var(--line)}
+.step-nav span.done{border-color:#6b9b76;color:var(--ink)}
+#startScreen button{min-height:3.6rem;min-width:min(100%,18rem);padding:1rem 1.65rem;font-size:1.18rem;font-weight:850;letter-spacing:.01em;background:#0878bd;color:#fff;border:2px solid #65c5ff;border-radius:.75rem;box-shadow:0 4px 0 rgba(9,35,57,.22)}
+#startScreen button:hover{filter:brightness(1.14);transform:translateY(-1px)}
+#startScreen button:focus-visible{outline:3px solid #0b4f7a;outline-offset:4px}
+.question-actions button.copy-primary{background:#0878bd;color:#fff;border:2px solid #65c5ff;font-size:1.05rem;font-weight:850;padding:.85rem 1.3rem;min-height:3.2rem;max-width:100%;box-shadow:0 3px 0 rgba(9,35,57,.2)}
+.question-actions button.copy-primary:hover{filter:brightness(1.12)}
+@media(max-width:640px){.review .step-nav{top:0}.step-nav span{padding:.45rem .25rem}}
