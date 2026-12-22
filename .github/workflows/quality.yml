@@ -19,11 +19,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install pinned test dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
       - name: Check JavaScript syntax
         shell: bash
         run: |
           while IFS= read -r file; do
             node --check "$file"
           done < <(find . -type f -name '*.js' -not -path './.git/*')
-      - name: Run module contract tests
+      - name: Run module, runtime and browser tests
         run: node --test tests/*.test.mjs
