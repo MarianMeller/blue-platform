@@ -1,19 +1,23 @@
 // Dependency-free reader for the fixed static HTML audit. No regex is used to parse markup.
+const isSpace = (ch) => ch === ' ' || ch === '\t' || ch === '\n' || ch === '\f' || ch === '\r';
+const isAttributeDelimiter = (ch) => isSpace(ch) || ch === '=' || ch === '/' || ch === '>';
+const isTagBoundary = (ch) => isSpace(ch) || ch === '/' || ch === '>';
+
 function readAttributes(source, start, end) {
   const attributes = new Map();
   let i = start;
   while (i < end) {
-    while (i < end && /[\\t\\n\\f\\r ]/.test(source[i])) i++;
+    while (i < end && isSpace(source[i])) i++;
     if (i >= end || source[i] === '/' || source[i] === '>') break;
     const nameStart = i;
-    while (i < end && !/[\\t\\n\\f\\r =/>]/.test(source[i])) i++;
+    while (i < end && !isAttributeDelimiter(source[i])) i++;
     if (i === nameStart) { i++; continue; }
     const name = source.slice(nameStart, i).toLowerCase();
-    while (i < end && /[\\t\\n\\f\\r ]/.test(source[i])) i++;
+    while (i < end && isSpace(source[i])) i++;
     let value = '';
     if (source[i] === '=') {
       i++;
-      while (i < end && /[\\t\\n\\f\\r ]/.test(source[i])) i++;
+      while (i < end && isSpace(source[i])) i++;
       const quote = source[i] === '"' || source[i] === "'" ? source[i++] : null;
       const valueStart = i;
       if (quote) {
@@ -21,7 +25,7 @@ function readAttributes(source, start, end) {
         value = source.slice(valueStart, i);
         if (source[i] === quote) i++;
       } else {
-        while (i < end && !/[\\t\\n\\f\\r >]/.test(source[i])) i++;
+        while (i < end && !isSpace(source[i]) && source[i] !== '>') i++;
         value = source.slice(valueStart, i);
       }
     }
@@ -58,7 +62,7 @@ export function findHtmlElements(html, tagName) {
     if (open < 0) break;
     const afterName = open + needle.length;
     const boundary = lower[afterName];
-    if (boundary && !/[\\t\\n\\f\\r />]/.test(boundary)) {
+    if (boundary && !isTagBoundary(boundary)) {
       cursor = afterName;
       continue;
     }
@@ -71,7 +75,7 @@ export function findHtmlElements(html, tagName) {
       const close = lower.indexOf('</script', elementEnd);
       if (close < 0) break;
       const closeBoundary = lower[close + 8];
-      if (closeBoundary && !/[\\t\\n\\f\\r >]/.test(closeBoundary)) {
+      if (closeBoundary && !isSpace(closeBoundary) && closeBoundary !== '>') {
         cursor = close + 8;
         continue;
       }
@@ -98,7 +102,7 @@ export function hasInlineEventHandlers(html) {
       continue;
     }
     let nameEnd = open + 1;
-    while (nameEnd < html.length && !/[\\t\\n\\f\\r />]/.test(html[nameEnd])) nameEnd++;
+    while (nameEnd < html.length && !isTagBoundary(html[nameEnd])) nameEnd++;
     const end = readTagEnd(html, nameEnd);
     if (end < 0) return false;
     const attrs = readAttributes(html, nameEnd, end);
