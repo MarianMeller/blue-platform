@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
+
+const browserName = process.env.BLUE_BROWSER || 'chromium';
+const browserType = { chromium, firefox, webkit }[browserName];
+if (!browserType) throw new Error('Unsupported BLUE_BROWSER: ' + browserName);
 
 const root = resolve(process.cwd());
 const pages = ['claims', 'admin', 'health', 'benefits', 'work'];
@@ -40,7 +44,7 @@ before(async () => {
   });
   await new Promise((resolveListen) => server.listen(0, '127.0.0.1', resolveListen));
   baseUrl = 'http://127.0.0.1:' + server.address().port;
-  browser = await chromium.launch({ headless: true });
+  browser = await browserType.launch({ headless: true });
 });
 
 after(async () => {
