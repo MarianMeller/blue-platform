@@ -40,7 +40,7 @@
 | Script injection through user text | Script execution, data theft or UI manipulation | Shared renderer uses text-oriented DOM operations; browser test injects an HTML-like payload and verifies no image element is created | Every new renderer and module must preserve this rule; no independent XSS assessment |
 | Malformed or oversized file | Browser resource exhaustion or unexpected parsing | .txt extension check, 65,536-byte size limit, local File API read; automated boundary test | MIME type and content are user-controlled; future parsers need their own validation |
 | Unintended network exfiltration | Disclosure of entered text | connect-src none, no application API calls found in reviewed modules, automated tests observe no outbound requests in tested flows | Meta CSP and test coverage do not establish hosting headers or all browser/platform behaviour |
-| Accidental persistence | Sensitive case text remains after leaving the page | Shared controller clears on pagehide; refresh tests confirm working text is not in localStorage | CLAIMS feedback aggregate remains in localStorage; no in-app deletion control currently |
+| Accidental persistence | Sensitive case text remains after leaving the page | Shared controller clears on pagehide; refresh tests confirm working text is not in localStorage; CLAIMS feedback can be deleted in-app | CLAIMS feedback remains until the user deletes it or clears browser site data |
 | Dependency or build pipeline compromise | Malicious code enters a public release | Playwright pinned for tests; CI syntax and runtime tests | CodeQL analysis and TruffleHog secret scanning are configured in CI; npm audit runs in quality CI. GitHub's dependency-review action is currently unsupported because the repository dependency graph is disabled. No independent supply-chain audit has been performed |
 | Compromised repository credentials or accidental secret commit | Repository takeover or disclosure | Public code review and restricted CI permissions | Branch protection is not yet confirmed; secret scanning and least-privilege review remain open |
 | Malicious or misleading external source | User follows a harmful or incorrect destination | Links are explicit and visible; source labels are part of modules | External sites are outside BLUE's control; verify destinations and avoid implying endorsement |
@@ -57,7 +57,7 @@
 - The current modules contain no application fetch, XMLHttpRequest, WebSocket or sendBeacon calls in the reviewed source.
 - Browser tests cover all five modules in Chromium, Firefox, Microsoft Edge and WebKit baseline runs; the expanded mobile/Edge matrix is tracked in the draft PR.
 - User text is tested as inert text, not executable markup.
-- Optional CLAIMS feedback is stored locally only after an explicit user action.
+- Optional CLAIMS feedback is stored locally only after an explicit user action and can be deleted from the CLAIMS completion screen.
 
 ## 6. Required security work before a real-user pilot
 
@@ -67,7 +67,7 @@
 4. Verify deployed HTTP response headers, TLS configuration and hosting-provider behaviour.
 5. Review the entire repository history and deployment secrets.
 6. Confirm main-branch protection, required reviews and CI status checks.
-7. Add an in-app deletion mechanism for CLAIMS feedback or remove the feature.
+7. Verify the in-app deletion control for CLAIMS feedback in the cross-browser suite.
 8. Conduct a manual threat-led code review and an independent security assessment.
 9. Test keyboard, screen-reader and mobile behaviour with real assistive technology and devices.
 10. Define incident response, vulnerability intake, release rollback and ownership.
