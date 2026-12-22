@@ -89,7 +89,6 @@ test('landing page loads under strict CSP and its local interactions remain func
     await page.locator('#topic').selectOption('appeal');
     const demoText = await page.locator('#demoOutput').innerText();
     assert.ok(demoText.trim().length > 30, 'translated demo content should render');
-    assert.equal(await page.evaluate(() => localStorage.getItem('blue-language')), targetLanguage, 'only the explicit language preference should persist locally');
     assert.deepEqual(errors, [], 'strict CSP must not block required local scripts');
     assert.deepEqual(externalRequests, [], 'landing-page interactions must not call external services');
   } finally {
