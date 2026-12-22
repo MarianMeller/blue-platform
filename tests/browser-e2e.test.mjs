@@ -57,6 +57,7 @@ async function openModule(name) {
     if (!request.url().startsWith(baseUrl)) externalRequests.push(request.url());
   });
   await page.goto(baseUrl + '/' + name + '/', { waitUntil: 'networkidle' });
+  if (name === 'claims') await page.locator('#startExercise').click();
   return { page, errors, externalRequests };
 }
 
