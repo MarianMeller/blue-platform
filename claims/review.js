@@ -156,12 +156,31 @@ function renderClaimsTakeaway(session) {
       localStorage.setItem(storageKey,JSON.stringify(totals));
       saved=true;
       save.disabled=true;
+      remove.disabled=false;
       savedStatus.textContent='Danke. Ihre Rückmeldung wurde lokal auf diesem Gerät gespeichert. Sie wurde nicht übermittelt.';
     }catch{
       savedStatus.textContent='Lokales Speichern ist in diesem Browser nicht verfügbar. Ihre Antwort wurde nicht übermittelt.';
     }
   };
-  rating.append(save,savedStatus);
+  const remove = el('button','Gespeicherte Rückmeldung auf diesem Gerät löschen','secondary');
+  remove.type='button';
+  const refreshRemoveState=()=>{
+    try{remove.disabled=localStorage.getItem(storageKey)===null;}
+    catch{remove.disabled=true;}
+  };
+  remove.onclick=()=>{
+    try{
+      localStorage.removeItem(storageKey);
+      saved=false;
+      save.disabled=false;
+      savedStatus.textContent='Gespeicherte Rückmeldung wurde von diesem Gerät gelöscht.';
+      refreshRemoveState();
+    }catch{
+      savedStatus.textContent='Das Löschen ist in diesem Browser nicht verfügbar.';
+    }
+  };
+  rating.append(save,remove,savedStatus);
+  refreshRemoveState();
   box.append(rating);
   byId('body').append(box);
   
