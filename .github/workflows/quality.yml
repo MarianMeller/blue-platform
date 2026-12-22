@@ -37,7 +37,7 @@ jobs:
         run: |
           while IFS= read -r file; do
             node --check "$file"
-          done < <(find . -type f -name '*.js' -not -path './.git/*')
+          done < <(find . -type f -name '*.js' -not -path './.git/*' -not -path './node_modules/*')
       - name: Run module, runtime and browser tests
         env:
           BLUE_BROWSER: ${{ matrix.browser }}
