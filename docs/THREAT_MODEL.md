@@ -41,7 +41,7 @@
 | Malformed or oversized file | Browser resource exhaustion or unexpected parsing | .txt extension check, 65,536-byte size limit, local File API read; automated boundary test | MIME type and content are user-controlled; future parsers need their own validation |
 | Unintended network exfiltration | Disclosure of entered text | connect-src none, no application API calls found in reviewed modules, automated tests observe no outbound requests in tested flows | Meta CSP and test coverage do not establish hosting headers or all browser/platform behaviour |
 | Accidental persistence | Sensitive case text remains after leaving the page | Shared controller clears on pagehide; refresh tests confirm working text is not in localStorage | CLAIMS feedback aggregate remains in localStorage; no in-app deletion control currently |
-| Dependency or build pipeline compromise | Malicious code enters a public release | Playwright pinned for tests; CI syntax and runtime tests | Dependency review, secret scanning and CodeQL are being added; no independent supply-chain audit |
+| Dependency or build pipeline compromise | Malicious code enters a public release | Playwright pinned for tests; CI syntax and runtime tests | CodeQL analysis and TruffleHog secret scanning are configured in CI; npm audit runs in quality CI. GitHub's dependency-review action is currently unsupported because the repository dependency graph is disabled. No independent supply-chain audit has been performed |
 | Compromised repository credentials or accidental secret commit | Repository takeover or disclosure | Public code review and restricted CI permissions | Branch protection is not yet confirmed; secret scanning and least-privilege review remain open |
 | Malicious or misleading external source | User follows a harmful or incorrect destination | Links are explicit and visible; source labels are part of modules | External sites are outside BLUE's control; verify destinations and avoid implying endorsement |
 | Stale or misapplied legal/health information | Harmful user decision | Sources and limitations are displayed; drafts require user review | No independent domain validation for every rule, jurisdiction and date |
@@ -61,15 +61,17 @@
 
 ## 6. Required security work before a real-user pilot
 
-1. Complete CodeQL, dependency review, npm audit and secret scanning.
-2. Verify deployed HTTP response headers, TLS configuration and hosting-provider behaviour.
-3. Review the entire repository history and deployment secrets.
-4. Confirm main-branch protection, required reviews and CI status checks.
-5. Add an in-app deletion mechanism for CLAIMS feedback or remove the feature.
-6. Conduct a manual threat-led code review and an independent security assessment.
-7. Test keyboard, screen-reader and mobile behaviour with real assistive technology and devices.
-8. Define incident response, vulnerability intake, release rollback and ownership.
-9. Re-run the threat model whenever persistence, external APIs, AI, analytics, authentication or server-side processing is introduced.
+1. Review CodeQL alerts in GitHub Security; a successful upload is not the same as an alert-free result.
+2. Complete a full-branch TruffleHog scan and review any findings; rotate any exposed credential rather than merely deleting it.
+3. Keep npm audit and Dependabot updates active. Enable GitHub dependency graph before relying on dependency-review-action.
+4. Verify deployed HTTP response headers, TLS configuration and hosting-provider behaviour.
+5. Review the entire repository history and deployment secrets.
+6. Confirm main-branch protection, required reviews and CI status checks.
+7. Add an in-app deletion mechanism for CLAIMS feedback or remove the feature.
+8. Conduct a manual threat-led code review and an independent security assessment.
+9. Test keyboard, screen-reader and mobile behaviour with real assistive technology and devices.
+10. Define incident response, vulnerability intake, release rollback and ownership.
+11. Re-run the threat model whenever persistence, external APIs, AI, analytics, authentication or server-side processing is introduced.
 
 ## 7. Non-negotiable design rules
 
