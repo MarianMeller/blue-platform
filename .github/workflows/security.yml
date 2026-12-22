@@ -78,7 +78,7 @@ jobs:
           fi
 
   secrets:
-    name: Scan branch history for exposed secrets
+    name: Scan changed commits and scheduled full history for exposed secrets
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -92,7 +92,5 @@ jobs:
         uses: trufflesecurity/trufflehog@v3.97.9
         with:
           path: ./
-          base: ""
-          head: ${{ github.head_ref || github.ref_name }}
           version: 3.100.2
           extra_args: --results=verified,unknown
