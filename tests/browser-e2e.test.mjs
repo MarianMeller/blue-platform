@@ -138,6 +138,28 @@ for (const name of pages) {
     }
   });
 
+  test(name + ': refresh clears the working text and does not persist it', async () => {
+    const { page, errors, externalRequests } = await openModule(name);
+    try {
+      await page.locator('#sample').selectOption('custom');
+      const privateText = 'SYNTHETIC-REFRESH-CHECK-DO-NOT-PERSIST';
+      await page.locator('#custom').fill(privateText);
+      assert.ok((await page.locator('#letter').innerText()).includes(privateText));
+      const storedBeforeReload = await page.evaluate(() => Object.values(localStorage));
+      assert.equal(storedBeforeReload.some(value => value.includes(privateText)), false,
+        'fictional working text must not be written to local storage');
+
+      await page.reload({ waitUntil: 'networkidle' });
+      if (name === 'claims') await page.locator('#startExercise').click();
+      assert.equal(await page.locator('#custom').inputValue(), '');
+      assert.equal(await page.locator('#sample').inputValue(), await page.locator('#sample option').first().getAttribute('value'));
+      assert.deepEqual(errors, [], 'refresh must not cause an uncaught exception');
+      assert.deepEqual(externalRequests, [], 'refresh must not contact external services');
+    } finally {
+      await page.close();
+    }
+  });
+
   test(name + ': .txt import accepts a small fictional file and rejects files over 64 KiB', async () => {
     const { page, errors, externalRequests } = await openModule(name);
     try {
