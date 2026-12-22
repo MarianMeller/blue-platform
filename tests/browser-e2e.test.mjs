@@ -366,3 +366,27 @@ test('CLAIMS: optional feedback is stored only on explicit action and can be del
   }
 });
 
+test('WORK: all seven fictional employment scenarios initialise their own topic and source references', async () => {
+  const { page, errors, externalRequests } = await openModule('work');
+  try {
+    const scenarios = ['dismissal', 'fixed', 'contract', 'overtime', 'bullying', 'recognition', 'benefits'];
+    for (const scenario of scenarios) {
+      await page.locator('#sample').selectOption(scenario);
+      assert.equal(await page.locator('#choice-topic').inputValue(), scenario,
+        scenario + ' should map to its own review topic');
+      assert.equal(await page.locator('#choice-country').inputValue(), 'de',
+        scenario + ' should identify the fictional example as Germany');
+      const next = page.locator('#next');
+      assert.equal(await next.isDisabled(), false, scenario + ' should satisfy the preset first-step gate');
+      await next.click();
+      assert.ok((await page.locator('#sources').innerText()).trim().length > 0,
+        scenario + ' should show its relevant source references');
+      await page.locator('#clear').click();
+    }
+    assert.deepEqual(errors, [], 'all WORK scenarios should render without browser exceptions');
+    assert.deepEqual(externalRequests, [], 'WORK scenario selection must not contact external services');
+  } finally {
+    await page.close();
+  }
+});
+
