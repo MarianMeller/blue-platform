@@ -39,7 +39,78 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* Approved official BLUE mark — display original PNG, without crop or effects. */
 .logo{display:block;flex:0 1 320px;width:320px;max-width:100%;min-width:0;line-height:0;letter-spacing:normal}.logo img{display:block;width:100%;height:auto;max-width:100%;border:0}.brand-support{min-width:0;max-width:100%;gap:16px}.brand-support .support-top{flex:0 0 auto;max-width:100%}@media(max-width:700px){.logo{flex:0 1 340px;width:340px}.brand-support{justify-content:flex-start}.brand-support .support-top{flex:0 1 auto}}
-</style><meta name="blue-release" content="2026-12-17-official-logo"></head><body><header><div class="brand-support"><a class="logo notranslate" translate="no" href="/" aria-label="BLUE for Humanity home"><img src="blue-official-logo.png" width="1752" height="897" alt="BLUE for Humanity — blue human brain and golden AI network connected by synaptic impulses" fetchpriority="high"></a><a class="button support-top" href="#blue-support" data-blue-panel="blue-support" data-blue-support="0">Support BLUE</a></div><nav><a data-blue-entry="startNav" href="#start">Start here</a><a href="#manifesto">Manifesto &amp; downloads</a><a href="#mission">Mission</a><a href="#tni">TNI</a><a href="#platform">Platform &amp; domains</a><a href="#global-architecture">Global architecture</a><a href="#demo">Demo</a><a href="#roadmap">Pilot priorities</a><a href="#partners">Partners</a></nav><div class="global-language"><label data-blue-entry="languageLabel" for="blue-language">🌐 Language</label><select id="blue-language"><option value="en">English</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="fr">Français</option><option value="es">Español</option><option value="ru" lang="ru">Русский</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select><details><summary data-blue-entry="moreLanguages">About languages</summary><p data-blue-entry="languageHelp" class="small">The entry overview is available in six languages. The decision exercise supports English, German and Polish. Other sections and exercises retain their stated languages.</p></details></div></header><main><section class="hero" aria-labelledby="blue-hero-heading"><div class="hero-copy"><div class="eyebrow">Humanity &amp; AI Cooperation</div><h1 id="blue-hero-heading"><span class="notranslate" translate="no">BLUE for Humanity</span><br><span style="color:#66c5ff"></span></h1><p class="lead">Understand a letter from a public authority, debt collection agency or insurer before making a decision. Practise with fictional examples, check the sender, prepare the right questions and know what to do next. Nothing is sent. Everything stays in your browser.<p class="lead" data-blue-entry="heroAudience">Received a debt-collection letter or an official notice and unsure what to do? Start with BLUE CLAIMS: a guided exercise using fictional examples.</p><p class="prototype-status"><strong>Most developed prototype: BLUE CLAIMS (debt collection letters)</strong></p><a class="button" href="claims/">Try the CLAIMS exercise</a><a class="button alt" href="#what-you-get">See what you can do</a><p id="translation-status" class="small" role="status" hidden></p></div></section><section id="what-you-get" aria-labelledby="what-you-get-heading" lang="en"><div class="eyebrow">BLUE · Practical first steps</div><h2 id="what-you-get-heading">What you can do right now</h2><ul><li>Work through a fictional debt collection letter step by step.</li><li>Learn what to look for and how to check the sender.</li><li>Get a ready-to-use list of questions you can ask the company.</li><li>Find out where to look for further help.</li></ul><p><strong>CLAIMS is currently our most developed prototype. The other areas are still in development.</strong></p><a class="button" href="claims/">Start the CLAIMS exercise</a></section>
+
+/* Homepage navigation: scoped styles; CLAIMS and other modules are untouched. */
+header nav.site-nav{
+  display:flex;
+  flex:1 1 100%;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.4rem 1rem;
+  margin-top:.15rem;
+}
+header nav.site-nav a{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:.45rem .25rem;
+  color:#c5e8ff;
+  font-size:.92rem;
+  font-weight:650;
+  line-height:1.3;
+  text-decoration:none;
+  text-underline-offset:.25em;
+  border-radius:5px;
+  transition:color .18s ease,background-color .18s ease;
+}
+header nav.site-nav a::after{
+  content:"";
+  position:absolute;
+  right:.25rem;
+  bottom:.22rem;
+  left:.25rem;
+  height:2px;
+  border-radius:2px;
+  background:#66c5ff;
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform .18s ease;
+}
+header nav.site-nav a:hover,
+header nav.site-nav a[aria-current="page"],
+header nav.site-nav a[aria-current="location"]{
+  color:#fff;
+  background:rgba(85,184,255,.09);
+}
+header nav.site-nav a:hover::after,
+header nav.site-nav a:focus-visible::after,
+header nav.site-nav a[aria-current="page"]::after,
+header nav.site-nav a[aria-current="location"]::after{
+  transform:scaleX(1);
+}
+header nav.site-nav a:focus-visible{
+  outline:3px solid #91d7ff;
+  outline-offset:3px;
+}
+@media(max-width:700px){
+  header nav.site-nav{
+    gap:.25rem .55rem;
+    margin-top:12px;
+  }
+  header nav.site-nav a{
+    min-height:44px;
+    padding:.5rem .3rem;
+    font-size:.9rem;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  header nav.site-nav a,
+  header nav.site-nav a::after{
+    transition:none;
+  }
+}
+</style><meta name="blue-release" content="2026-12-17-official-logo"></head><body><header><div class="brand-support"><a class="logo notranslate" translate="no" href="/" aria-label="BLUE for Humanity home"><img src="blue-official-logo.png" width="1752" height="897" alt="BLUE for Humanity — blue human brain and golden AI network connected by synaptic impulses" fetchpriority="high"></a><a class="button support-top" href="#blue-support" data-blue-panel="blue-support" data-blue-support="0">Support BLUE</a></div><nav class="site-nav" aria-label="Primary navigation"><a data-blue-entry="startNav" href="#start">Start here</a><a href="#manifesto">Manifesto &amp; downloads</a><a href="#mission">Mission</a><a href="#tni">TNI</a><a href="#platform">Platform &amp; domains</a><a href="#global-architecture">Global architecture</a><a href="#demo">Demo</a><a href="#roadmap">Pilot priorities</a><a href="#partners">Partners</a></nav><div class="global-language"><label data-blue-entry="languageLabel" for="blue-language">🌐 Language</label><select id="blue-language"><option value="en">English</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="fr">Français</option><option value="es">Español</option><option value="ru" lang="ru">Русский</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select><details><summary data-blue-entry="moreLanguages">About languages</summary><p data-blue-entry="languageHelp" class="small">The entry overview is available in six languages. The decision exercise supports English, German and Polish. Other sections and exercises retain their stated languages.</p></details></div></header><main><section class="hero" aria-labelledby="blue-hero-heading"><div class="hero-copy"><div class="eyebrow">Humanity &amp; AI Cooperation</div><h1 id="blue-hero-heading"><span class="notranslate" translate="no">BLUE for Humanity</span><br><span style="color:#66c5ff"></span></h1><p class="lead">Understand a letter from a public authority, debt collection agency or insurer before making a decision. Practise with fictional examples, check the sender, prepare the right questions and know what to do next. Nothing is sent. Everything stays in your browser.<p class="lead" data-blue-entry="heroAudience">Received a debt-collection letter or an official notice and unsure what to do? Start with BLUE CLAIMS: a guided exercise using fictional examples.</p><p class="prototype-status"><strong>Most developed prototype: BLUE CLAIMS (debt collection letters)</strong></p><a class="button" href="claims/">Try the CLAIMS exercise</a><a class="button alt" href="#what-you-get">See what you can do</a><p id="translation-status" class="small" role="status" hidden></p></div></section><section id="what-you-get" aria-labelledby="what-you-get-heading" lang="en"><div class="eyebrow">BLUE · Practical first steps</div><h2 id="what-you-get-heading">What you can do right now</h2><ul><li>Work through a fictional debt collection letter step by step.</li><li>Learn what to look for and how to check the sender.</li><li>Get a ready-to-use list of questions you can ask the company.</li><li>Find out where to look for further help.</li></ul><p><strong>CLAIMS is currently our most developed prototype. The other areas are still in development.</strong></p><a class="button" href="claims/">Start the CLAIMS exercise</a></section>
 <section id="manifesto" class="card" aria-labelledby="manifesto-heading" style="margin:24px 0;border-left:4px solid var(--blue)"><div class="eyebrow">13 December 2026 · Manifesto v1.1 · revised 17 December 2026</div><h2 id="manifesto-heading" style="margin-top:12px">Global Intelligence Cooperation Manifesto</h2><p class="lead">Diversity. Cooperation. Shared Development.</p><p class="lead" lang="en"><strong>Power built on division needs adversaries. A civilization built on intelligence needs partners.</strong></p>
 <div class="download-section">
 <article class="download-item"><h3>Manifesto · English</h3><p class="small">Complete ten principles · English rendering</p><a class="button" href="manifesto-en.pdf" download>Download PDF</a> <a class="button alt" href="manifesto-en.txt" download>Plain text</a></article>
