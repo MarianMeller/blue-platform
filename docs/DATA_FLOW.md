@@ -51,6 +51,15 @@ Automated browser tests observed no outbound requests during the tested user flo
 
 The meta policy is not a substitute for verifying HTTP response headers. Live hosting headers remain an open check.
 
+## 3a. Other user-initiated external routes
+
+- **Card support:** the user activates a link to SumUp's hosted checkout. Card details are entered with SumUp, not into a BLUE form. SumUp processes the payment and its own technical and transaction data under its own terms.
+- **Bank transfer:** the page displays the intended receiving details. The user initiates any transfer separately through their bank; BLUE does not initiate a payment instruction.
+- **Email links:** `mailto:` links open the user's configured email application. The user reviews and sends any message; nothing is sent automatically by the page.
+- **Social sharing:** LinkedIn, X and Facebook links leave BLUE only when activated. Those platforms receive the request and associated connection data under their own policies.
+
+These are external hand-offs, not BLUE application APIs. The user should be told which provider they are opening before leaving the site.
+
 ## 4. Lifecycle and retention
 
 - The shared controller clears its working state on pagehide.
