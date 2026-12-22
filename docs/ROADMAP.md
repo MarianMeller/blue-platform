@@ -15,9 +15,9 @@ This roadmap separates completed repository work from future design and verifica
 
 ## Phase 1 — Prove browser behaviour
 
-**Next priority.**
+**In progress — browser suite added; CI result pending.**
 
-- Add browser-based end-to-end tests for CLAIMS, ADMIN, HEALTH, BENEFITS / SOCIAL and WORK.
+- Added pinned Playwright and Chromium end-to-end scenarios for CLAIMS, ADMIN, HEALTH, BENEFITS / SOCIAL and WORK.
 - Test first load, all step transitions, back navigation, restart, custom fictional text, .txt import limits and page refresh.
 - Verify that each module renders its own completion state.
 - Test current Chrome, Edge and Firefox on desktop and a representative Android browser.
