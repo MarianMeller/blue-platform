@@ -30,6 +30,8 @@ jobs:
           node-version: 22
       - name: Install pinned test dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
       - name: Install browser for end-to-end tests
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Check JavaScript syntax
