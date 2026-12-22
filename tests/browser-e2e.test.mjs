@@ -116,7 +116,7 @@ for (const name of pages) {
         buffer: Buffer.from('FIKTIVER BLUE TESTTEXT — keine echten Personendaten.')
       });
       await page.waitForFunction(() => document.querySelector('#fileStatus')?.textContent.length > 0);
-      assert.match(await page.locator('#fileStatus').innerText(), /geöffnet|geöffnet|opened/i);
+      assert.match(await page.locator('#fileStatus').innerText(), /geöffnet|eingelesen|opened/i);
       assert.ok((await page.locator('#letter').innerText()).includes('FIKTIVER BLUE TESTTEXT'));
 
       await fileInput.setInputFiles({
