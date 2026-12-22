@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Report inline script CSP hashes for the landing page
+        run: node scripts/inline-csp-hashes.mjs
       - name: Initialise CodeQL
         uses: github/codeql-action/init@v3
         with:
