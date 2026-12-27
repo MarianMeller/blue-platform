@@ -93,17 +93,7 @@ No test is considered passed until it has been run against the actual independen
 
 ## 8. Protocol details that must be fixed before final test automation
 
-The implementation review must confirm and document:
-1. The exact JSON schema and required fields.
-2. The exact byte representation covered by each signature.
-3. The canonicalization rules, if JSON objects are signed or hashed.
-4. The precise content-hash algorithm and encoding.
-5. The precise previous-stage hash construction.
-6. The signature algorithm and public-key encoding.
-7. Whether stage numbering starts at zero or one.
-8. The rule that distinguishes a truncated chain (`INCOMPLETE`) from a contradictory chain (`INVALID`).
-
-Tests must follow the actual documented protocol; they must not invent or silently assume these rules.
+The canonical JSON envelope, content-artifact representation, SHA-256 digest rules, Ed25519 signature payload, stage-link construction, field constraints, stage numbering, and status mapping are defined normatively in [PROTOCOL.md](PROTOCOL.md). The implementation and tests must follow those rules exactly. Any protocol change requires a new version and new test vectors.
 
 ## 9. Release gate
 
