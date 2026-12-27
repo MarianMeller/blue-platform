@@ -92,7 +92,7 @@ No test is considered passed until it has been run against the actual independen
 | Repeatability | **Passed** — identical result for repeated verification. |
 | Network-disabled execution / clean isolated environment | **Not run**. |
 
-**Execution record (2026-12-27):** 14 automated unit tests passed using Python 3.13.5 and `cryptography` 46.0.4. The command-line verifier also returned `VALID` for `example_chain.json` (2 stages, 2 artifacts). These results apply to the tests listed above only; they do not establish network-isolation testing, cross-platform compatibility, or a full security audit.
+**Execution record (2026-12-27):** 14 automated unit tests passed using Python 3.13.5 and `cryptography` 46.0.4. The command-line verifier also returned `VALID` for `example_chain.json` (2 stages, 2 artifacts). Tests were run against the local working copy of the verifier and test suite used for this commit. The corresponding source files and fixture were then published and individually retrieved from GitHub; a separate clean clone and re-run has not yet been performed. These results do not establish network-isolation testing, cross-platform compatibility, or a full security audit.
 
 ## 8. Protocol details that must be fixed before final test automation
 
