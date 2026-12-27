@@ -83,13 +83,16 @@ No test is considered passed until it has been run against the actual independen
 
 | Test group | Status |
 |---|---|
-| Valid baseline | Not run |
-| Signature and hash tampering | Not run |
-| Creator ID / public-key binding | Not run |
-| Missing and reordered stages | Not run |
-| Malformed input handling | Not run |
-| Offline and independence checks | Not run |
-| Repeatability | Not run |
+| Valid two-stage baseline | **Passed** — CLI returned `VALID` for 2 stages and 2 artifacts. |
+| Artifact and signature tampering | **Passed** — automated unit tests. |
+| Creator ID / public-key binding | **Passed** — automated unit tests. |
+| Previous-hash linkage and reordered stages | **Passed** — automated unit tests. |
+| Missing fields and referenced artifacts | **Passed** — automated unit tests returned `INCOMPLETE`. |
+| Malformed JSON, duplicate keys, invalid digest syntax | **Passed** — automated unit tests. |
+| Repeatability | **Passed** — identical result for repeated verification. |
+| Network-disabled execution / clean isolated environment | **Not run**. |
+
+**Execution record (2026-12-27):** 14 automated unit tests passed using Python 3.13.5 and `cryptography` 46.0.4. The command-line verifier also returned `VALID` for `example_chain.json` (2 stages, 2 artifacts). These results apply to the tests listed above only; they do not establish network-isolation testing, cross-platform compatibility, or a full security audit.
 
 ## 8. Protocol details that must be fixed before final test automation
 
