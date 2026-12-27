@@ -23,7 +23,7 @@ No algorithm negotiation is permitted in v1.0. An unknown algorithm identifier o
 
 ## 2. JSON envelope
 
-The UTF-8 JSON document has exactly three top-level members:
+The UTF-8 JSON document has exactly four top-level members:
 
 ```json
 {
@@ -34,7 +34,7 @@ The UTF-8 JSON document has exactly three top-level members:
 }
 ```
 
-Correction: the envelope contains four members: `format`, `protocol_version`, `artifacts`, and `stages`. No additional top-level members are permitted in v1.0.
+The four members are `format`, `protocol_version`, `artifacts`, and `stages`. No additional top-level members are permitted in v1.0.
 
 - `format`: exact string `BLUE-CREATOR-ID`.
 - `protocol_version`: exact string `1.0`.
