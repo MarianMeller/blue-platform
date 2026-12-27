@@ -62,6 +62,16 @@ Do not submit real personal, health, financial or legal documents to public demo
 
 The CLAIMS prototype is designed to keep entered letter text in the browser session rather than transmit it to an AI service. Review the relevant module documentation and the live site's privacy information before using any feature.
 
+## BLUE Creator ID — Independently Verifiable Provenance
+
+BLUE Creator ID v1.0 defines a self-contained Provenance Chain and an offline independent-verification model. Its scope is deliberately limited to cryptographic integrity and the declared public-key association with a Creator ID within the presented chain; it does not authenticate a human creator's real-world identity.
+
+- [Technical Specification v1.0](BLUE-Creator-ID.md)
+- [Security Model](SECURITY_MODEL.md)
+- [Verification Test Plan](TESTING.md)
+
+The test plan defines acceptance criteria. Test execution is pending review and publication of the demonstrator implementation; no test results are claimed here.
+
 ## Collaboration
 
 BLUE welcomes exploratory collaboration with civic-tech initiatives, consumer-advice organisations, debt-counselling services, universities, researchers, public-interest technologists and responsible technology partners.
