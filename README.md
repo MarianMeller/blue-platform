@@ -78,10 +78,15 @@ BLUE Creator ID v1.0 defines a self-contained Provenance Chain and an offline in
 
 - [Technical Specification v1.0](BLUE-Creator-ID.md)
 - [Canonical Protocol Rules](PROTOCOL.md)
+- [Independent offline verifier](verify_chain.py)
+- [Example signed chain](example_chain.json)
+- [Verifier unit tests](test_verify_chain.py)
 - [Security Model](SECURITY_MODEL.md)
 - [Verification Test Plan](TESTING.md)
 
-The test plan defines acceptance criteria. Test execution is pending implementation and independent test runs; no test results are claimed here.
+The independent verifier and a two-stage example are now included. The verifier is tested separately from any chain generator.
+
+To run locally: `python -m pip install -r requirements.txt`, then `python verify_chain.py example_chain.json` and `python -m unittest -v`.
 
 ## Collaboration
 
