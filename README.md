@@ -72,6 +72,17 @@ BLUE Creator ID v1.0 defines a self-contained Provenance Chain and an offline in
 
 The test plan defines acceptance criteria. Test execution is pending review and publication of the demonstrator implementation; no test results are claimed here.
 
+## BLUE Creator ID — Independently Verifiable Provenance
+
+BLUE Creator ID v1.0 defines a self-contained Provenance Chain and an offline independent-verification model. Its cryptographic profile and byte-level rules are specified separately from the generator.
+
+- [Technical Specification v1.0](BLUE-Creator-ID.md)
+- [Canonical Protocol Rules](PROTOCOL.md)
+- [Security Model](SECURITY_MODEL.md)
+- [Verification Test Plan](TESTING.md)
+
+The test plan defines acceptance criteria. Test execution is pending implementation and independent test runs; no test results are claimed here.
+
 ## Collaboration
 
 BLUE welcomes exploratory collaboration with civic-tech initiatives, consumer-advice organisations, debt-counselling services, universities, researchers, public-interest technologists and responsible technology partners.
