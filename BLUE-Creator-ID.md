@@ -63,9 +63,12 @@ The verifier must be:
 
 ## 5. Demonstrator
 The reference implementation consists of:
-- A chain generator (for creating examples)
-- An independent verifier (`verify_chain.py`)
-- Clear documentation of the scope boundary and Fundamental Principle
+- An independent verifier (`verify_chain.py`), which does not import or invoke a generator
+- A signed example chain (`example_chain.json`)
+- Automated verifier tests (`test_verify_chain.py`)
+- Canonical protocol and security documentation
+
+A generator is not included in this repository revision. Any generator must implement `PROTOCOL.md` exactly; it is not a trusted component of verification.
 
 ## 6. Future Layers (Out of Scope for v1.0)
 The following may be considered in later versions, but are deliberately excluded from v1.0:
