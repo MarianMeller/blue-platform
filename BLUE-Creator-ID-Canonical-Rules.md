@@ -84,9 +84,7 @@ A chain file has the following top-level structure:
 ```json
 {
   "spec_version": "1.0",
-  "provenance_chain": [
-    /* array of stage objects */
-  ]
+  "provenance_chain": []
 }
 ```
 
