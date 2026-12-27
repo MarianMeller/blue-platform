@@ -1,0 +1,38 @@
+{
+  "format": "BLUE-CREATOR-ID",
+  "protocol_version": "1.0",
+  "artifacts": [
+    {
+      "content_hash": "sha256:92c0d3462fb0561481f629ec882a3403499bea563ebb51cca56783cc26cb6e0b",
+      "content_base64": "QkxVRSBDcmVhdG9yIElEIGRlbW9uc3RyYXRpb24gYXJ0aWZhY3QgQQ=="
+    },
+    {
+      "content_hash": "sha256:0faea2b5036181ab19a12535710b3fd265ecdea47fe56186a91f24c3c95074ac",
+      "content_base64": "QkxVRSBDcmVhdG9yIElEIGRlbW9uc3RyYXRpb24gQg=="
+    }
+  ],
+  "stages": [
+    {
+      "stage_number": 1,
+      "creator_id": "BLUE-DEMO-CREATOR-001",
+      "action": "created",
+      "human_participation": "human-led",
+      "content_hash": "sha256:92c0d3462fb0561481f629ec882a3403499bea563ebb51cca56783cc26cb6e0b",
+      "previous_hash": null,
+      "timestamp": "2026-12-27T10:00:00Z",
+      "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+      "signature": "ovt0bxjbJmLeXOET8YB+A3haSzR6Ol+PLS1fo0o4hny2NinAFAj6ZVrZ1u4QQPNkD/mYem/euw5Lu1u8kknhBA=="
+    },
+    {
+      "stage_number": 2,
+      "creator_id": "BLUE-DEMO-CREATOR-001",
+      "action": "revised",
+      "human_participation": "human-led",
+      "content_hash": "sha256:0faea2b5036181ab19a12535710b3fd265ecdea47fe56186a91f24c3c95074ac",
+      "previous_hash": "sha256:e64aead8e009e260a4ca19797f205137e6dfcd49bfcf569b9eb2903515c794c2",
+      "timestamp": "2026-12-27T10:05:00Z",
+      "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+      "signature": "eWqOANUNB0YakVaDPi5uk+220s+stMJFlhDEq5D3el5FA+51gXYJY5wZDIVZ0VBwYF3tNMDxkwKbqaEU4ICDDg=="
+    }
+  ]
+}
