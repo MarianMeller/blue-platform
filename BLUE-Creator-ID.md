@@ -62,13 +62,17 @@ The verifier must be:
 - Explicit in communicating the Fundamental Principle after successful verification
 
 ## 5. Demonstrator
-The reference implementation consists of:
-- An independent verifier (`verify_chain.py`), which does not import or invoke a generator
-- A signed example chain (`example_chain.json`)
-- Automated verifier tests (`test_verify_chain.py`)
-- Canonical protocol and security documentation
 
-A generator is not included in this repository revision. Any generator must implement `PROTOCOL.md` exactly; it is not a trusted component of verification.
+The repository includes a reference demonstrator under `provenance-demo/`:
+
+- A reference generator (`provenance_demo.py`) that creates a sample multi-stage chain
+- An independent verifier (`verify_chain.py`) that does not import or invoke the generator
+- A demonstrator README with local installation and usage instructions
+- The normative serialization, hashing and signing rules in `BLUE-Creator-ID-Canonical-Rules.md`
+
+The generator writes `example_chain.json` locally when run. The verifier accepts the resulting JSON file as input and performs verification offline. The generated example is an output artifact; it need not be committed to the repository.
+
+The generator is not a trusted component of verification. The verifier independently reconstructs each canonical payload and verifies its Ed25519 signature.
 
 ## 6. Future Layers (Out of Scope for v1.0)
 The following may be considered in later versions, but are deliberately excluded from v1.0:
