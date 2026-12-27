@@ -53,6 +53,7 @@ No confirmed pilot partner, sponsorship, independent evaluation result or produc
 - `work/` — WORK materials.
 - `algorithms/` — automated-decision materials.
 - `core/` — shared platform components.
+- `provenance-demo/` — BLUE Creator ID v1.0 reference generator and independent offline verifier.
 
 See the individual module documentation for scope, limitations, sources and evaluation plans.
 
@@ -64,29 +65,15 @@ The CLAIMS prototype is designed to keep entered letter text in the browser sess
 
 ## BLUE Creator ID — Independently Verifiable Provenance
 
-BLUE Creator ID v1.0 defines a self-contained Provenance Chain and an offline independent-verification model. Its scope is deliberately limited to cryptographic integrity and the declared public-key association with a Creator ID within the presented chain; it does not authenticate a human creator's real-world identity.
+BLUE Creator ID v1.0 defines a self-contained Provenance Chain and an offline independent-verification model. Its scope is limited to cryptographic integrity and the declared public-key association with a Creator ID within the presented chain; it does not authenticate a human creator's real-world identity.
 
 - [Technical Specification v1.0](BLUE-Creator-ID.md)
+- [Canonical Rules v1.0](BLUE-Creator-ID-Canonical-Rules.md)
+- [Reference generator and independent verifier](provenance-demo/README.md)
 - [Security Model](SECURITY_MODEL.md)
 - [Verification Test Plan](TESTING.md)
 
-The test plan defines acceptance criteria. Test execution is pending review and publication of the demonstrator implementation; no test results are claimed here.
-
-## BLUE Creator ID — Independently Verifiable Provenance
-
-BLUE Creator ID v1.0 defines a self-contained Provenance Chain and an offline independent-verification model. Its cryptographic profile and byte-level rules are specified separately from the generator.
-
-- [Technical Specification v1.0](BLUE-Creator-ID.md)
-- [Canonical Protocol Rules](PROTOCOL.md)
-- [Independent offline verifier](verify_chain.py)
-- [Example signed chain](example_chain.json)
-- [Verifier unit tests](test_verify_chain.py)
-- [Security Model](SECURITY_MODEL.md)
-- [Verification Test Plan](TESTING.md)
-
-The independent verifier and a two-stage example are now included. The verifier is tested separately from any chain generator.
-
-To run locally: `python -m pip install -r requirements.txt`, then `python verify_chain.py example_chain.json` and `python -m unittest -v`.
+The demonstrator generates a signed example chain locally. The verifier is a separate program: it does not import or invoke the generator and requires no network connection. Run instructions and implementation limits are documented in the demonstrator README.
 
 ## Collaboration
 
