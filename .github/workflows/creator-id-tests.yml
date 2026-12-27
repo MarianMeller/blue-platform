@@ -1,0 +1,44 @@
+name: BLUE Creator ID Verification
+
+on:
+  push:
+    paths:
+      - "verify_chain.py"
+      - "test_verify_chain.py"
+      - "example_chain.json"
+      - "requirements.txt"
+      - "PROTOCOL.md"
+      - ".github/workflows/creator-id-tests.yml"
+  pull_request:
+    paths:
+      - "verify_chain.py"
+      - "test_verify_chain.py"
+      - "example_chain.json"
+      - "requirements.txt"
+      - "PROTOCOL.md"
+      - ".github/workflows/creator-id-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install verifier dependency
+        run: python -m pip install -r requirements.txt
+
+      - name: Run verifier unit tests
+        run: python -m unittest -v
+
+      - name: Verify published example chain
+        run: python verify_chain.py example_chain.json
