@@ -21,6 +21,9 @@ No external servers. Fully offline. No real-world identity authentication.
 
 ## Requirements
 
+- Python 3.10 or newer
+- PyNaCl
+
 ```bash
 python -m pip install pynacl
 ```
