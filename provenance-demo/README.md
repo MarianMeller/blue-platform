@@ -1,10 +1,10 @@
-# BLUE Creator ID — Demonstrator
-**Independently Verifiable Provenance (v1.0)**
+# BLUE Creator ID — Legacy 0.x reference demonstrator
+**Historical canonical-JSON signature profile**
 
-Self-contained demonstration of the **canonical-JSON signature reference profile** of BLUE Creator ID.
+Self-contained demonstration of the historical **canonical-JSON signature reference profile** of BLUE Creator ID, designated Legacy 0.x on 30 December 2026. It is retained for compatibility and educational review, not for new official v1.0 integrations.
 No external servers. Fully offline after dependency installation. No real-world identity authentication.
 
-This generator and verifier are a separate implementation from the repository-root artifact-backed verifier. Their JSON format, hash linkage and signature encoding are incompatible with the root `example_chain.json`. See the [implementation map](../docs/CREATOR_ID_IMPLEMENTATIONS.md) before choosing a verifier.
+The historical legacy wire marker remains `spec_version: "1.0"` in generated files and the verifier. Do not relabel or re-sign existing chains. This generator and verifier use a different JSON format, hash linkage and signature encoding from the official v1.0 [root protocol](../PROTOCOL.md) and its fixture. See the [version and implementation map](../docs/CREATOR_ID_IMPLEMENTATIONS.md).
 
 ## Fundamental Principle
 
@@ -18,8 +18,8 @@ This generator and verifier are a separate implementation from the repository-ro
 |---|---|
 | `provenance_demo.py` | Reference generator |
 | `verify_chain.py` | Independent verifier |
-| `../BLUE-Creator-ID.md` | Technical Specification v1.0 |
-| `../BLUE-Creator-ID-Canonical-Rules.md` | Canonical serialization, hashing and signing rules |
+| [SPECIFICATION.md](SPECIFICATION.md) | Archived Legacy 0.x technical specification |
+| [Legacy canonical rules](../BLUE-Creator-ID-Canonical-Rules.md) | Historical serialization, hashing and signing rules |
 
 ## Requirements
 

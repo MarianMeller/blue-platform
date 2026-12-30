@@ -1,10 +1,12 @@
-# BLUE Creator ID — implementation map
+# BLUE Creator ID — version decision and implementation map
 
-The repository currently contains two independently runnable implementations that both use a v1.0 label. They demonstrate the same broad provenance approach, but their byte-level protocols differ. This map identifies existing behavior; it does not rename a published version, change either protocol, or select a future canonical profile.
+**Decision (30 December 2026):** Founder Marian Meller selected the repository-root artifact-backed format as the sole official BLUE Creator ID v1.0 protocol. The canonical-JSON signature reference demonstrator is designated **Legacy 0.x** (pre-official profile). Both remain independently runnable for review and historical compatibility.
 
-| | Artifact-backed verifier (repository root) | Canonical-JSON signature reference demo (`provenance-demo/`) |
+This designation is a documentation/release label, not a retroactive change to signed bytes. The legacy envelope still carries `spec_version: "1.0"`; the official envelope uses `format: "BLUE-CREATOR-ID"` and `protocol_version: "1.0"`. They must never be treated as interchangeable. Existing signatures, fixtures, and cryptographic rules are unchanged.
+
+| | **Official v1.0** — artifact-backed verifier (repository root) | **Legacy 0.x** — canonical-JSON reference demo (`provenance-demo/`) |
 |---|---|---|
-| Normative rules for this implementation | [PROTOCOL.md](../PROTOCOL.md) | [Canonical Rules](../BLUE-Creator-ID-Canonical-Rules.md) |
+| Specification | [Official technical overview](../BLUE-Creator-ID.md) · [PROTOCOL.md](../PROTOCOL.md) | [Archived specification](../provenance-demo/SPECIFICATION.md) · [Legacy canonical rules](../BLUE-Creator-ID-Canonical-Rules.md) |
 | Entry point | [verify_chain.py](../verify_chain.py) | [verify_chain.py](../provenance-demo/verify_chain.py) |
 | JSON envelope | `format`, `protocol_version`, `artifacts`, `stages` | `spec_version`, `provenance_chain` |
 | Signature input | Domain-separated deterministic binary payload, includes raw public key | Canonical UTF-8 JSON signed fields |
@@ -16,7 +18,7 @@ The repository currently contains two independently runnable implementations tha
 | Successful result | JSON status `VALID` | Text `VERIFIED` |
 | Tests | [Test plan](../TESTING.md), [unit tests](../test_verify_chain.py), [CI](../.github/workflows/creator-id-tests.yml) | [CLI smoke tests](../provenance-demo/tests/test_demo.py), [CI](../.github/workflows/creator-id-demo-tests.yml) |
 
-## Run the artifact-backed verifier
+## Run official v1.0 (artifact-backed verifier)
 
 From the repository root:
 
@@ -28,7 +30,7 @@ python verify_chain.py example_chain.json
 
 The committed fixture is an artifact-backed two-stage example. The root verifier is independent of any generator. A `VALID` result includes the Fundamental Principle and the final-stage digest.
 
-## Run the canonical-JSON reference demo
+## Run Legacy 0.x (canonical-JSON reference demo)
 
 From the repository root:
 
@@ -48,4 +50,4 @@ Both tools verify only the evidence represented by their respective profile. Nei
 
 ## Compatibility and change control
 
-Do not feed one profile's fixture to the other verifier, or silently reinterpret, re-sign or convert an existing chain. A future unified specification should explicitly select the signed payload, artifact model, linkage, version identifier, test vectors and migration rules. Multi-creator support and any identity/trust layer need a separate design review. No protocol consolidation is performed by this map.
+Do not feed one profile's fixture to the other verifier, or silently reinterpret, re-sign or convert an existing chain. New integrations claiming official BLUE Creator ID v1.0 must follow [PROTOCOL.md](../PROTOCOL.md). Any future change to its signed payload, artifact model, linkage, schema or status semantics requires a new protocol version and corresponding test vectors. Multi-creator support, key-management changes and any identity/trust layer need separate design review. A migration or conversion tool is outside this decision.

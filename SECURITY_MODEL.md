@@ -1,13 +1,13 @@
 # BLUE Creator ID — Security Model
 
-**Target:** Repository-root artifact-backed verifier ([PROTOCOL.md](PROTOCOL.md))  
+**Target:** Official BLUE Creator ID v1.0 repository-root artifact-backed verifier ([PROTOCOL.md](PROTOCOL.md))  
 **Status:** Design boundary for implementation review
 
 ## 1. Security objective
 
 The v1.0 objective is to let an independent verifier determine whether a presented Provenance Chain is structurally consistent and whether its declared hashes, stage links, signatures, and Creator ID/public-key association verify under the protocol.
 
-The verifier evaluates the evidence contained in the presented chain. It does not consult an external authority. The separate canonical-JSON demonstrator has a different, narrower evidentiary scope; see the [implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md).
+The verifier evaluates the evidence contained in the presented chain. It does not consult an external authority. The separate Legacy 0.x canonical-JSON demonstrator has a different, narrower evidentiary scope; see the [implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md).
 
 ## 2. Trust boundary
 

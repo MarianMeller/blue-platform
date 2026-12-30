@@ -1,91 +1,53 @@
-# BLUE Creator ID
-**Technical Specification v1.0**
-**Independently Verifiable Provenance**
+# BLUE Creator ID — official technical overview
 
-|||
-|---|---|
-|**Status**|v1.0|
-|**Version**|1.0|
-|**Date**|2026-12-27|
-|**Project**|[BLUE for Humanity](https://blueforhumanity.org/)|
-|**Repository**|[MarianMeller/blue-platform](https://github.com/MarianMeller/blue-platform)|
-***
-> **Implementation scope:** This document describes the canonical-JSON signature reference demonstrator in `provenance-demo/`. The repository-root artifact-backed verifier uses a different binary signature payload and JSON envelope specified in [PROTOCOL.md](PROTOCOL.md). These formats are not interchangeable. See the [implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md).
+**Version:** 1.0 (artifact-backed provenance)  
+**Status:** Official protocol profile selected by founder Marian Meller, 30 December 2026  
+**Project:** [BLUE for Humanity](https://blueforhumanity.org/)  
+**Normative specification:** [PROTOCOL.md](PROTOCOL.md)
 
-## Scope Boundary (v1.0)
-BLUE Creator ID v1.0 delivers **Independently Verifiable Provenance**.
-It is intentionally limited to what can be cryptographically verified without external dependencies.
-**Explicitly out of scope for v1.0:**
-- External identity services
-- Trust registries
-- Blockchain or distributed ledgers
-- Real-world identity authentication
-- Any claim that verification proves who a human creator actually is
-
-***
-## Fundamental Principle
-> **Successful cryptographic verification establishes the integrity of the Provenance Chain and the validity of the declared public-key association with the Creator ID within the presented chain. It does not establish or authenticate the real-world identity of the human creator.**
-
-This principle is architectural and non-negotiable.
-***
 ## 1. Purpose
-BLUE Creator ID v1.0 provides a self-contained, repeatable, and tamper-resistant mechanism for documenting and independently verifying the declared provenance of content.
-**We do not promise that we know who created the material.**
-**We prove what can actually be verified.**
-## 2. What v1.0 Establishes
 
-|Establishes|Does Not Establish|
-|---|---|
-|Integrity of the Provenance Chain|Real-world identity of any human|
-|Validity of all signatures in the chain|That a Creator ID belongs to a specific person|
-|Declared public-key association with Creator ID *within the presented chain*|Authenticity or truthfulness of participation claims|
-|Consistency of content hashes across stages|Any fact outside the signed chain|
-## 3. Provenance Chain
-An ordered sequence of individually signed stages.
-Each stage contains:
-- Stage number
-- Creator ID
-- Action
-- Human participation level
-- Content hash
-- Previous hash (except first stage)
-- Timestamp
-- Signature
-- Public key (for independent verification)
+BLUE Creator ID v1.0 provides independently verifiable provenance for a presented chain of signed content stages. It is designed to operate offline after installation of local dependencies, without trusting the chain generator or requiring a BLUE server, identity registry or blockchain.
 
-The chain is self-contained. All information required for verification is present in the chain itself.
-## 4. Independent Verifier
-The verifier must be:
-- Completely independent of any chain generator
-- Able to operate on a single JSON file
-- Fully offline
-- Free of any dependency on BLUE servers or services
-- Free of any network requirement
-- Explicit in communicating the Fundamental Principle after successful verification
+> Successful cryptographic verification establishes the integrity of the Provenance Chain and the validity of the declared public-key association with the Creator ID within the presented chain. It does not establish or authenticate the real-world identity of the human creator.
 
-## 5. Demonstrator
+## 2. Official protocol profile
 
-The repository includes a reference demonstrator under `provenance-demo/`:
+- JSON envelope: `format: "BLUE-CREATOR-ID"`, `protocol_version: "1.0"`, `artifacts` and `stages`.
+- SHA-256 digests of embedded original content bytes, recomputed by the verifier.
+- Ed25519 signatures over a domain-separated deterministic binary payload, including the public key.
+- Each stage links to the digest of the preceding signed stage; the first stage has a null previous hash.
+- One Creator ID and public key for a v1.0 chain.
+- Canonical Base64 encoding for public keys and signatures.
+- Independent, local verification with one machine-readable status: `VALID`, `INVALID`, `INCOMPLETE` or `ERROR`.
 
-- A reference generator (`provenance_demo.py`) that creates a sample multi-stage chain
-- An independent verifier (`verify_chain.py`) that does not import or invoke the generator
-- A demonstrator README with local installation and usage instructions
-- The normative serialization, hashing and signing rules in `BLUE-Creator-ID-Canonical-Rules.md`
+The exact byte construction, encoding constraints, status semantics, limits and compatibility requirements are defined only by [PROTOCOL.md](PROTOCOL.md), not this overview.
 
-The generator writes `example_chain.json` locally when run. The verifier accepts the resulting JSON file as input and performs verification offline. The generated example is an output artifact; it need not be committed to the repository.
+## 3. Verification and evidence
 
-The generator is not a trusted component of verification. The verifier independently reconstructs each canonical payload and verifies its Ed25519 signature.
+From the repository root:
 
-## 6. Future Layers (Out of Scope for v1.0)
-The following may be considered in later versions, but are deliberately excluded from v1.0:
-- Optional Identity & Trust Layer
-- Creator Identity Registry with stronger binding
-- External anchoring or witnessing
-- Reputation or trust signals
+```bash
+python -m pip install -r requirements.txt
+python -m unittest -v
+python verify_chain.py example_chain.json
+```
 
-Any future layer must preserve the ability to verify v1.0 chains independently and must never weaken the Fundamental Principle.
-***
-**BLUE Creator ID v1.0 — Independently Verifiable Provenance**
-*We do not promise that we know who created the material.*
-*We prove what can actually be verified.*
-*BLUE for Humanity*
+- [Independent verifier](verify_chain.py)
+- [Published example](example_chain.json)
+- [Security model](SECURITY_MODEL.md)
+- [Acceptance tests and recorded results](TESTING.md)
+
+A valid result verifies the presented evidence, not the truth of signed descriptions, real-world identity, trusted timestamps, authorship in law or whether an unseen later stage exists. The current implementation is a demonstrator, not a fully audited production system or standalone spam/disinformation detector.
+
+## 4. Legacy compatibility
+
+The separate canonical-JSON signature demonstrator in `provenance-demo/` is designated **Legacy 0.x**, a pre-official reference implementation. The historical JSON field `spec_version: "1.0"` remains accepted unchanged in that legacy format. It is not the official `protocol_version: "1.0"` format, and their signatures are not compatible.
+
+The prior technical specification remains available as the [archived legacy specification](provenance-demo/SPECIFICATION.md), alongside [legacy canonical rules](BLUE-Creator-ID-Canonical-Rules.md). See the [version and implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md).
+
+## 5. Future layers
+
+Multi-creator chains, key rotation/revocation, real-world identity and trust binding, external witnessing and production integration need separate design and review. They must preserve the Fundamental Principle and must not silently alter the existing v1.0 signed format.
+
+**License:** Technical documentation — [CC BY 4.0](LICENSE-CC-BY-4.0). Software implementation — [Apache 2.0](LICENSE). See [licensing scope](LICENSING.md).

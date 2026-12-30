@@ -1,10 +1,10 @@
-# BLUE Creator ID — Canonical Rules v1.0
+# BLUE Creator ID — Legacy 0.x canonical rules
 
 **Serialization, Hashing and Signing Rules**
 
-These rules are normative for the canonical-JSON signature reference demonstrator (`provenance-demo/`). Implementations of this profile **must** follow them exactly.
+These historical rules describe the canonical-JSON signature reference demonstrator (`provenance-demo/`), designated Legacy 0.x on 30 December 2026. Implementations of this legacy profile **must** follow the same historical signing rules for compatibility.
 
-> **Implementation scope:** This document describes the canonical-JSON signature reference demonstrator in `provenance-demo/`. The repository-root artifact-backed verifier uses a different binary signature payload and JSON envelope specified in [PROTOCOL.md](PROTOCOL.md). These formats are not interchangeable. See the [implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md).
+> The official v1.0 specification is [PROTOCOL.md](PROTOCOL.md) (artifact-backed verifier). This legacy document intentionally preserves the prior JSON envelope, byte-level rules and `spec_version: "1.0"` wire marker; it is not an alternate official v1.0 format. See the [implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md).
 
 ## 1. Content Hash
 
@@ -90,7 +90,7 @@ A chain file has the following top-level structure:
 }
 ```
 
-- `spec_version` identifies the specification version.
+- `spec_version` carries the historical legacy identifier `"1.0"`; it is not the official `protocol_version` field.
 - `provenance_chain` is an ordered array of full stage objects as defined above.
 
 ## 6. Verification Steps (Normative)
@@ -113,4 +113,4 @@ For each stage, the verifier must:
 
 ---
 
-These rules are the foundation of correctness for BLUE Creator ID v1.0.
+These rules are retained for the historical Legacy 0.x reference profile; use [PROTOCOL.md](PROTOCOL.md) for official v1.0.

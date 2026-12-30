@@ -1,12 +1,12 @@
 # BLUE Creator ID — Verification Test Plan
 
-**Target:** Repository-root artifact-backed verifier ([PROTOCOL.md](PROTOCOL.md))  
+**Target:** Official BLUE Creator ID v1.0 repository-root artifact-backed verifier ([PROTOCOL.md](PROTOCOL.md))  
 **Status:** Acceptance plan with a partial execution record (section 7); additional validation pending  
 **Scope:** Independent, offline verification of a self-contained Provenance Chain
 
 ## 1. Purpose
 
-This document defines minimum acceptance tests for the repository-root independent verifier. Only the runs explicitly recorded in section 7 are confirmed. The separate [canonical-JSON reference demonstrator](provenance-demo/README.md) has its own smoke tests and is not covered by this acceptance record.
+This document defines minimum acceptance tests for the repository-root independent verifier. Only the runs explicitly recorded in section 7 are confirmed. The separate [Legacy 0.x canonical-JSON reference demonstrator](provenance-demo/README.md) has its own smoke tests and is not covered by this acceptance record.
 
 The verifier must be tested independently of the chain generator. Tests must use fixed fixtures (test vectors), so the expected result is deterministic and repeatable.
 

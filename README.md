@@ -72,12 +72,12 @@ The CLAIMS prototype is designed to keep entered letter text in the browser sess
 
 BLUE Creator ID v1.0 defines a self-contained Provenance Chain and an offline independent-verification model. Its scope is limited to cryptographic integrity and the declared public-key association with a Creator ID within the presented chain; it does not authenticate a human creator's real-world identity.
 
-**Two existing implementations use the v1.0 label but have different, incompatible wire formats.** Do not mix their generators, fixtures or verifiers. No protocol version has been changed by this documentation; selecting a unified profile and migration policy is a separate design decision.
+**Official v1.0 (founder decision, 30 December 2026):** the repository-root artifact-backed format defined in [PROTOCOL.md](PROTOCOL.md). The earlier canonical-JSON signature prototype is designated **Legacy 0.x**. Its historical wire marker (`spec_version: "1.0"`) is intentionally preserved for compatibility; it is not the official v1.0 `protocol_version` marker. The two formats are incompatible.
 
 | Implementation | Run / specification |
 |---|---|
-| Repository-root artifact-backed verifier (binary signature payload) | [PROTOCOL.md](PROTOCOL.md) · [verify_chain.py](verify_chain.py) · [example_chain.json](example_chain.json) · [root test plan](TESTING.md) |
-| JSON-signature reference demonstrator (multi-creator example) | [Demonstrator README](provenance-demo/README.md) · [Technical Specification](BLUE-Creator-ID.md) · [Canonical Rules](BLUE-Creator-ID-Canonical-Rules.md) |
+| **Official v1.0** — artifact-backed verifier, binary signature payload | [Technical overview](BLUE-Creator-ID.md) · [Normative protocol](PROTOCOL.md) · [verify_chain.py](verify_chain.py) · [example_chain.json](example_chain.json) · [root test plan](TESTING.md) |
+| **Legacy 0.x** — canonical-JSON reference demonstrator | [Demonstrator README](provenance-demo/README.md) · [Archived specification](provenance-demo/SPECIFICATION.md) · [Legacy canonical rules](BLUE-Creator-ID-Canonical-Rules.md) |
 
 For developers reviewing the root verifier, run from the repository root:
 
@@ -101,7 +101,11 @@ For project information and contact, visit https://blueforhumanity.org/.
 
 ## Licensing
 
-The repository is publicly viewable. **No open-source licence is currently declared.** Public visibility does not itself grant permission to reuse, modify or redistribute the code. Please contact the project founder before reusing repository materials.
+- **Software source:** [Apache License 2.0](LICENSE) (`Apache-2.0`); see [NOTICE](NOTICE).
+- **Technical documentation and specifications:** [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0) (`CC-BY-4.0`). Attribute Marian Meller — BLUE for Humanity and indicate changes as required.
+- **Official logo, brand identity, visual assets, and separate nontechnical publications:** excluded from these licensing grants; third-party materials retain their own terms.
+
+See [LICENSING.md](LICENSING.md) for precise file scope, attribution guidance, and reserved materials. The licenses permit use, adaptation and redistribution, including commercial use, under their respective terms. No project endorsement, partnership or transfer of project ownership is implied.
 
 ---
 
