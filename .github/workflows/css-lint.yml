@@ -1,0 +1,34 @@
+name: CSS Lint
+
+on:
+  pull_request:
+    paths:
+      - "**/*.css"
+      - ".stylelintrc.json"
+      - "package.json"
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.css"
+      - ".stylelintrc.json"
+      - "package.json"
+
+permissions:
+  contents: read
+
+jobs:
+  stylelint:
+    name: Stylelint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Lint CSS
+        run: npm run lint:css
