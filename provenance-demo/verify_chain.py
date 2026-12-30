@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent offline verifier for BLUE Creator ID v1.0 Provenance Chains.
+"""Independent offline verifier for BLUE Creator ID Legacy 0.x Provenance Chains.
 
 This file does not import or invoke provenance_demo.py.
 """
@@ -14,6 +14,7 @@ from nacl.exceptions import BadSignatureError
 from nacl.signing import VerifyKey
 
 
+# Historical legacy wire marker; keep unchanged for compatibility.
 SPEC_VERSION = "1.0"
 HASH_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 HEX_64_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -51,7 +52,7 @@ FUNDAMENTAL_PRINCIPLE = (
 
 
 class VerificationError(Exception):
-    """Raised when a chain fails BLUE Creator ID v1.0 verification."""
+    """Raised when a chain fails legacy reference-profile verification."""
 
 
 def canonical_payload(stage: dict) -> bytes:

@@ -1,10 +1,12 @@
 # BLUE Creator ID — Canonical Protocol Rules
 
 **Protocol profile:** BLUE Creator ID v1.0  
-**Status:** Normative implementation profile  
+**Status:** Official normative v1.0 protocol (founder decision, 30 December 2026)  
 **Applies to:** JSON Provenance Chain and independent offline verifier
 
-This document fixes the byte-level rules required to implement interoperable generators and independent verifiers. It does not expand the v1.0 trust model.
+This document fixes the byte-level rules for the **repository-root artifact-backed verifier** (`verify_chain.py`, `example_chain.json`). It does not expand the v1.0 trust model.
+
+> The canonical-JSON signature reference demonstrator in `provenance-demo/` is Legacy 0.x. Its historical `spec_version: "1.0"` identifier is preserved for backward compatibility. It has a different envelope, signing payload and chain linkage; it is not the official v1.0 protocol. See the [implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md).
 
 ## 1. Cryptographic profile
 

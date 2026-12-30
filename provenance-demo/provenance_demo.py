@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a small BLUE Creator ID v1.0 Provenance Chain example.
+"""Generate a small BLUE Creator ID Legacy 0.x Provenance Chain example.
 
 This reference generator is not trusted by the verifier. Verification is
 performed independently by verify_chain.py.
@@ -14,6 +14,7 @@ from nacl.encoding import HexEncoder
 from nacl.signing import SigningKey
 
 
+# Historical legacy wire marker; keep unchanged for compatibility.
 SPEC_VERSION = "1.0"
 OUTPUT_FILE = Path(__file__).with_name("example_chain.json")
 
@@ -58,7 +59,7 @@ def build_stage(
     content: bytes,
     previous_hash: str | None = None,
 ) -> dict:
-    """Build and sign one stage according to Canonical Rules v1.0."""
+    """Build and sign one stage according to the historical legacy canonical rules."""
     fields = {
         "stage": stage_number,
         "creator_id": creator.creator_id,

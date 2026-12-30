@@ -1,0 +1,8 @@
+# Local Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Generated reference-demo output; keep the root example_chain.json tracked.
+/provenance-demo/example_chain.json
