@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "verify_chain.py"
+      - "publication-id/**"
       - "test_verify_chain.py"
       - "example_chain.json"
       - "requirements.txt"
@@ -12,6 +13,7 @@ on:
   pull_request:
     paths:
       - "verify_chain.py"
+      - "publication-id/**"
       - "test_verify_chain.py"
       - "example_chain.json"
       - "requirements.txt"
@@ -39,6 +41,9 @@ jobs:
 
       - name: Run verifier unit tests
         run: python -m unittest -v
+
+      - name: Run publication receipt tests
+        run: python -m unittest discover -s publication-id -v
 
       - name: Verify published example chain
         run: python verify_chain.py example_chain.json
