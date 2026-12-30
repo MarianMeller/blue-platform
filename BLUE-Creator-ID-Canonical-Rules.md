@@ -2,7 +2,9 @@
 
 **Serialization, Hashing and Signing Rules**
 
-These rules are normative for BLUE Creator ID v1.0. All implementations (generator and verifier) **must** follow them exactly.
+These rules are normative for the canonical-JSON signature reference demonstrator (`provenance-demo/`). Implementations of this profile **must** follow them exactly.
+
+> **Implementation scope:** This document describes the canonical-JSON signature reference demonstrator in `provenance-demo/`. The repository-root artifact-backed verifier uses a different binary signature payload and JSON envelope specified in [PROTOCOL.md](PROTOCOL.md). These formats are not interchangeable. See the [implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md).
 
 ## 1. Content Hash
 

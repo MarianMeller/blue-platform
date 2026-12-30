@@ -1,12 +1,12 @@
 # BLUE Creator ID — Verification Test Plan
 
-**Target:** BLUE Creator ID Technical Specification v1.0  
-**Status:** Test requirements; execution pending implementation review  
+**Target:** Repository-root artifact-backed verifier ([PROTOCOL.md](PROTOCOL.md))  
+**Status:** Acceptance plan with a partial execution record (section 7); additional validation pending  
 **Scope:** Independent, offline verification of a self-contained Provenance Chain
 
 ## 1. Purpose
 
-This document defines the minimum acceptance tests for the independent verifier. It does not claim that these tests have already been executed or passed.
+This document defines minimum acceptance tests for the repository-root independent verifier. Only the runs explicitly recorded in section 7 are confirmed. The separate [canonical-JSON reference demonstrator](provenance-demo/README.md) has its own smoke tests and is not covered by this acceptance record.
 
 The verifier must be tested independently of the chain generator. Tests must use fixed fixtures (test vectors), so the expected result is deterministic and repeatable.
 
@@ -35,7 +35,7 @@ A non-`VALID` result must never be presented as successful verification. Error o
 | T06 | Change Creator ID while retaining the original signature | `INVALID` |
 | T07 | Substitute a public key that does not validate the stage signature | `INVALID` |
 | T08 | Remove a required field from an otherwise parseable stage | `INCOMPLETE` |
-| T09 | Remove a required stage or leave a detectable gap in stage numbering | `INCOMPLETE` if the chain is demonstrably truncated; otherwise `INVALID` for contradictory ordering |
+| T09 | Remove an interior stage or leave a detectable gap in stage numbering | `INVALID` for contradictory ordering. A clean valid prefix is not evidence that the chain is complete; see [PROTOCOL.md](PROTOCOL.md). |
 | T10 | Reorder stages without recomputing valid links and signatures | `INVALID` |
 | T11 | Supply malformed JSON | `ERROR` |
 | T12 | Supply an empty JSON object or unsupported top-level structure | `INCOMPLETE` or `ERROR`, according to the documented parser contract; never `VALID` |
@@ -98,7 +98,9 @@ No test is considered passed until it has been run against the actual independen
 
 A separate local run also passed 14 unit tests using Python 3.13.5 and cryptography 46.0.4. The passing CI run is the confirmation against the committed repository state. These results do not establish network-isolation testing, cross-platform compatibility, or a full security audit.
 
-## 8. Protocol details that must be fixed before final test automation
+**Additional local check (2026-12-30):** All 14 root unit tests passed on Python 3.12.16 / cryptography 50.0.0, and the unchanged committed example returned `VALID` for 2 stages and 2 artifacts. This was a local run against the fetched repository files, not a network-isolation test or independent audit.
+
+## 8. Normative protocol for test automation
 
 The canonical JSON envelope, content-artifact representation, SHA-256 digest rules, Ed25519 signature payload, stage-link construction, field constraints, stage numbering, and status mapping are defined normatively in [PROTOCOL.md](PROTOCOL.md). The implementation and tests must follow those rules exactly. Any protocol change requires a new version and new test vectors.
 

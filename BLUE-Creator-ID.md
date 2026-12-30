@@ -10,6 +10,8 @@
 |**Project**|[BLUE for Humanity](https://blueforhumanity.org/)|
 |**Repository**|[MarianMeller/blue-platform](https://github.com/MarianMeller/blue-platform)|
 ***
+> **Implementation scope:** This document describes the canonical-JSON signature reference demonstrator in `provenance-demo/`. The repository-root artifact-backed verifier uses a different binary signature payload and JSON envelope specified in [PROTOCOL.md](PROTOCOL.md). These formats are not interchangeable. See the [implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md).
+
 ## Scope Boundary (v1.0)
 BLUE Creator ID v1.0 delivers **Independently Verifiable Provenance**.
 It is intentionally limited to what can be cryptographically verified without external dependencies.

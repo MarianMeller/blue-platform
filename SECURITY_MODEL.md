@@ -1,13 +1,13 @@
 # BLUE Creator ID — Security Model
 
-**Target:** BLUE Creator ID Technical Specification v1.0  
+**Target:** Repository-root artifact-backed verifier ([PROTOCOL.md](PROTOCOL.md))  
 **Status:** Design boundary for implementation review
 
 ## 1. Security objective
 
 The v1.0 objective is to let an independent verifier determine whether a presented Provenance Chain is structurally consistent and whether its declared hashes, stage links, signatures, and Creator ID/public-key association verify under the protocol.
 
-The verifier evaluates the evidence contained in the presented chain. It does not consult an external authority.
+The verifier evaluates the evidence contained in the presented chain. It does not consult an external authority. The separate canonical-JSON demonstrator has a different, narrower evidentiary scope; see the [implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md).
 
 ## 2. Trust boundary
 
@@ -41,7 +41,7 @@ It does not establish:
 |---|---|
 | Stage content is modified after signing | Signature verification must fail. |
 | Content hash is altered | Recompute and compare the hash; reject mismatch. |
-| A stage is inserted, removed, or reordered | Validate stage sequence and previous-hash linkage. |
+| A stage is inserted, removed from the interior, or reordered without valid reconstruction | Validate stage sequence and previous-hash linkage. A valid presented prefix does not prove that no later stage exists. |
 | A signature is replaced | Verify each stage signature against the public key carried by the signed protocol data. |
 | Creator ID is altered | Verify the signed association between Creator ID and public key. |
 | Malformed or hostile JSON is supplied | Parse defensively; reject invalid structure; do not execute input content. |

@@ -4,7 +4,9 @@
 **Status:** Normative implementation profile  
 **Applies to:** JSON Provenance Chain and independent offline verifier
 
-This document fixes the byte-level rules required to implement interoperable generators and independent verifiers. It does not expand the v1.0 trust model.
+This document fixes the byte-level rules for the **repository-root artifact-backed verifier** (`verify_chain.py`, `example_chain.json`). It does not expand the v1.0 trust model.
+
+> The canonical-JSON signature reference demonstrator in `provenance-demo/` has a different envelope, signing payload and chain linkage. See the [implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md). The two formats cannot be verified interchangeably.
 
 ## 1. Cryptographic profile
 

@@ -46,14 +46,19 @@ No confirmed pilot partner, sponsorship, independent evaluation result or produc
 
 ## Repository structure
 
-- `claims/` — CLAIMS / DEBT demonstration and documentation.
-- `admin/` — ADMIN materials.
-- `benefits/` — BENEFITS / SOCIAL materials.
-- `health/` — HEALTH materials.
-- `work/` — WORK materials.
-- `algorithms/` — automated-decision materials.
-- `core/` — shared platform components.
-- `provenance-demo/` — BLUE Creator ID v1.0 reference generator and independent offline verifier.
+| Area | Live demonstration | Documentation / source |
+|---|---|---|
+| CLAIMS / DEBT | [Open](https://blueforhumanity.org/claims/) | [claims/](claims/README.md) |
+| ADMIN | [Open](https://blueforhumanity.org/admin/) | [admin/](admin/README.md) |
+| BENEFITS / SOCIAL | [Open](https://blueforhumanity.org/benefits/) | [benefits/](benefits/README.md) |
+| HEALTH | [Open](https://blueforhumanity.org/health/) | [health/](health/README.md) |
+| WORK | [Open](https://blueforhumanity.org/work/) | [work/](work/README.md) |
+| ALGORITHMS / DECISIONS | [Open](https://blueforhumanity.org/algorithms/) | [algorithms/](algorithms/) |
+| Shared platform | — | [core/](core/) |
+| Creator ID | Local Python tools | [Implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md) |
+| Public manifesto | — | [English](manifesto-en.txt) · [Chinese](manifesto-cn.txt) |
+
+Site entry point: [`index.html`](index.html). The [`CNAME`](CNAME) file defines the custom domain; the [official logo](blue-official-logo.png) is maintained unchanged.
 
 See the individual module documentation for scope, limitations, sources and evaluation plans.
 
@@ -67,13 +72,24 @@ The CLAIMS prototype is designed to keep entered letter text in the browser sess
 
 BLUE Creator ID v1.0 defines a self-contained Provenance Chain and an offline independent-verification model. Its scope is limited to cryptographic integrity and the declared public-key association with a Creator ID within the presented chain; it does not authenticate a human creator's real-world identity.
 
-- [Technical Specification v1.0](BLUE-Creator-ID.md)
-- [Canonical Rules v1.0](BLUE-Creator-ID-Canonical-Rules.md)
-- [Reference generator and independent verifier](provenance-demo/README.md)
-- [Security Model](SECURITY_MODEL.md)
-- [Verification Test Plan](TESTING.md)
+**Two existing implementations use the v1.0 label but have different, incompatible wire formats.** Do not mix their generators, fixtures or verifiers. No protocol version has been changed by this documentation; selecting a unified profile and migration policy is a separate design decision.
 
-The demonstrator generates a signed example chain locally. The verifier is a separate program: it does not import or invoke the generator and requires no network connection. Run instructions and implementation limits are documented in the demonstrator README.
+| Implementation | Run / specification |
+|---|---|
+| Repository-root artifact-backed verifier (binary signature payload) | [PROTOCOL.md](PROTOCOL.md) · [verify_chain.py](verify_chain.py) · [example_chain.json](example_chain.json) · [root test plan](TESTING.md) |
+| JSON-signature reference demonstrator (multi-creator example) | [Demonstrator README](provenance-demo/README.md) · [Technical Specification](BLUE-Creator-ID.md) · [Canonical Rules](BLUE-Creator-ID-Canonical-Rules.md) |
+
+For developers reviewing the root verifier, run from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest -v
+python verify_chain.py example_chain.json
+```
+
+The root verifier recomputes content digests from embedded artifacts. The separate JSON demonstrator verifies signatures and declared hashes, but does not contain original content bytes. Both verify locally without the generator or BLUE services. Neither proves real-world identity, factual truth, trusted time or legal ownership, nor that an unseen later stage does not exist.
+
+See the [implementation map](docs/CREATOR_ID_IMPLEMENTATIONS.md) for precise differences and the [Security Model](SECURITY_MODEL.md) for the root profile's limits.
 
 ## Collaboration
 

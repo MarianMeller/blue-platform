@@ -1,8 +1,10 @@
 # BLUE Creator ID — Demonstrator
 **Independently Verifiable Provenance (v1.0)**
 
-Self-contained demonstration of BLUE Creator ID.
-No external servers. Fully offline. No real-world identity authentication.
+Self-contained demonstration of the **canonical-JSON signature reference profile** of BLUE Creator ID.
+No external servers. Fully offline after dependency installation. No real-world identity authentication.
+
+This generator and verifier are a separate implementation from the repository-root artifact-backed verifier. Their JSON format, hash linkage and signature encoding are incompatible with the root `example_chain.json`. See the [implementation map](../docs/CREATOR_ID_IMPLEMENTATIONS.md) before choosing a verifier.
 
 ## Fundamental Principle
 
@@ -25,7 +27,7 @@ No external servers. Fully offline. No real-world identity authentication.
 - PyNaCl
 
 ```bash
-python -m pip install pynacl
+python -m pip install -r requirements.txt
 ```
 
 ## Usage
@@ -40,7 +42,7 @@ python provenance_demo.py
 python verify_chain.py example_chain.json
 ```
 
-The generator writes `example_chain.json` in the current directory. The generated example file is an output artifact and is not required to be committed to the repository.
+The generator writes `example_chain.json` next to `provenance_demo.py`. The generated example file is an output artifact and is ignored by Git; the committed root `../example_chain.json` is a different fixture.
 
 ## What is verified
 
@@ -55,6 +57,21 @@ The generator writes `example_chain.json` in the current directory. The generate
 - Real-world identity of any creator
 - Truthfulness of participation declarations
 - The original content (the verifier checks the declared hash's format and signed association; it does not possess the original content to recompute the hash)
+- Whether a later stage exists, whether timestamps are trustworthy, or whether the content is true
+- Strong identity binding between separate creators or across independent chains
+
+## Smoke tests
+
+From the repository root, install both profiles' dependencies and run the CLI smoke tests:
+
+```bash
+python -m pip install -r requirements.txt -r provenance-demo/requirements.txt
+python -m unittest discover -s provenance-demo/tests -v
+```
+
+The tests generate an ephemeral sample, verify it, reject signed-data/key/link tampering and confirm that the two formats are not accepted by each other's verifier. They are smoke tests, not an independent security audit or a complete conformance suite.
+
+Local execution record (2026-12-30): all 6 CLI smoke tests passed on Python 3.12.16, PyNaCl 1.6.2 and cryptography 50.0.0 using the repository implementations. This does not establish a network-isolation test or a complete audit.
 
 ## Notes
 
