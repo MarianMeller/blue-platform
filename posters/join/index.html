@@ -6,6 +6,17 @@
 <title>Join BLUE | BLUE for Humanity</title>
 <meta name="description" content="Don't fear AI. Fear losing your own judgment. Join BLUE for Humanity.">
 <link rel="canonical" href="https://blueforhumanity.org/posters/join/">
+<script>
+/* Remove only ChatGPT's automatic source tag from the visible sharing URL. */
+(() => {
+  const clean = new URL(window.location.href);
+  if (!clean.searchParams.getAll('utm_source').includes('chatgpt.com')) return;
+  const otherSources = clean.searchParams.getAll('utm_source').filter(value => value !== 'chatgpt.com');
+  clean.searchParams.delete('utm_source');
+  otherSources.forEach(value => clean.searchParams.append('utm_source', value));
+  window.history.replaceState(window.history.state, '', clean.pathname + clean.search + clean.hash);
+})();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Join BLUE | BLUE for Humanity">
 <meta property="og:description" content="Don't fear AI. Fear losing your own judgment. Human + AI cooperation.">
