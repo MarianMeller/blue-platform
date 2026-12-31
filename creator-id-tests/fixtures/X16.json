@@ -1,0 +1,19 @@
+{
+ "format": "BLUE-CREATOR-ID",
+ "protocol_version": "1.0",
+ "artifacts": [
+  {
+   "content_hash": "sha256:b500263e8e0ccbe3979fa5b5d093ace4bfcb7c55fbd5d50cfd6d32726830efaf",
+   "content_base64": "Zmlyc3QgZHJhZnQ="
+  },
+  {
+   "content_hash": "sha256:305ea343929080b9a6a42803131f82182e57130b9757bb5a5e0424e14faee777",
+   "content_base64": "ZHJ1Z2kgc3praWMg4oCTIHphxbzDs8WCxIc="
+  },
+  {
+   "content_hash": "sha256:2443630b4620165c8b173e7265e17526fe2787ae594364dd6d839ad58f2fc007",
+   "content_base64": "ZmluYWw="
+  }
+ ],
+ "stages": []
+}

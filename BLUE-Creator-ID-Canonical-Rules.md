@@ -1,5 +1,8 @@
 # BLUE Creator ID — Canonical Rules v1.0
 
+<!-- creator-id-versions -->
+> **Retired format (legacy-1.0).** Kept only to verify earlier signatures. For new signatures use [PROTOCOL.md](PROTOCOL.md). See [versions and compatibility](CREATOR-ID-VERSIONS.md).
+
 **Serialization, Hashing and Signing Rules**
 
 These rules are normative for BLUE Creator ID v1.0. All implementations (generator and verifier) **must** follow them exactly.

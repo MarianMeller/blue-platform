@@ -1,0 +1,182 @@
+[
+ {
+  "id": "T01",
+  "expected": "VALID",
+  "description": "three-stage chain"
+ },
+ {
+  "id": "T01b",
+  "expected": "VALID",
+  "description": "reused content, empty content, non-ASCII creator id"
+ },
+ {
+  "id": "T01c",
+  "expected": "VALID",
+  "description": "truncated tail is still valid by design"
+ },
+ {
+  "id": "T02a",
+  "expected": "INVALID",
+  "description": "content changed"
+ },
+ {
+  "id": "T02b",
+  "expected": "INVALID",
+  "description": "action changed"
+ },
+ {
+  "id": "T03",
+  "expected": "INVALID",
+  "description": "signature replaced"
+ },
+ {
+  "id": "T04",
+  "expected": "INVALID",
+  "description": "content hash swapped"
+ },
+ {
+  "id": "T05",
+  "expected": "INVALID",
+  "description": "link broken"
+ },
+ {
+  "id": "T06",
+  "expected": "INVALID",
+  "description": "creator id changed everywhere"
+ },
+ {
+  "id": "T07",
+  "expected": "INVALID",
+  "description": "public key substituted"
+ },
+ {
+  "id": "T08",
+  "expected": "INCOMPLETE",
+  "description": "missing stage field"
+ },
+ {
+  "id": "T08b",
+  "expected": "INCOMPLETE",
+  "description": "missing artifact"
+ },
+ {
+  "id": "T09",
+  "expected": "INVALID",
+  "description": "middle stage removed"
+ },
+ {
+  "id": "T10",
+  "expected": "INVALID",
+  "description": "stages reordered"
+ },
+ {
+  "id": "T11",
+  "expected": "ERROR",
+  "description": "malformed JSON"
+ },
+ {
+  "id": "T12a",
+  "expected": "INCOMPLETE",
+  "description": "empty object"
+ },
+ {
+  "id": "T12b",
+  "expected": "INVALID",
+  "description": "array root"
+ },
+ {
+  "id": "X01",
+  "expected": "ERROR",
+  "description": "duplicate key"
+ },
+ {
+  "id": "X02",
+  "expected": "ERROR",
+  "description": "BOM"
+ },
+ {
+  "id": "X03",
+  "expected": "ERROR",
+  "description": "invalid UTF-8"
+ },
+ {
+  "id": "X04",
+  "expected": "ERROR",
+  "description": "NaN"
+ },
+ {
+  "id": "X05",
+  "expected": "INVALID",
+  "description": "float stage number"
+ },
+ {
+  "id": "X06",
+  "expected": "INVALID",
+  "description": "boolean stage number"
+ },
+ {
+  "id": "X07",
+  "expected": "INVALID",
+  "description": "unknown field"
+ },
+ {
+  "id": "X08",
+  "expected": "INVALID",
+  "description": "unknown version"
+ },
+ {
+  "id": "X09",
+  "expected": "INVALID",
+  "description": "mixed keys, validly signed"
+ },
+ {
+  "id": "X10",
+  "expected": "INVALID",
+  "description": "non-NFC text, validly signed"
+ },
+ {
+  "id": "X11",
+  "expected": "INVALID",
+  "description": "control char, validly signed"
+ },
+ {
+  "id": "X12",
+  "expected": "INVALID",
+  "description": "impossible date, validly signed"
+ },
+ {
+  "id": "X13",
+  "expected": "INVALID",
+  "description": "unused artifact"
+ },
+ {
+  "id": "X14",
+  "expected": "INVALID",
+  "description": "non-canonical base64"
+ },
+ {
+  "id": "X15",
+  "expected": "INVALID",
+  "description": "uppercase hash"
+ },
+ {
+  "id": "X16",
+  "expected": "INCOMPLETE",
+  "description": "no stages"
+ },
+ {
+  "id": "X17",
+  "expected": "INVALID",
+  "description": "text too long, validly signed"
+ },
+ {
+  "id": "X18",
+  "expected": "INCOMPLETE",
+  "description": "legacy provenance-demo layout"
+ },
+ {
+  "id": "X19",
+  "expected": "ERROR",
+  "description": "lone surrogate"
+ }
+]

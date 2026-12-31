@@ -65,6 +65,15 @@ The CLAIMS prototype is designed to keep entered letter text in the browser sess
 
 ## BLUE Creator ID — Independently Verifiable Provenance
 
+<!-- creator-id-versions -->
+> **Current protocol:** [BLUE-CREATOR-ID 1.0](PROTOCOL.md). See [versions and compatibility](CREATOR-ID-VERSIONS.md).
+>
+> - [Try the public demonstrator](https://blueforhumanity.org/creator-id/) (source: [`creator-id/`](creator-id/))
+> - [Protocol rules](PROTOCOL.md) and [independent Python verifier](verify_chain.py)
+> - [Cross-implementation tests](creator-id-tests/)
+>
+> The Canonical Rules and `provenance-demo/` linked below describe the retired **legacy-1.0** format. They are kept so that earlier signatures can still be verified.
+
 BLUE Creator ID v1.0 defines a self-contained Provenance Chain and an offline independent-verification model. Its scope is limited to cryptographic integrity and the declared public-key association with a Creator ID within the presented chain; it does not authenticate a human creator's real-world identity.
 
 - [Technical Specification v1.0](BLUE-Creator-ID.md)

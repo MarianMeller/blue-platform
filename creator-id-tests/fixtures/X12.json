@@ -1,0 +1,23 @@
+{
+ "format": "BLUE-CREATOR-ID",
+ "protocol_version": "1.0",
+ "artifacts": [
+  {
+   "content_hash": "sha256:b500263e8e0ccbe3979fa5b5d093ace4bfcb7c55fbd5d50cfd6d32726830efaf",
+   "content_base64": "Zmlyc3QgZHJhZnQ="
+  }
+ ],
+ "stages": [
+  {
+   "stage_number": 1,
+   "creator_id": "test-creator",
+   "action": "created",
+   "human_participation": "human-only",
+   "content_hash": "sha256:b500263e8e0ccbe3979fa5b5d093ace4bfcb7c55fbd5d50cfd6d32726830efaf",
+   "previous_hash": null,
+   "timestamp": "2027-02-29T10:00:00Z",
+   "public_key": "1UIH2hlJd9z0atv+wrwudbUtWopCGE/t/cAAJPDj6No=",
+   "signature": "uCVFvPrGi/TMimj3kFpqGHpq5Lw7r+w4x6mJ5HAhEMt7i3M7sqHltkxaqpDISuXOH/y0d0uPqhx/zL+4xyavAQ=="
+  }
+ ]
+}

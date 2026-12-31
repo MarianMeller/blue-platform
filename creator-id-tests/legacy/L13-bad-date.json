@@ -1,0 +1,37 @@
+{
+ "spec_version": "1.0",
+ "provenance_chain": [
+  {
+   "stage": 1,
+   "creator_id": "test:one",
+   "action": "edited",
+   "human_participation": "test",
+   "content_hash": "sha256:7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed",
+   "timestamp": "2026-02-30T10:00:00Z",
+   "signature": "a8b22ba765a6ecef5e9a1427d2d9bffd85d5a5246241f6f6b0398ee1009b11ce2d4efb16b6508f82f84c37a11d02cf8d2faeaafe102cef96123914831b8b110f",
+   "public_key": "d54207da194977dcf46adbfec2bc2e75b52d5a8a42184fedfdc00024f0e3e8da"
+  },
+  {
+   "stage": 2,
+   "creator_id": "Za\u017c\u00f3\u0142\u0107 \"quoted\" \\ <b> \u2028 \ud83d\ude00\ttab\u0001",
+   "action": "edited",
+   "human_participation": "test",
+   "content_hash": "sha256:3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+   "timestamp": "2026-12-27T10:00:00Z",
+   "previous_hash": "sha256:7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed",
+   "signature": "91cba6e9c58a8d48807124ef9e84b7695b56ebf8c7bdf1b51453005ebebec06792ef1b8f970594458d43446977fb1ef00b56817fa25aaa7358192cc32e21260f",
+   "public_key": "511c34a1a2cb521df16bb246b8de8e7997ce235c7e76b22a3d7503a24819dd8a"
+  },
+  {
+   "stage": 3,
+   "creator_id": "test:one",
+   "action": "edited",
+   "human_participation": "test",
+   "content_hash": "sha256:8b5b9db0c13db24256c829aa364aa90c6d2eba318b9232a4ab9313b954d3555f",
+   "timestamp": "2026-12-27T10:00:00Z",
+   "previous_hash": "sha256:3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+   "signature": "5f29db1dd39427aa18399179f8feea72144a1df8ffcb3c4b746c85a07f9594a84c907239e4aa239c9c3b35566b79f0aa496f966e4a47ff90a60ef4b030a40b06",
+   "public_key": "511c34a1a2cb521df16bb246b8de8e7997ce235c7e76b22a3d7503a24819dd8a"
+  }
+ ]
+}

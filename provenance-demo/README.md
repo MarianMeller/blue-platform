@@ -1,6 +1,9 @@
 # BLUE Creator ID — Demonstrator
 **Independently Verifiable Provenance (v1.0)**
 
+<!-- creator-id-versions -->
+> **Retired format (legacy-1.0).** Kept only to verify earlier signatures. For new signatures use [PROTOCOL.md](../PROTOCOL.md). See [versions and compatibility](../CREATOR-ID-VERSIONS.md).
+
 Self-contained demonstration of BLUE Creator ID.
 No external servers. Fully offline. No real-world identity authentication.
 
