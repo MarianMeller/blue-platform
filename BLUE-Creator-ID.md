@@ -2,6 +2,9 @@
 **Technical Specification v1.0**
 **Independently Verifiable Provenance**
 
+<!-- creator-id-versions -->
+> **Notice:** the normative rules are now in [PROTOCOL.md](PROTOCOL.md). References on this page to `BLUE-Creator-ID-Canonical-Rules.md` and `provenance-demo/` concern the retired legacy-1.0 format. See [versions and compatibility](CREATOR-ID-VERSIONS.md).
+
 |||
 |---|---|
 |**Status**|v1.0|

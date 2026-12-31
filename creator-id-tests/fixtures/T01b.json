@@ -1,0 +1,49 @@
+{
+ "format": "BLUE-CREATOR-ID",
+ "protocol_version": "1.0",
+ "artifacts": [
+  {
+   "content_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "content_base64": ""
+  },
+  {
+   "content_hash": "sha256:b500263e8e0ccbe3979fa5b5d093ace4bfcb7c55fbd5d50cfd6d32726830efaf",
+   "content_base64": "Zmlyc3QgZHJhZnQ="
+  }
+ ],
+ "stages": [
+  {
+   "stage_number": 1,
+   "creator_id": "Zespół-Łódź",
+   "action": "created",
+   "human_participation": "human-only",
+   "content_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "previous_hash": null,
+   "timestamp": "2027-01-01T10:00:00Z",
+   "public_key": "1UIH2hlJd9z0atv+wrwudbUtWopCGE/t/cAAJPDj6No=",
+   "signature": "Xsq9NsDSk3XvPVNGiR/+oyHR+ErLwGj+oNcg0FWvYzxJf4fF5dEFpxyjIc6sc1uRg3AifzyqGyfx5RuyrDsvBA=="
+  },
+  {
+   "stage_number": 2,
+   "creator_id": "Zespół-Łódź",
+   "action": "edited",
+   "human_participation": "human-only",
+   "content_hash": "sha256:b500263e8e0ccbe3979fa5b5d093ace4bfcb7c55fbd5d50cfd6d32726830efaf",
+   "previous_hash": "sha256:403590673ac2c2de7047da2a13d1582437dc7cd532b195d50a361fbb50d1b7e4",
+   "timestamp": "2027-01-02T10:00:00Z",
+   "public_key": "1UIH2hlJd9z0atv+wrwudbUtWopCGE/t/cAAJPDj6No=",
+   "signature": "9a4+XpLe+fps+Q7SjNKZnjmD3i2Sqktn7ACpJQ7IEUTDwUDB2pR2s/buu932zRHWPHWjcDFnVFMI853BNuOQDg=="
+  },
+  {
+   "stage_number": 3,
+   "creator_id": "Zespół-Łódź",
+   "action": "approved",
+   "human_participation": "human-only",
+   "content_hash": "sha256:b500263e8e0ccbe3979fa5b5d093ace4bfcb7c55fbd5d50cfd6d32726830efaf",
+   "previous_hash": "sha256:0d86fc7021e58824bc11611660d09778a2337ff027910beed861d293bd70b48e",
+   "timestamp": "2027-01-03T10:00:00Z",
+   "public_key": "1UIH2hlJd9z0atv+wrwudbUtWopCGE/t/cAAJPDj6No=",
+   "signature": "g9ROXAZBCw6s63hKxPP8PtNZzJZrvDl9SZ28Nd9JDxx6fYnfbXaq20tMVYiW3sRJYeoXFew/23T5C8JvBg0dCQ=="
+  }
+ ]
+}

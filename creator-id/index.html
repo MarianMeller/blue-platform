@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Creator ID – demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar"><span class="brand">BLUE Creator ID · demo</span>
+    <nav id="langs" aria-label="Language"><button data-l="pl">PL</button><button data-l="en">EN</button><button data-l="de">DE</button></nav></div>
+  <img id="logo" class="logo" src="../blue-official-logo.png" alt="BLUE for Humanity" width="1752" height="897" hidden>
+  <h1 data-t="title"></h1>
+  <p class="muted" data-t="sub"></p>
+  <p class="local" data-t="local"></p>
+  <p class="box info banner" data-t="banner"></p>
+</header>
+<main>
+  <p id="nocrypto" class="box bad" hidden data-t="nocrypto"></p>
+  <div id="tabs" role="tablist"></div>
+
+  <section id="p4" role="tabpanel" hidden></section>
+
+  <section id="p0" role="tabpanel">
+    <p data-t="learnIntro"></p>
+    <div id="cases" class="row"></div>
+    <blockquote id="msg"></blockquote>
+    <p><strong data-t="guessQ"></strong></p>
+    <div id="guesses" class="row"></div>
+    <div id="lesson" aria-live="polite"></div>
+  </section>
+
+  <section id="p1" role="tabpanel" hidden>
+    <div class="row"><button class="primary" id="vsample" data-t="sample"></button><button id="vdl" data-t="dlEx"></button><button id="vcard" data-t="dlCard"></button></div>
+    <label class="drop" id="drop"><strong data-t="file"></strong><span data-t="drop"></span><input type="file" id="vfile" accept=".json,application/json"></label>
+    <label><span data-t="paste"></span><textarea id="vjson" rows="4" spellcheck="false"></textarea></label>
+    <details id="extra"><summary data-t="extra"></summary>
+      <p class="muted" data-t="extraHint"></p>
+      <label><span data-t="expKey"></span><input id="ekey" spellcheck="false" autocomplete="off"></label>
+      <label><span data-t="expHead"></span><input id="ehead" spellcheck="false" autocomplete="off"></label>
+      <label><span data-t="cmpFile"></span><input type="file" id="cfile"></label>
+      <label><span data-t="cmpText"></span><textarea id="ctext" rows="3"></textarea></label>
+    </details>
+    <div class="row"><button class="primary" id="vgo" data-t="check"></button><button id="vclear" data-t="clear"></button></div>
+    <div id="vout" aria-live="polite"></div>
+  </section>
+
+  <section id="p2" role="tabpanel" hidden>
+    <p class="box warn" data-t="warn"></p>
+    <div class="card">
+      <h2 data-t="k1"></h2>
+      <p class="box ok" data-t="keyNote"></p>
+      <div id="kinfo"></div>
+      <div class="row"><button id="kgen" data-t="gen"></button><button id="kcard" data-t="card"></button><button id="kdel" data-t="forget"></button></div>
+      <label><span data-t="pass"></span><input type="password" id="kpass" autocomplete="new-password"></label>
+      <div class="row"><button id="kexp" data-t="expK"></button><label class="btn"><span data-t="impK"></span><input type="file" id="kimp" accept=".json"></label></div>
+    </div>
+    <div class="card">
+      <h2 data-t="k2"></h2>
+      <label><span data-t="cid"></span><input id="cid" maxlength="128" autocomplete="off"></label>
+      <div class="grid"><label><span data-t="act"></span><select id="act"></select></label><label><span data-t="part"></span><select id="part"></select></label></div>
+      <label class="check"><input type="checkbox" id="reuse"><span data-t="reuse"></span></label>
+      <div id="cin"><label><span data-t="txt"></span><textarea id="stext" rows="5"></textarea></label>
+      <label><span data-t="orFile"></span><input type="file" id="sfile"></label></div>
+      <button class="primary" id="sadd" data-t="add"></button>
+    </div>
+    <p id="serr" class="box bad" role="alert" hidden></p>
+    <div class="card">
+      <h2 data-t="k3"></h2>
+      <ol id="slist"></ol>
+      <div class="row"><button class="primary" id="sdl" data-t="dl"></button><button id="sver" data-t="toV"></button><button id="sc2" data-t="c2pa"></button>
+      <label class="btn"><span data-t="cont"></span><input type="file" id="scont" accept=".json"></label><button id="sreset" data-t="reset"></button></div>
+      <p class="muted" data-t="c2paHint"></p>
+    </div>
+  </section>
+
+  <section id="p3" role="tabpanel" hidden></section>
+  <section id="p5" role="tabpanel" hidden></section>
+</main>
+<script src="verifier.js"></script>
+<script src="signer.js"></script>
+<script src="demo-data.js"></script>
+<script src="i18n.js"></script>
+<script src="demo-i18n.js"></script>
+<script src="partners-content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

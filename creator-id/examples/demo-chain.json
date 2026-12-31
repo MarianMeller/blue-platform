@@ -1,0 +1,49 @@
+{
+  "format": "BLUE-CREATOR-ID",
+  "protocol_version": "1.0",
+  "artifacts": [
+    {
+      "content_hash": "sha256:9708d59519450ae88e943afa236d97551b98979a106770361e9a173fa056b52f",
+      "content_base64": "REVNTyDigJMgZmljdGlvbmFsIGxpYnJhcnkgLyBmaWtjeWpuYSBiaWJsaW90ZWthIC8gZmlrdGl2ZSBCaWJsaW90aGVrCgpFTiAoZHJhZnQpOiBGcmVlIHdvcmtzaG9wIG9uIGNoZWNraW5nIG9ubGluZSBtZXNzYWdlcy4gU2F0dXJkYXksIDEwOjAwLgpQTCAoc3praWMpOiBCZXpwxYJhdG5lIHdhcnN6dGF0eSBvIHNwcmF3ZHphbml1IHdpYWRvbW/Fm2NpIHogaW50ZXJuZXR1LiBTb2JvdGEsIDEwOjAwLgpERSAoRW50d3VyZik6IEtvc3Rlbmxvc2VyIFdvcmtzaG9wIHp1bSBQcsO8ZmVuIHZvbiBPbmxpbmUtTmFjaHJpY2h0ZW4uIFNhbXN0YWcsIDEwIFVoci4="
+    },
+    {
+      "content_hash": "sha256:2d421bc0594acdce7be8374b3f480f1bca97b62b1f5e0bc4df58204a9a175dd5",
+      "content_base64": "REVNTyDigJMgZmljdGlvbmFsIGxpYnJhcnkgLyBmaWtjeWpuYSBiaWJsaW90ZWthIC8gZmlrdGl2ZSBCaWJsaW90aGVrCgpFTjogRnJlZSB3b3Jrc2hvcCBvbiBjaGVja2luZyBvbmxpbmUgbWVzc2FnZXMuIFNhdHVyZGF5LCAxMTowMCwgcmVhZGluZyByb29tLiBObyByZWdpc3RyYXRpb24gbmVlZGVkLgpQTDogQmV6cMWCYXRuZSB3YXJzenRhdHkgbyBzcHJhd2R6YW5pdSB3aWFkb21vxZtjaSB6IGludGVybmV0dS4gU29ib3RhLCAxMTowMCwgY3p5dGVsbmlhLiBCZXogemFwaXPDs3cuCkRFOiBLb3N0ZW5sb3NlciBXb3Jrc2hvcCB6dW0gUHLDvGZlbiB2b24gT25saW5lLU5hY2hyaWNodGVuLiBTYW1zdGFnLCAxMTowMCBVaHIsIExlc2VzYWFsLiBLZWluZSBBbm1lbGR1bmcgbsO2dGlnLg=="
+    }
+  ],
+  "stages": [
+    {
+      "stage_number": 1,
+      "creator_id": "demo-library (fictional)",
+      "action": "created",
+      "human_participation": "ai-generated",
+      "content_hash": "sha256:9708d59519450ae88e943afa236d97551b98979a106770361e9a173fa056b52f",
+      "previous_hash": null,
+      "timestamp": "2026-12-31T13:00:00Z",
+      "public_key": "u5IOByLD4y0KTJC4bpBmv4dzvrNvWCMaJoHzo1uBEwk=",
+      "signature": "OY+ssUWQia5RKWgIV65Ll5sU059O1FHuzkU1ypYah/6Tsz76LLXfPHWcYp+8OEiMsFaVo+7xrD+RiHBtzGcIBA=="
+    },
+    {
+      "stage_number": 2,
+      "creator_id": "demo-library (fictional)",
+      "action": "edited",
+      "human_participation": "ai-generated",
+      "content_hash": "sha256:2d421bc0594acdce7be8374b3f480f1bca97b62b1f5e0bc4df58204a9a175dd5",
+      "previous_hash": "sha256:3f5fc9db7179609462ec0047e68e569f20b50eaa7672a3d121fd986be0e10461",
+      "timestamp": "2026-12-31T13:10:00Z",
+      "public_key": "u5IOByLD4y0KTJC4bpBmv4dzvrNvWCMaJoHzo1uBEwk=",
+      "signature": "c70Yo1zLkPvUm0wqhiryZzK2T0MmwreURTh+TttnSmzrWvxOXGztrBuJJZniChWdjvcDQWx5ujx5S67tQNpUCw=="
+    },
+    {
+      "stage_number": 3,
+      "creator_id": "demo-library (fictional)",
+      "action": "published",
+      "human_participation": "ai-generated",
+      "content_hash": "sha256:2d421bc0594acdce7be8374b3f480f1bca97b62b1f5e0bc4df58204a9a175dd5",
+      "previous_hash": "sha256:1af9e3c6e9feee90882e53f9d32881fa037c0d6150447038e4a5799ffb27924e",
+      "timestamp": "2026-12-31T13:15:00Z",
+      "public_key": "u5IOByLD4y0KTJC4bpBmv4dzvrNvWCMaJoHzo1uBEwk=",
+      "signature": "gbhtxD4uZz4tKgnosbWgPZ5B0dHvVM5pEEAkXJr8WCelHA1Kds+3EOM43a6qCbpu0LfXRFcFv4jQIs9ZWXmkCQ=="
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "L01-valid",
+  "valid": true
+ },
+ {
+  "id": "L02-single",
+  "valid": true
+ },
+ {
+  "id": "L03-extra-top-level",
+  "valid": true
+ },
+ {
+  "id": "L04-changed-field",
+  "valid": false
+ },
+ {
+  "id": "L05-broken-link",
+  "valid": false
+ },
+ {
+  "id": "L06-wrong-key",
+  "valid": false
+ },
+ {
+  "id": "L07-version",
+  "valid": false
+ },
+ {
+  "id": "L08-empty",
+  "valid": false
+ },
+ {
+  "id": "L09-unknown-field",
+  "valid": false
+ },
+ {
+  "id": "L10-missing-field",
+  "valid": false
+ },
+ {
+  "id": "L11-first-has-link",
+  "valid": false
+ },
+ {
+  "id": "L12-reordered",
+  "valid": false
+ },
+ {
+  "id": "L13-bad-date",
+  "valid": false
+ },
+ {
+  "id": "L14-bool-stage",
+  "valid": false
+ },
+ {
+  "id": "L15-uppercase-sig",
+  "valid": false
+ }
+]

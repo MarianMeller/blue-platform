@@ -1,0 +1,48 @@
+name: BLUE Creator ID Web Verifier
+
+on:
+  push:
+    paths:
+      - "creator-id/**"
+      - "creator-id-tests/**"
+      - "verify_chain.py"
+      - "provenance-demo/verify_chain.py"
+      - "requirements.txt"
+      - ".github/workflows/creator-id-web-tests.yml"
+  pull_request:
+    paths:
+      - "creator-id/**"
+      - "creator-id-tests/**"
+      - "verify_chain.py"
+      - "provenance-demo/verify_chain.py"
+      - "requirements.txt"
+      - ".github/workflows/creator-id-web-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install reference verifier dependencies
+        run: python -m pip install -r requirements.txt pynacl
+      - name: Cross-check current and legacy formats
+        env:
+          REF: verify_chain.py
+          LEGACY_REF: provenance-demo/verify_chain.py
+          CHECK_PRINCIPLE: "1"
+        run: node --test creator-id-tests/verifier.test.js creator-id-tests/legacy.test.js
+      - name: Run the same tests without network access
+        env:
+          REF: verify_chain.py
+          LEGACY_REF: provenance-demo/verify_chain.py
+        run: sudo env "PATH=$PATH" "REF=$REF" "LEGACY_REF=$LEGACY_REF" unshare -n -- node --test creator-id-tests/verifier.test.js creator-id-tests/legacy.test.js

@@ -1,0 +1,17 @@
+PUBLIC KEY CARD / KARTA KLUCZA PUBLICZNEGO / SCHLÜSSELKARTE
+DEMO ONLY / TYLKO DEMO / NUR DEMO
+
+Creator ID: demo-library (fictional)
+Ed25519 public key: u5IOByLD4y0KTJC4bpBmv4dzvrNvWCMaJoHzo1uBEwk=
+SHA-256 fingerprint: 661f fa5d 3430 360c 2033 cfa0 25d7 4df9 e748 2555 a75a 9fc8 ba84 e45c b68c 6a87
+Final stage hash: sha256:058770554b8a9dbd8f264779dc2a44cac49a799350f3e623c85167503bc8dd35
+
+EN: One-time demo key for a fictional organisation. The private key was discarded.
+    In real use, get this card through a different channel than the message itself.
+    Paste the fingerprint into the "Expected public key" field of the verifier.
+PL: Jednorazowy klucz demonstracyjny fikcyjnej organizacji. Klucz prywatny usunięto.
+    W praktyce kartę należy otrzymać innym kanałem niż samą wiadomość.
+    Wklej odcisk w polu „Oczekiwany klucz publiczny” w weryfikatorze.
+DE: Einmaliger Demo-Schlüssel einer fiktiven Organisation. Der private Schlüssel wurde gelöscht.
+    Im echten Einsatz erhalten Sie diese Karte über einen anderen Weg als die Nachricht.
+    Fügen Sie den Fingerabdruck im Feld für den erwarteten Schlüssel ein.
